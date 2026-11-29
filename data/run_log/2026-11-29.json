@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T05:16:51Z",
+  "sources": [
+    {"source": "anthropic blog (anthropic.com/news)", "status": "ok", "candidates": 0, "note": "Direct WebFetch succeeded (anthropic.com resolves in this sandbox). Newest post is the Nov 20 IPO-close announcement; nothing newer for the target window."},
+    {"source": "openai blog (openai.com/news)", "status": "blocked", "candidates": 0, "note": "WebFetch: DNS NXDOMAIN (openai.com not in sandbox network allowlist). Covered via 2x WebSearch instead — no item for 2026-11-28/29."},
+    {"source": "google/deepmind blog (blog.google)", "status": "blocked", "candidates": 0, "note": "WebFetch: DNS NXDOMAIN. Covered via 2x WebSearch — no item for the window."},
+    {"source": "meta ai blog (ai.meta.com)", "status": "blocked", "candidates": 0, "note": "WebFetch: DNS NXDOMAIN. Covered via 2x WebSearch — no item for the window (coverage suggests Meta is between Muse releases)."},
+    {"source": "xai news (x.ai/news)", "status": "blocked", "candidates": 0, "note": "WebFetch: DNS NXDOMAIN. Covered via 2x WebSearch and docs.x.ai (also blocked) — no item for the window."},
+    {"source": "mistral news (mistral.ai/news)", "status": "blocked", "candidates": 0, "note": "WebFetch: DNS NXDOMAIN. Covered via 2x WebSearch and docs.mistral.ai (also blocked) — closest hit is Mistral Large 4, already stale/pre-window."},
+    {"source": "deepseek news (api-docs.deepseek.com/news)", "status": "blocked", "candidates": 0, "note": "WebFetch: DNS NXDOMAIN. Covered via WebSearch — latest confirmed release (V4-Pro/Flash) is from April 2026, nothing for the window."},
+    {"source": "hacker news API (hn.algolia.com)", "status": "blocked", "candidates": 0, "note": "WebFetch: DNS NXDOMAIN. Covered via WebSearch site-restricted queries — no confirmed Nov 28/29 LLM thread surfaced."},
+    {"source": "aggregators (news.smol.ai, tldr.tech, latent.space linkblog)", "status": "blocked", "candidates": 0, "note": "All three domains DNS-blocked for WebFetch. WebSearch found no 2026-11-28 issue for any of them."},
+    {"source": "community (r/LocalLLaMA, r/ClaudeAI, X)", "status": "empty", "candidates": 0, "note": "Covered via WebSearch only (reddit.com/x.com not directly fetchable here either); no fresh, dated, on-topic candidate for the window — only stale (March-April 2026) or off-topic (older model chatter) results."},
+    {"source": "broad pass (\"LLM news <date>\", \"AI model release <date>\", \"AI coding agent update <week>\")", "status": "empty", "candidates": 0, "note": "Extended pass per SKILL.md after <5 candidates. One promising primary-source lead (Claude Code changelog v2.1.332, 2026-11-25, \"Skills from MCP servers\") was fetched directly from code.claude.com (resolves fine) but turned out to be the same story as the already-published 2026-11-26 item (cluster_id anthropic-mcp-skills-tasks-elicitation) — a repost, not new content, so excluded per dedup rule."}
+  ],
+  "totals": {
+    "candidates": 1,
+    "published": 0,
+    "rejected": {"уже опубликовано (повтор сюжета)": 1}
+  },
+  "video_pipeline": {
+    "gemini": "ok — GEMINI_API_KEY present, generativelanguage.googleapis.com reachable from this sandbox even though youtube.com itself is not; gemini_video.py successfully summarized 3 candidate videos",
+    "frames": "skipped: youtube.com blocked at the egress proxy for yt-dlp too (ProxyError 403, \"no rule or network setting allows this host\") — extract_frames.py cannot download the source video, same failure as metadata lookups",
+    "note": "yt-dlp and ffmpeg were installed fresh via pip per SKILL.md step 0.4 and work correctly; the blocker is network policy, not missing tooling. Two of three candidate videos found via WebSearch (youtube.com/RSS discovery itself is blocked, so discovery relied entirely on WebSearch snippets) turned out on Gemini-verified content/date-cross-check to be stale (one mis-dated by a search aggregator as 'this week' but confirmed via a second search to be from April 2026; two others referenced clearly older-era models/topics). No video cleared the 7-day freshness bar with confidence, so none were published this run — a departure from the usual >=1 video per day."
+  },
+  "expert_content_note": "min_expert_total (5) not met: 1 article published (Simon Willison, full text via the simonwillisonblog-backup git mirror, dated 2026-11-28 — genuinely fresh). All configured video experts (Karpathy, AI Explained, Matt Wolfe, Nate Herk, Matt Pocock) were searched via WebSearch (YouTube RSS/WebFetch/yt-dlp all blocked at the proxy in this run), but no candidate could be confirmed both on-topic and within the 7-day freshness window after cross-checking — this is a sandbox network-access degradation, not an empty week for these channels.",
+  "degradation_warning": "More than 1/3 of sources were blocked/empty this run (8 of 10 model/aggregator/community sources hit DNS-level blocks on direct fetch, vs. the 403-level blocks SKILL.md documents as the norm; all video discovery channels were fully blocked). This is worse than the cloud sandbox's usual degradation and should be flagged, not treated as a quiet news day on its own — though the extensive WebSearch-based broad pass across every source bucket did not surface a 2026-11-28/29 product news item either, so the news:[] result for today is independently corroborated, not solely a network artifact."
+}
