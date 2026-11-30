@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-30",
+  "generated_at": "2026-11-30T05:35:00Z",
+  "environment_note": "Прямой WebFetch резолвился только для www.anthropic.com, support.claude.com, claude.com и generativelanguage.googleapis.com; openai.com, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, news.smol.ai, tldr.tech, benchlm.ai, implicator.ai, www.latent.space, www.oneusefulthing.org, simonwillison.net, www.lennysnewsletter.com и www.reddit.com — DNS ENOTFOUND/отказ. youtube.com и hn.algolia.com дают 403 на CONNECT уровне прокси (подтверждено curl -v). Основной канал — WebSearch; для Simon Willison дополнительно использован клон github.com/simonw/simonwillisonblog-backup (не заблокирован, самый надёжный источник за этот прогон). yt-dlp доустановлен через pip (в образе отсутствовал), ffmpeg предустановлен.",
+  "sources": [
+    {"source": "anthropic blog (WebFetch)", "status": "ok", "candidates": 0, "note": "последний пункт — 20 ноября (IPO close); ничего за 28-30 ноября"},
+    {"source": "openai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "DNS ENOTFOUND openai.com"},
+    {"source": "google deepmind blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "DNS ENOTFOUND blog.google"},
+    {"source": "meta ai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "DNS ENOTFOUND ai.meta.com"},
+    {"source": "xai news (WebFetch)", "status": "blocked", "candidates": 0, "note": "DNS ENOTFOUND x.ai"},
+    {"source": "mistral news (WebFetch)", "status": "blocked", "candidates": 0, "note": "DNS ENOTFOUND mistral.ai"},
+    {"source": "deepseek news (WebFetch)", "status": "blocked", "candidates": 0, "note": "DNS ENOTFOUND api-docs.deepseek.com"},
+    {"source": "anthropic (WebSearch x2 + support.claude.com/claude.com release notes)", "status": "ok", "candidates": 0, "note": "официальные release notes проверены по датам 17-24 ноября (Claude Ship, Enterprise Frontier Safeguards, Skills over MCP, install-artifact-as-app) — всё уже опубликовано в сводках 2026-11-25..27; за 25-30 ноября новых пунктов нет"},
+    {"source": "openai (WebSearch x3)", "status": "ok", "candidates": 0, "note": "GPT-6.2 Astra/Sol (17 ноября) и billing-правка (25 ноября) уже встречались в прошлых прогонах/не являются новым релизом; одна зацепка (\"GPT-6 протеиновый дизайн\") не подтвердилась — смешение с GPT-Rosalind (апрель 2026)"},
+    {"source": "google/gemini (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Gemini 4 Neon (18 ноября) и Gemini Robotics 2.5 (10 ноября) — вне окна, уже отработаны; новых пунктов нет"},
+    {"source": "meta (WebSearch x1)", "status": "ok", "candidates": 0, "note": "ничего за ноябрь новее ранее известного Muse Ember/Glimmer"},
+    {"source": "xai/grok (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Grok Bot 1.0 и правки API — начало ноября, ничего новее"},
+    {"source": "mistral (WebSearch x2)", "status": "ok", "candidates": 0, "note": "ничего новее майских анонсов/Mistral Large 4"},
+    {"source": "deepseek (WebSearch x2)", "status": "ok", "candidates": 0, "note": "проверка 'DeepSeekMath-V2' оказалась ложным срабатыванием — релиз от 27 ноября 2025, не 2026; актуальных пунктов нет"},
+    {"source": "HN (WebSearch site:news.ycombinator.com + API)", "status": "blocked", "candidates": 0, "note": "hn.algolia.com — 403 на CONNECT (curl -v подтвердил блок на уровне egress-прокси, не антибот); WebSearch по сайту ничего не нашёл за 28-30 ноября"},
+    {"source": "aggregators: smol.ai / tldr.tech", "status": "blocked", "candidates": 0, "note": "WebFetch DNS ENOTFOUND; WebSearch не дал прямых совпадений по датам"},
+    {"source": "aggregators: сторонние недельные дайджесты (benchlm.ai, implicator.ai)", "status": "blocked", "candidates": 0, "note": "WebFetch DNS ENOTFOUND на оба домена; содержимое по сниппетам WebSearch оказалось частично недостоверным (GLM-5.4 там подан как 'скоро', хотя реально вышел 25 ноября и уже опубликован; история про OpenRouter/Dragos не подтвердилась отдельным поиском) — не включено"},
+    {"source": "reddit r/LocalLLaMA, r/ClaudeAI", "status": "blocked", "candidates": 0, "note": "WebFetch на reddit.com отказан инструментом; WebSearch нашёл только кэш за конец октября/начало ноября, ничего за последнюю неделю"},
+    {"source": "расширенный проход (AI news <дата>/model release/coding agent update, 6 широких запросов)", "status": "empty", "candidates": 0, "note": "ничего нового за 28-30 ноября; все найденные зацепки либо уже опубликованы в сводках 2026-11-23..27 (Claude Ship, GLM-5.4, Enterprise Frontier Safeguards), либо не прошли проверку (GPT-6 protein design, OpenRouter/Dragos)"},
+    {"source": "simonwillisonblog-backup (git clone, не заблокирован)", "status": "ok", "candidates": 1, "note": "новейший blog_blogmark на 2026-11-29 23:58 UTC — ссылка на эпизод Lenny's Podcast с Саймоном Уиллисоном (YouTube izuAcwXLDso), ранее не публиковался; остальные записи после 2026-11-21 уже использованы в сводках 25-29 ноября"},
+    {"source": "эксперты: Karpathy, AI Explained, Matt Wolfe, Matt Pocock, Nate Herk (видео, RSS)", "status": "blocked", "candidates": 0, "note": "youtube.com/feeds/videos.xml — 403 на CONNECT (прокси); WebSearch не подтвердил ни одной публикации этих каналов за последнюю неделю с достаточной надёжностью"},
+    {"source": "эксперты: Latent Space, Ethan Mollick (статьи)", "status": "empty", "candidates": 0, "note": "новейший пост Latent Space — 13 ноября (уже опубликован 2026-11-28); у oneusefulthing.org новых постов после ~20 октября не найдено (WebFetch заблокирован, WebSearch не индексирует новее)"}
+  ],
+  "totals": {
+    "candidates": 1,
+    "published": 1,
+    "rejected": {"уже опубликовано в предыдущих сводках": 5, "не подтвердилось/ложное срабатывание даты": 3}
+  },
+  "video_pipeline": {
+    "gemini": "partial failure: прямой разбор видео (izuAcwXLDso, ~70 мин) по кадрам превысил лимит в 1 048 576 входных токенов (HTTP 400 от generativelanguage.googleapis.com); повтор с video_metadata.fps=0.1 оборвался по таймауту соединения (RemoteDisconnected). Конспект построен по авторскому индексу тем с таймкодами и цитате из поста Саймона Уиллисона — без фабрикации, но без полного разбора через Gemini",
+    "frames": "skipped: yt-dlp установлен (pip), но youtube.com даёт 403 на CONNECT на уровне egress-прокси — то же ограничение, что в прошлых прогонах"
+  },
+  "degradation_flag": "Да: прямой WebFetch заблокирован (DNS ENOTFOUND) для большинства блогов вендоров и агрегаторов, youtube.com и hn.algolia.com блокируются на уровне CONNECT у прокси. Это выше порога 1/3 источников. Новостной раздел за 28-30 ноября пуст после расширенного прохода — согласуется с тем, что 2026-11-28 и 2026-11-29 тоже дали news:0; реальных новых анонсов за это окно похоже не было независимо от сетевых ограничений."
+}
