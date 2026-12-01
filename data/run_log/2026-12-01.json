@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T06:40:00Z",
+  "environment_note": "Прямой доступ (curl/WebFetch) подтверждён только для www.anthropic.com (200 OK). openai.com, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, news.smol.ai, hn.algolia.com, youtube.com — CONNECT 403 на уровне egress-прокси (подтверждено curl -v для hn.algolia.com и youtube.com). Основной канал — WebSearch. Для Simon Willison использован git clone github.com/simonw/simonwillisonblog-backup (не заблокирован); клон актуален на момент прогона (последний коммит — 2026-12-01T02:38 UTC), новых записей после уже опубликованного 2026-11-29 (Lenny's Podcast) нет. yt-dlp доустановлен через pip, ffmpeg предустановлен; GEMINI_API_KEY доступен, но видео-конспектов в этом прогоне нет (новых видео не найдено).",
+  "sources": [
+    {"source": "anthropic blog (WebFetch, прямой)", "status": "ok", "candidates": 0, "note": "страница отдаёт полный список; новейший пункт — 20 ноября (закрытие IPO). Пункты 23-24 ноября (Zero data retention beta, Skills over MCP/Tasks, install-as-app) найдены WebSearch'ем отдельно — все уже опубликованы в сводках 2026-11-25..27"},
+    {"source": "anthropic (WebSearch x2)", "status": "ok", "candidates": 0, "note": "ничего нового после уже опубликованных 2026-11-25..27 пунктов"},
+    {"source": "openai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403 через egress-прокси"},
+    {"source": "openai (WebSearch x2)", "status": "ok", "candidates": 0, "note": "GPT-6.1 Sol/Dots, Dots GA, ChatGPT Wallet, CSAM classifier — всё 2-18 ноября, вне окна lookback_hours и/или уже публиковалось ранее; ничего за 29-30 ноября/1 декабря"},
+    {"source": "google deepmind blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403"},
+    {"source": "google/gemini (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Genie 4 (18 ноября, уже в сводке 2026-11-21), Gemini Robotics 2.5 (уже в сводке 2026-11-14); слух про Gemini 4 без официального подтверждения — не включён"},
+    {"source": "meta ai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403"},
+    {"source": "meta (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Wonder-trained models/Active Memory/Active Focus и голос+аватары Muse — начало ноября (5-6 числа), вне окна и, по косвенным признакам, уже разбирались ранее в этом периоде; ничего новее"},
+    {"source": "xai news (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403"},
+    {"source": "xai/grok (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Grok Bot 1.0 уже опубликован (см. предыдущие сводки авг-сен); точечные Grok Build релизы (v1.0.74-1.0.88, 3-16 ноября) без описания функций — не включены; ничего за 29-30 ноября/1 декабря"},
+    {"source": "mistral news (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403"},
+    {"source": "mistral (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Mistral Large 4/Studio — первая неделя ноября, не новее; ничего за 29-30 ноября/1 декабря"},
+    {"source": "deepseek news (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403"},
+    {"source": "deepseek (WebSearch x2)", "status": "ok", "candidates": 0, "note": "последний подтверждённый релиз — DeepSeek-V4.1-Flash-1017 (17 октября); ничего новее"},
+    {"source": "HN API (hn.algolia.com)", "status": "blocked", "candidates": 0, "note": "CONNECT 403 на уровне прокси (curl -v подтвердил)"},
+    {"source": "HN (WebSearch site:news.ycombinator.com)", "status": "empty", "candidates": 0, "note": "индекс не отдаёт постов свежее начала ноября по теме LLM"},
+    {"source": "агрегаторы: smol.ai / tldr.tech (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403 (smol.ai) / DNS-уровень недоступности (tldr.tech)"},
+    {"source": "агрегаторы (WebSearch)", "status": "empty", "candidates": 0, "note": "индексы дают только выпуски за конец 2025/начало-середину ноября 2026, свежих дайджестов за 30 ноября-1 декабря не найдено"},
+    {"source": "reddit r/LocalLLaMA, r/ClaudeAI (WebSearch)", "status": "empty", "candidates": 0, "note": "ничего за последние дни по теме; только старые кэшированные дайджесты весны 2026"},
+    {"source": "X/Twitter реакции (WebSearch)", "status": "empty", "candidates": 0, "note": "ничего привязанного к 29-30 ноября/1 декабря; найденные обзоры реакций — по релизам прошлых месяцев"},
+    {"source": "расширенный проход (LLM news/AI model release/AI coding agent update, 3 широких запроса)", "status": "empty", "candidates": 0, "note": "всё найденное либо не датировано достоверно, либо относится к первой половине ноября и уже отработано; ничего нового за 29 ноября - 1 декабря"},
+    {"source": "simonwillisonblog-backup (git clone, не заблокирован)", "status": "ok", "candidates": 0, "note": "клон свежий (коммит 2026-12-01T02:38 UTC); новейшие записи — blog_entry 'Code-driven AI illustrations' (28 ноября, опубликовано 2026-11-29) и blogmark Lenny's Podcast (29 ноября 23:58, опубликовано 2026-11-30); новых записей после них нет"},
+    {"source": "эксперты: Karpathy, AI Explained, Matt Wolfe, Nate Herk, Matt Pocock (видео)", "status": "blocked", "candidates": 0, "note": "YouTube RSS/CONNECT — 403 на уровне прокси; WebSearch находит только видео давностью от недели и более (5-12 ноября), вне 7-дневного окна свежести или уже не актуальных; ни одного подтверждённого видео за 24 ноября - 1 декабря"},
+    {"source": "эксперты: Latent Space, Ethan Mollick (статьи)", "status": "empty", "candidates": 0, "note": "новейший пост Latent Space — 13 ноября (уже опубликован 2026-11-28 как 'no-ai-slop-manifesto'); у oneusefulthing.org новых постов после ~20 октября не найдено"},
+    {"source": "WebSearch 'best LLM article/popular AI video this week'", "status": "empty", "candidates": 0, "note": "не дал датированных совпадений за текущую неделю"}
+  ],
+  "totals": {
+    "candidates": 0,
+    "published": 0,
+    "rejected": {"уже опубликовано в предыдущих сводках": 8, "вне окна свежести/не подтверждено достоверно": 10}
+  },
+  "video_pipeline": {
+    "gemini": "not run: новых видео не найдено",
+    "frames": "not run: новых видео не найдено"
+  },
+  "degradation_flag": "Да: прямой WebFetch/curl заблокирован (CONNECT 403 egress-прокси) для openai.com, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, news.smol.ai, hn.algolia.com, youtube.com — то есть почти все источники, кроме anthropic.com и github.com (клон бэкапа). Это выше порога 1/3. При этом пустой день за 2026-12-01 согласуется с тремя предыдущими пустыми/почти пустыми прогонами (2026-11-28..30, run_log тех дней): реальных новых анонсов за это окно, похоже, не было независимо от сетевых ограничений."
+}
