@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T05:06:18Z",
+  "environment_note": "Седьмой подряд день (2026-11-28..12-03) с тем же сетевым ограничением окружения. Проверено напрямую curl на старте прогона: доступны только www.anthropic.com (200), голый youtube.com (301, но редиректит на www.youtube.com, который CONNECT 403 — т.е. фактически недоступен для фидов/yt-dlp), generativelanguage.googleapis.com (содержательный 404/403 от самого Google, хост не блокируется прокси), github.com (клоны проходят). Все остальные источники из sources.yaml (openai.com, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, hn.algolia.com, news.smol.ai, tldr.tech, www.latent.space, www.oneusefulthing.org, www.youtube.com, reddit.com) — CONNECT 403/timeout на уровне агент-прокси. Основной канал — WebSearch, как и предписано для облачной песочницы. Дополнительно: попытался исправить это на уровне окружения через create_environment (отдельное окружение для репозитория с нужными хостами) — вызов отклонён автоматически, т.к. в routine-прогоне без живого пользователя подтверждение недоступно ('nobody is present on this routine run'); сообщаю об этом пользователю в финальном отчёте/пуш-уведомлении, повторно в этом прогоне не пытался. Отдельная проблема, независимая от сети: WebSearch по всем источникам систематически отдаёт материалы многомесячной давности как 'последние' (вплоть до конца 2025) — индекс поиска в этой среде заметно отстаёт, это не позволяет компенсировать блокировку прямого fetch даже там, где обычно компенсирует (см. прошлые прогоны).",
+  "sources": [
+    {"source": "anthropic blog (WebFetch, прямой)", "status": "ok", "candidates": 1, "note": "www.anthropic.com доступен напрямую; получен полный список. Единственный пункт с датой 2 декабря — 'Joint statement on transition to post-quantum cryptography' (категория Security), без описания на странице; пункт с датой 3 декабря — пустой заголовок без содержания (похоже на технический рендер даты, не статья). Остальное — уже опубликованные анонсы Fable/Mythos 5.2 (9 ноября) и IPO-новости (18-20 ноября)"},
+    {"source": "anthropic (WebSearch x2)", "status": "ok", "candidates": 0, "note": "подтверждённых новых пунктов после уже опубликованного (Fable/Mythos 5.2, IPO) не найдено; упоминания Opus 4.6/4.8 — явные артефакты устаревшего индекса"},
+    {"source": "post-quantum joint statement — уточняющий поиск", "status": "empty", "candidates": 0, "note": "не нашёл текста/состава подписантов; по формату это не 'новая функция/подход к LLM', а межотраслевое заявление о безопасности — не включено по теме, даже если бы подтвердилось"},
+    {"source": "openai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403, не в allowlist"},
+    {"source": "openai (WebSearch x2)", "status": "ok", "candidates": 0, "note": "GPT-6.2 Astra/Sol (уже опубликовано 17 ноября), Rosalind Biodefense, GPT-5.5 Instant — без надёжных декабрьских дат; ничего новее уже известного"},
+    {"source": "google deepmind/gemini blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403"},
+    {"source": "google/gemini (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Gemini Decisions API (уже опубликовано 11 ноября), 'Gemini 4 в доработке' — неофициальный слух без даты; Gemini Drops последний найденный — февраль 2026 (индекс сильно отстаёт)"},
+    {"source": "meta ai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403"},
+    {"source": "meta (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Muse Ember (уже опубликовано 10 ноября), прочее — июль 2026 и ранее; ничего декабрьского"},
+    {"source": "xai news (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403"},
+    {"source": "xai/grok (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Grok 4.7 (21 сентября, уже вне окна и ранее не публиковалось впервые сейчас — проверено, отсутствует значимость новизны), ретайры моделей в release notes — не продуктовые новости; ничего декабрьского"},
+    {"source": "mistral news (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403"},
+    {"source": "mistral (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Large 4/Small 4/Leanstral без новых декабрьских дат; индекс путает с Mistral 3 от 2 декабря 2025"},
+    {"source": "deepseek news (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403"},
+    {"source": "deepseek (WebSearch x2)", "status": "empty", "candidates": 0, "note": "последний подтверждённый — V4.1-Flash-1017 (13 ноября); индекс путает с V3.2 от 1 декабря 2025"},
+    {"source": "HN API (hn.algolia.com)", "status": "blocked", "candidates": 0, "note": "CONNECT 403"},
+    {"source": "HN (WebSearch site:news.ycombinator.com)", "status": "empty", "candidates": 0, "note": "site: вернул только профили пользователей, не статьи; тредов за декабрь 2026 не найдено"},
+    {"source": "агрегаторы smol.ai/tldr.tech (WebFetch)", "status": "blocked", "candidates": 0, "note": "CONNECT 403"},
+    {"source": "simonwillisonblog-backup (git clone, не заблокирован)", "status": "ok", "candidates": 0, "note": "свежий клон (blog_blogmark по 2 декабря 23:59 UTC включительно). Новейшие blog_entry посты — 'Lenny's Podcast' (29 ноября, уже опубликован 30 ноября как видео) и 'Code-driven AI illustrations' (28 ноября, уже в seen_urls с 29 ноября). Новые blogmarks 1-2 декабря (Datasette Advent, ty 1.0, AT Protocol Spaces) — не об LLM-подходах, не включены"},
+    {"source": "reddit r/LocalLLaMA (WebSearch)", "status": "empty", "candidates": 0, "note": "индекс отдаёт материалы вплоть до апреля 2026 как 'последние'; декабрьских тредов 2026 нет"},
+    {"source": "расширенный проход (LLM news/AI model release/AI coding agent, 3 широких запроса)", "status": "empty", "candidates": 0, "note": "ничего датированного декабрём 2026, кроме уже известного"},
+    {"source": "эксперты-видео: Karpathy, AI Explained, Matt Wolfe, Nate Herk, Matt Pocock (RSS)", "status": "blocked", "candidates": 0, "note": "www.youtube.com CONNECT 403 подтверждено curl (connect_rejected); бэйр youtube.com редиректит на www.youtube.com и тоже недоступен"},
+    {"source": "эксперты-видео (WebSearch по каждому каналу)", "status": "empty", "candidates": 0, "note": "индекс не отдаёт ничего датированного последней неделей ни по одному из 5 каналов; у Karpathy и Matt Wolfe — материалы от сентября и ранее как 'последние'"},
+    {"source": "эксперты-статьи: Latent Space, Ethan Mollick (WebFetch)", "status": "blocked", "candidates": 0, "note": "www.latent.space, www.oneusefulthing.org — CONNECT 403"},
+    {"source": "эксперты-статьи (WebSearch)", "status": "empty", "candidates": 0, "note": "Mollick — архив по октябрь 2026 как 'новейший'; Latent Space — список эпизодов без надёжных дат, ничего декабрьского"},
+    {"source": "WebSearch 'best/popular LLM article this week'", "status": "empty", "candidates": 0, "note": "вернул итоги 2025 года и ежемесячные подборки daily.dev по январь-апрель 2026; декабрьского 2026 нет"},
+    {"source": "Gemini API (generativelanguage.googleapis.com) — проверка доступности видео-пайплайна", "status": "ok", "candidates": 0, "note": "хост не блокируется прокси (GEMINI_API_KEY в env есть); yt-dlp не установлен (pip install пропущен, т.к. видео для конспекта не найдено — делать нечего даже при наличии инструмента)"},
+    {"source": "create_environment (попытка расширить сеть окружения)", "status": "blocked", "candidates": 0, "note": "отклонено автоматически: 'needs a person's approval, nobody is present on this routine run'. Не ретраил. Нужен ручной запуск 'Run now' пользователем, чтобы подтвердить расширение сети, либо изменение окружения вручную в настройках"}
+  ],
+  "totals": {
+    "candidates": 1,
+    "published": 0,
+    "rejected": {"не по теме LLM-подходов (post-quantum statement)": 1, "уже опубликовано в предыдущих сводках": 4, "вне окна свежести/недатировано/неофициально": 0}
+  },
+  "video_pipeline": {
+    "gemini": "not run: новых видео не найдено",
+    "frames": "not run: новых видео не найдено; yt-dlp не устанавливался (не требовался)"
+  },
+  "degradation_flag": "Да, выше порога 1/3 — фактически почти все источники кроме anthropic.com, github.com и generativelanguage.googleapis.com заблокированы агент-прокси окружения (allowed_hosts по-прежнему только ['youtube.com','googlevideo.com'], причём youtube.com редиректит на заблокированный www.youtube.com). Это седьмой подряд день (28 ноября - 3 декабря) с пустой или почти пустой сводкой на фоне одной и той же сетевой картины. В этом прогоне дополнительно подтверждено: WebSearch-индекс в этой среде сильно отстаёт (месяцы, не дни) и не может надёжно компенсировать блокировку. Я попытался создать отдельное окружение с нужными хостами через create_environment — отклонено, так как routine идёт без пользователя. Нужно решение пользователя: подтвердить создание окружения при ручном запуске 'Run now' либо расширить сеть Default/создать окружение вручную в настройках."
+}
