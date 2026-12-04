@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T06:40:00Z",
+  "environment_note": "Восьмой подряд день (2026-11-28..12-04) с тем же сетевым ограничением окружения. Проверено напрямую curl в начале прогона по всем доменам из sources.yaml: доступен только www.anthropic.com (200, отдельная причина, не allowlist), github.com (400, но git clone проходит) и generativelanguage.googleapis.com (404, содержательный ответ самого Google). Остальное — openai.com, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, hn.algolia.com, news.smol.ai, tldr.tech, www.latent.space, www.oneusefulthing.org, reddit.com — CONNECT 403/000 на уровне агент-прокси. youtube.com формально в allowlist окружения (get_environment: allowed_hosts=['youtube.com','googlevideo.com']), но редиректит на www.youtube.com, который CONNECT 403 — то есть RSS-discovery и yt-dlp фактически недоступны, несмотря на allowlist. Основной канал — WebSearch (4 параллельных read-only recon-агента + 3 собственных расширенных запроса), как предписано для облачной песочницы. Отдельная проблема, независимая от сети: WebSearch-индекс в этой среде систематически путает годы и отстаёт на недели/месяцы — на запрос про декабрь 2026 годами получал материалы декабря 2025 и ноября 2025 как 'последние', 'Gemini 4 Neon'/'GLM-5.4'/'gpt-6.2-astra' фигурировали без надёжного декабрьского 2026 подтверждения. Ни один кандидат не прошёл порог (проверяемая дата в окне + первоисточник) ни по одному из ~20 проверенных источников.",
+  "sources": [
+    {"source": "anthropic blog (WebFetch, прямой)", "status": "ok", "candidates": 0, "note": "www.anthropic.com доступен напрямую; заголовок '4 дек' — пустой без статьи, '2 дек' — Joint statement on post-quantum cryptography (Security-категория, не продуктовая новость об LLM-подходах). Новейшее содержательное — Fable/Mythos 5.2 (9 ноя), уже опубликовано ранее"},
+    {"source": "anthropic (WebSearch x2)", "status": "ok", "candidates": 0, "note": "ничего декабрьского; Opus 4.6/4.8 — устаревшие артефакты индекса (февраль/май 2026); release notes новейшее — 30 ноября (projects beta), вне окна 36ч"},
+    {"source": "openai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND, не в allowlist"},
+    {"source": "openai (WebSearch x2)", "status": "ok", "candidates": 0, "note": "новейшее с проверяемой датой — 17 ноября (Responses API background completion + CSAM classifier); ничего декабрьского"},
+    {"source": "google deepmind/gemini blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND"},
+    {"source": "google/gemini (WebSearch x2)", "status": "ok", "candidates": 0, "note": "новейшее — Gemini 4 Argon (13 окт), Windows-приложение (10 сен); слух про 'Gemini 4 в доработке' без первоисточника — не включён"},
+    {"source": "meta ai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND"},
+    {"source": "meta (WebSearch x2)", "status": "ok", "candidates": 0, "note": "новейшее — Muse Wonder/Wonder Full (октябрь), Muse Spark 1.3 (2 сен); ничего декабрьского"},
+    {"source": "xai news (WebFetch)", "status": "blocked", "candidates": 0, "note": "000/connect failed"},
+    {"source": "xai/grok (WebSearch x2)", "status": "ok", "candidates": 0, "note": "новейшее — Grok 4.6 (12 авг), Grok Voice 3.0 (14 окт), ретайры в ноябре; ничего декабрьского"},
+    {"source": "mistral news (WebFetch)", "status": "blocked", "candidates": 0, "note": "000/connect failed"},
+    {"source": "mistral (WebSearch x2)", "status": "ok", "candidates": 0, "note": "новейшее — Large 4 Public Preview (6 окт), Voxtral 3 (14 окт); ничего надёжно датированного в окне"},
+    {"source": "deepseek news (WebFetch)", "status": "blocked", "candidates": 0, "note": "000/connect failed"},
+    {"source": "deepseek (WebSearch x2)", "status": "empty", "candidates": 0, "note": "последнее подтверждённое — V4/V4-Pro/V4-Flash (24 апр); индекс путает с V3.2 от декабря 2025"},
+    {"source": "HN API (hn.algolia.com)", "status": "blocked", "candidates": 0, "note": "000, пустой ответ"},
+    {"source": "HN (WebSearch site:news.ycombinator.com)", "status": "empty", "candidates": 0, "note": "только профили пользователей и старые дайджесты (до июня 2026); декабрьских 2026 тредов нет"},
+    {"source": "агрегаторы smol.ai/tldr.tech (WebFetch)", "status": "blocked", "candidates": 0, "note": "000/connect failed"},
+    {"source": "агрегаторы smol.ai/tldr.tech/aiweekly.co (WebSearch)", "status": "ok", "candidates": 0, "note": "индекс путает декабрь 2025 с декабрём 2026; найден выпуск aiweekly.co от 1 дек (тема slopaganda, не продуктовая новость); выпусков за 2-4 дек не найдено"},
+    {"source": "simonwillisonblog-backup (git clone, не заблокирован, обновлён 2026-12-04 01:15 UTC)", "status": "ok", "candidates": 0, "note": "blog_entry: новейший пост 29 ноя (Lenny's Podcast), уже опубликован ранее как видео. blog_blogmark за 1-3 дек: Datasette Advent Day 1-3, ty 1.0, AT Protocol Spaces — ни одно не про LLM-подходы"},
+    {"source": "расширенный проход (LLM news/AI model release/AI coding agent, 3 широких запроса)", "status": "empty", "candidates": 0, "note": "ничего датированного 2-4 декабря 2026, кроме уже известного (Gemini 4 Neon/GLM-5.4/gpt-6.2 без надёжного декабрьского подтверждения; Claude Code roundup от 18 ноя — вне окна)"},
+    {"source": "эксперты-видео: Karpathy, AI Explained, Matt Wolfe, Nate Herk, Matt Pocock (RSS)", "status": "blocked", "candidates": 0, "note": "www.youtube.com CONNECT 403 подтверждено curl на всех 5 фидах, несмотря на youtube.com/googlevideo.com в allowlist окружения; редирект с голого youtube.com ведёт на заблокированный www.-хост"},
+    {"source": "эксперты-видео (WebSearch по каждому каналу)", "status": "empty", "candidates": 0, "note": "4/5 каналов — материалы сентября-ноября как 'новейшие' (vidIQ-снимки показывают загрузки 11-12 ноября, вне окна 7 дней); AI Explained — только недатированные подкаст-зеркала"},
+    {"source": "эксперты-статьи: Latent Space, Ethan Mollick (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND"},
+    {"source": "эксперты-статьи (WebSearch)", "status": "empty", "candidates": 0, "note": "Latent Space — новейшее с датой (10 ноя, Mercor Series D) не про LLM-подходы; Mollick — архив индексируется по октябрь 2026"},
+    {"source": "WebSearch 'best/popular LLM article this week' (общий)", "status": "empty", "candidates": 0, "note": "агрегаторы по апрель 2026 и ранее; ничего декабрьского"},
+    {"source": "Gemini API (generativelanguage.googleapis.com) — проверка доступности видео-пайплайна", "status": "ok", "candidates": 0, "note": "хост не блокируется прокси (GEMINI_API_KEY в env есть), ffmpeg установлен; видео-пайплайн не запускался — кандидатов для конспекта не найдено"}
+  ],
+  "totals": {
+    "candidates": 0,
+    "published": 0,
+    "rejected": {"не найдено ни одного кандидата в окне с проверяемой датой и первоисточником": 0}
+  },
+  "video_pipeline": {
+    "gemini": "not run: новых видео не найдено",
+    "frames": "not run: новых видео не найдено"
+  },
+  "degradation_flag": "Да, выше порога 1/3 — почти все источники из sources.yaml, кроме anthropic.com, github.com, generativelanguage.googleapis.com, заблокированы агент-прокси окружения (allowed_hosts окружения: только youtube.com, googlevideo.com — и даже youtube.com на практике недоступен из-за редиректа на заблокированный www.youtube.com). Это восьмой подряд день (28 ноября - 4 декабря) с пустой или почти пустой сводкой на фоне одной и той же сетевой картины; четыре из них (1-4 декабря) — полностью нулевые по news И expert_content. WebSearch-индекс дополнительно систематически путает 2025/2026 год и отстаёт на недели. Автоматическая попытка расширить сеть окружения (create_environment) не предпринималась в этом прогоне — предыдущий прогон (2026-12-03) уже получил автоматический отказ с формулировкой 'needs a person's approval, nobody is present on this routine run'; повторная попытка в безлюдном routine даст тот же результат. Нужно решение пользователя: расширить allowed_hosts окружения 'Default' (добавить домены блогов моделей, hn.algolia.com, агрегаторы, www.youtube.com) через настройки или при ручном запуске подтвердить create_environment."
+}
