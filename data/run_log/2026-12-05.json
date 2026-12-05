@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T05:30:00Z",
+  "environment_note": "Прямой доступ (WebFetch) подтверждён только для www.anthropic.com (200 OK). Все остальные проверенные хосты дают ENOTFOUND на уровне egress-прокси сессии (вне allowlist): openai.com, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, news.smol.ai, simonwillison.net, hn.algolia.com, www.youtube.com. WebSearch доступен и отвечает, но его индекс для большинства источников (блоги вендоров, Simon Willison, Latent Space, One Useful Thing, Hacker News, YouTube-каналы) в этом прогоне отстаёт на 3-4+ недели от текущей даты (самые свежие найденные результаты — начало/середина ноября 2026, при этом сегодня 5 декабря). Это заметно хуже, чем задокументированное в SKILL.md отставание 1-2 дня для видео-дискавери. Широкий фолбэк-проход (LLM news/AI model release/coding agent update за дату и неделю, site:news.ycombinator.com) результата не дал. Это пятый подряд день (2026-12-01..05) с published=0 — похоже на системную деградацию окружения (сетевой allowlist + устаревший поисковый индекс), а не на случайное затишье.",
+  "sources": [
+    {"source": "anthropic blog (WebFetch)", "status": "ok", "candidates": 0, "note": "Последняя запись — 2 дек, совместное заявление о переходе на постквантовую криптографию (не продуктовая новость об LLM, не по теме); новых LLM-анонсов в окне lookback_hours=36 нет"},
+    {"source": "anthropic (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Индекс отстаёт, путаница в версиях моделей; ничего датированного декабрём 2026"},
+    {"source": "openai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND openai.com, не в allowlist"},
+    {"source": "openai (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Самое свежее датированное — 17 ноября (Responses API background completion, CSAM classifier); ничего за последние 36ч"},
+    {"source": "google/gemini blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND blog.google, не в allowlist"},
+    {"source": "google/gemini (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Самое свежее — Gemini 4 Argon, 13 окт; слух про Gemini 4 'в доработке' без первоисточника и даты — не включён"},
+    {"source": "meta/llama blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND ai.meta.com, не в allowlist"},
+    {"source": "meta/llama (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Индекс не новее 2025 для Llama-линейки; упоминание 'Meta abandons Llama for Muse Spark' — вторичный источник без даты, не подтверждено"},
+    {"source": "xai/grok blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND x.ai, не в allowlist"},
+    {"source": "xai/grok (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Самое свежее датированное — середина сентября (Grok Voice Transcribe 2.0); упоминание 'Grok 4.7' без даты и первоисточника — не включено"},
+    {"source": "mistral blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND mistral.ai, не в allowlist"},
+    {"source": "mistral (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Самое свежее датированное — Mistral Small 4, 6 окт; ничего новее"},
+    {"source": "deepseek blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND api-docs.deepseek.com, не в allowlist"},
+    {"source": "deepseek (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Последний релиз в индексе — DeepSeek V4 (24 апр 2026); ничего декабрьского"},
+    {"source": "aggregator: AI News (smol.ai) (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND news.smol.ai"},
+    {"source": "aggregator: Simon Willison linkblog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND simonwillison.net"},
+    {"source": "Hacker News API", "status": "blocked", "candidates": 0, "note": "ENOTFOUND hn.algolia.com (несмотря на note в sources.yaml о доступности из прошлых прогонов — сегодня недоступен)"},
+    {"source": "Hacker News (WebSearch site:)", "status": "ok", "candidates": 0, "note": "Индекс не новее июня 2026 для news.ycombinator.com; декабрьских тредов не найдено"},
+    {"source": "широкий фолбэк-проход (LLM news/model release/coding agent <дата>)", "status": "ok", "candidates": 0, "note": "3 запроса, везде индекс обрывается на ноябре 2026, ничего верифицируемого за целевую дату"},
+    {"source": "expert: Simon Willison (WebSearch, WebFetch)", "status": "blocked", "candidates": 0, "note": "WebFetch ENOTFOUND; WebSearch — свежее найденное non date-specific, самое точное — начало ноября; git-clone зеркала simonw/simonwillisonblog-backup в этом прогоне не пробовал (сначала нужен был бы повторный network allowlist check, см. ниже)"},
+    {"source": "expert: Andrej Karpathy (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Ничего нового за декабрь 2026; RSS-дискавери недоступен (youtube.com ENOTFOUND)"},
+    {"source": "expert: Latent Space (WebSearch)", "status": "ok", "candidates": 0, "note": "Самый свежий найденный выпуск — 10 ноября"},
+    {"source": "expert: AI Explained (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Без точных дат в выдаче, явно не из текущей недели"},
+    {"source": "expert: Ethan Mollick / One Useful Thing (WebSearch)", "status": "ok", "candidates": 0, "note": "Архив в выдаче обрывается на 20 окт"},
+    {"source": "expert: Matt Wolfe, Nate Herk, Matt Pocock (видео)", "status": "not_checked", "note": "Не проверялись отдельно — после системного ENOTFOUND на youtube.com и устойчивого ноябрьского потолка WebSearch по уже проверенным видео-экспертам дальнейшие попытки сочтены низковероятными; отмечаю как пропуск для прозрачности"}
+  ],
+  "totals": {
+    "candidates": 0,
+    "published": 0,
+    "rejected": {"не найдено ни одного кандидата в окне с проверяемой датой и первоисточником": 0}
+  },
+  "video_pipeline": {
+    "gemini": "not run: новых видео не найдено",
+    "frames": "not run: новых видео не найдено; yt-dlp не устанавливался (не требовался), ffmpeg доступен в PATH"
+  }
+}
