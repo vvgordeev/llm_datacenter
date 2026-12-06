@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Изображения, созданные кодом, полезнее картинок от image-моделей — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Simon Willison · 2026-11-28</span>
+      <span data-lang="en">Article digest · Simon Willison · 2026-11-28</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Изображения, созданные кодом, полезнее картинок от выделенных image-моделей</span>
+      <span data-lang="en">Code-driven AI illustrations are more useful than images from dedicated image models</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Главный тезис Саймона Уиллисона: у фронтирных текстовых LLM второй половины 2026 года резко выросли визуальное мышление и чувство дизайна. Если попросить такую модель нарисовать 2D-изображение (или даже 3D-модель), результат почти наверняка будет рабочим, а иногда и эстетически впечатляющим. Ключевое отличие от классических image-моделей в том, что картинка при этом <em>определена кодом</em> — SVG, HTML/CSS, сценарием для Blender — и поэтому её можно дальше редактировать без «порчи» от повторных проходов генерации, типичной для моделей с текстовым входом и растровым выходом.</span>
+      <span data-lang="en">Simon Willison's central claim: frontier text-output LLMs from the second half of 2026 have gotten sharply better at visual reasoning and design sense. Ask one to draw a 2D image — or even a 3D model — and you're very likely to get something usable, sometimes aesthetically impressive. The key difference from classic image models is that the picture is <em>defined by code</em> — SVG, HTML/CSS, a Blender script — so it can be edited further without the degradation that comes from repeated generation passes on text-input, bitmap-output models.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод на практике: постер про кракапо с Gemini 4 Neon</span><span data-lang="en">The method in practice: a kākāpō poster with Gemini 4 Neon</span></h2>
+    <p>
+      <span data-lang="ru">Уиллисон разбирает приём на собственном примере в AI Studio. Отправная точка — прямой текстовый запрос: «Создай SVG-постер в поддержку программы восстановления кракапо, сначала разберись с деталями исследования, сделай постер по-настоящему крутым, в графике 1970-х». Дальше идёт серия уточняющих правок обычным языком: «сделай кракапо более реалистичным, особенно морду (поищи референсы по картинкам)», «текст здесь не влезает в таблетку, почини», «и вот это тоже». Поскольку AI Studio не рендерит SVG «на лету», модель не видит собственные визуальные ошибки без обратной связи от человека — итерация идёт через словесное описание того, что не так, а не через правку конкретных узлов разметки.</span>
+      <span data-lang="en">Willison walks through the technique with his own example in AI Studio. The starting point is a plain text prompt: "Create an SVG poster promoting the Kakapo recovery project, research details first, make the poster look really cool and give it a 1970s graphic design." What follows is a series of plain-language refinements: "make the kakapo a bit more realistic, especially the face (image search for references)," "the text here doesn't fit the pill, fix it," "also these." Because AI Studio doesn't render SVG live, the model can't spot its own visual mistakes without human feedback — iteration happens by describing in words what's wrong, not by editing specific markup nodes.</span>
+    </p>
+    <p>
+      <span data-lang="ru">Итоговый постер получился убедительным: модель сама нашла через поиск Google актуальную статистику по популяции кракапо (и Уиллисон проверил — цифры верные), а также догадалась добавить на ветку ягоды дерева риму, без цветения которого у птиц не бывает сезона размножения. Но важнее самого результата — то, что <em>всё в нём остаётся редактируемым</em>: текст можно поправить прямо в SVG-коде или открыть файл в Inkscape, Adobe Illustrator или Boxy SVG и свободно редактировать визуально.</span>
+      <span data-lang="en">The final poster held up well: the model used Google Search on its own to find current kākāpō population figures (Willison checked — they're accurate), and it even thought to add rimu-tree berries to the branch, since the birds only breed in a mast-fruiting rimu season. But the result itself matters less than the fact that <em>everything in it stays editable</em>: you can fix the text directly in the SVG source, or open the file in Inkscape, Adobe Illustrator or Boxy SVG and edit it freely by hand.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда применять: не только SVG, и не только картинки</span><span data-lang="en">When to use it: not just SVG, and not just pictures</span></h2>
+    <p>
+      <span data-lang="ru">Приём обобщается далеко за пределы SVG. Модель, подключённая к агентному кодинговому окружению, может выполнять код для генерации изображений — а значит, целью становится любой визуальный формат, который можно представить файлом на диске или выводом скрипта: растровые файлы, HTML/CSS, 2D Canvas, сцены и шейдеры для Blender и WebGPU, PDF. Именно поэтому, по наблюдению Уиллисона, в последние месяцы взорвалась «вайб-разработка игр»: такие модели, как Claude Opus 5.5, GPT-6 Astra и Gemini 4 Neon, достаточно хороши, чтобы создавать игровые ассеты приемлемого качества — 3D-модели, текстуры, спрайты — полностью через написание кода. А раз ассет сделан кодом, доработать, переиспользовать и переосмыслить его — значит просто попросить модель написать ещё немного кода.</span>
+      <span data-lang="en">The technique generalizes well beyond SVG. A model hooked up to a coding-agent environment can execute code to produce images, so the target becomes any visual format expressible as a file on disk or a script's output: raster files, HTML/CSS, 2D Canvas, Blender and WebGPU scenes and shaders, PDF. That's part of why, as Willison notes, "vibe game development" has exploded in recent months: models like Claude Opus 5.5, GPT-6 Astra and Gemini 4 Neon are good enough to produce decent-quality game assets — 3D models, textures, sprites — entirely by writing code. And because the asset is code, tweaking, reusing or remixing it is just a matter of asking the model to write a little more code.</span>
+    </p>
+
+    <h2><span data-lang="ru">Ограничения: чем код-подход уступает выделенным image-моделям</span><span data-lang="en">Limits: where the code approach still loses to dedicated image models</span></h2>
+    <p>
+      <span data-lang="ru">Уиллисон честно обозначает границы метода. Выделенные image-модели (Stable Diffusion, DALL-E, Midjourney, а из LLM-варианта — Google Nano Banana и ChatGPT Images от OpenAI) за последние ~15 месяцев научились неплохо редактировать уже существующие изображения, сохраняя детали между итерациями разговора. У них остаются характерные слабости: искажения, заметные при увеличении масштаба, и текст, который модель рисует «напрямую» как форму, без гарантии консистентности, какую даёт обычная шрифтовая типографика. Кроме того, такие модели принципиально «плоские»: можно описать желаемое изменение текстом или аннотацией на картинке, но нельзя взять отдельный элемент или слой и напрямую им управлять. Если же нужна фотореалистичная картинка — выделенные модели по-прежнему вне конкуренции; для всего, что заботит самого Уиллисона — пояснительные диаграммы, редактируемые постеры, компоненты интерфейса, игровые ассеты — он ставит на изображения, порождённые кодом.</span>
+      <span data-lang="en">Willison is upfront about the method's limits. Dedicated image models (Stable Diffusion, DALL-E, Midjourney, and on the LLM side Google's Nano Banana and OpenAI's ChatGPT Images) have gotten fairly good over the past ~15 months at editing existing images while preserving detail across conversation turns. They still carry characteristic weaknesses: glitches visible on close zoom, and text the model renders directly as a shape, with none of the consistency a real font-based typography system guarantees. They're also fundamentally flat: you can describe a change in words or annotate an image to request it, but you can't grab an individual element or layer and manipulate it directly. For photorealistic images, dedicated models are still unmatched; but for everything Willison personally cares about — explanatory diagrams, editable posters, UI components, game assets — code-driven images are, in his view, the better bet.</span>
+    </p>
+
+    <h2><span data-lang="ru">Что это значит для Anthropic и «горького урока»</span><span data-lang="en">What it means for Anthropic, and the "bitter lesson"</span></h2>
+    <p>
+      <span data-lang="ru">Отдельная линия статьи — личная переоценка Уиллисона. После выхода Nano Banana и ChatGPT Images он был уверен, что у Anthropic образовался серьёзный продуктовый разрыв: у OpenAI и Google были сильные модели генерации изображений (и даже видео — Veo и теперь Omni у Google; у OpenAI SORA впоследствии свернули), а корпоративные контракты по-прежнему держатся на PowerPoint, так что хорошая image-модель казалась обязательной галочкой. На деле же Claude сегодня спокойно выдаёт визуально убедительные презентации и дизайн сайтов, а Claude Design предоставляет полноценную платформу дизайн-системы — и всё это построено вокруг изображений, порождаемых кодом. Уиллисон читает это как ещё один вариант «горького урока»: он был убеждён, что для дизайнерских задач клиентам нужна отдельная специализированная image-модель, но вместо этого текстовые LLM просто продолжали становиться способнее, пока не научились решать визуальный дизайн написанием кода.</span>
+      <span data-lang="en">A separate thread in the piece is Willison's own reassessment. After Nano Banana and ChatGPT Images shipped, he was convinced Anthropic had a serious product gap: OpenAI and Google both had strong image-generation models (and even generative video — Google's Veo and now Omni; OpenAI's Sora was later sunset), and the enterprise world still runs on PowerPoint, so a good image model seemed like a checkbox customers would expect. In practice, Claude now happily produces visually compelling presentations and website designs, and Claude Design provides a full design-system platform — all built around code-driven images. Willison reads this as another instance of the "bitter lesson": he was convinced a specialist image model was necessary to serve design customers, but instead text-output LLMs simply kept getting more capable until they could handle visual design by writing code.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

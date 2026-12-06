@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T05:10:30Z",
+  "news": [
+    {
+      "id": "2026-12-06-gemini-4-live",
+      "cluster_id": "google-gemini-4-live",
+      "models": ["google"],
+      "title": {
+        "ru": "Google выпустил Gemini 4 Live и Gemini 4 Live Translate: голосовой ответ за 0,39 секунды",
+        "en": "Google launches Gemini 4 Live and Gemini 4 Live Translate: 0.39-second spoken replies"
+      },
+      "summary": {
+        "ru": "2 декабря Google представил Gemini 4 Live — модель для реального времени с настраиваемым уровнем рассуждений, которая сокращает задержку до первого звука ответа до 0,39 секунды (более чем в 3 раза быстрее Gemini 3.8 Live) и умеет проактивно следить за камерой или экраном, вставляя реплики только когда это уместно. Gemini 4 Live Translate поддерживает более 70 языков (4900+ языковых пар) и выходит в Google Translate и Google Meet. Live уже доступен в Antigravity и приложении Gemini, разворачивается в Поиске.",
+        "en": "On December 2, Google unveiled Gemini 4 Live, a real-time model with adjustable reasoning that cuts time-to-first-audio to 0.39 seconds (over 3x faster than Gemini 3.8 Live) and can proactively watch a camera or screen feed, chiming in only when useful. Gemini 4 Live Translate covers 70+ languages (4,900+ language pairs) and is rolling out in Google Translate and Google Meet. Live is already live in Antigravity and the Gemini app, and is rolling out in Search."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Проактивный режим «смотрит и вмешивается по делу» и кратный скачок скорости голосового диалога меняют, как выглядит повседневное голосовое взаимодействие с ассистентом в массовых продуктах Google — но это развитие внутри уже знакомого формата Live, а не новый класс сценариев.",
+        "en": "The proactive watch-and-chime-in mode plus a multi-fold jump in voice latency change what everyday voice interaction with a mainstream Google assistant feels like — but it develops the existing Live format rather than opening a new class of scenarios."
+      },
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "opinions": [
+        {
+          "author": "PPC Land",
+          "stance": "positive",
+          "quote": {
+            "ru": "Сокращение задержки голосового ответа до 0,39 секунды и поддержка 4900+ языковых пар выводят Live-перевод на новый уровень отзывчивости для реального разговора.",
+            "en": "Cutting spoken-reply delay to 0.39 seconds and covering 4,900+ language pairs pushes Live translation to a new level of responsiveness for real conversation."
+          },
+          "url": "https://ppc.land/googles-gemini-4-live-cuts-spoken-reply-delay-to-0-39-seconds/"
+        },
+        {
+          "author": "обзор eesel.ai",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Тред на Hacker News за первые дни набрал лишь около 107 баллов и 18 комментариев, где основная жалоба — поведение модели в полнодуплексном режиме; отзывов на Reddit или G2 пока вообще нет.",
+            "en": "The Hacker News thread drew only about 107 points and 18 comments in its first days, with the main complaint about the model's full-duplex behavior; there are no Reddit or G2 reviews yet."
+          },
+          "url": "https://www.eesel.ai/blog/gemini-4-live-review"
+        },
+        {
+          "author": "Digg (обзор реакций)",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Анонс не уточняет цены, тарифы, поддерживаемые устройства и регионы, а сигналы о готовности корпоративного развёртывания противоречивы.",
+            "en": "The announcement doesn't spell out prices, plans, supported devices, or regions, and gives conflicting signals about whether enterprise rollout is actually ready."
+          },
+          "url": "https://digg.com/ai/o9uztpeg"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Синхронный устный перевод разговора на встрече в Google Meet более чем на 70 языков",
+            "en": "Live spoken translation of a Google Meet conversation across 70+ languages"
+          },
+          "url": "https://androidauthority.com/gemini-4-live-and-live-translate-launch-3742277/"
+        },
+        {
+          "text": {
+            "ru": "Проактивный ассистент, который следит за экраном или камерой и подсказывает только когда это действительно нужно",
+            "en": "A proactive assistant that watches your screen or camera feed and speaks up only when it's actually useful"
+          },
+          "url": "https://testingcatalog.com/google-launches-gemini-4-live-and-gemini-4-live-translate"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-claude-projects-team-enterprise",
+      "cluster_id": "anthropic-claude-code-projects",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "Новая версия Claude Projects выходит в бету для Team и Enterprise, по умолчанию включится 9 декабря",
+        "en": "Redesigned Claude Projects reaches beta on Team and Enterprise, defaulting on December 9"
+      },
+      "summary": {
+        "ru": "30 ноября Anthropic расширила на тарифы Team и Enterprise редизайн Projects, впервые опробованный в сентябре на части Pro/Max-пользователей: один проект получает координирующий чат, который разбирает задачу на параллельные треды (отдельные облачные Claude Code-сессии на своих ветках), использующие общую память проекта и продолжающие работу после закрытия ноутбука. Для подходящих Team-организаций Projects включится по умолчанию 9 декабря, если владелец явно не оставит их выключенными; на Enterprise включение остаётся ручным и недоступно организациям с HIPAA-конфигурацией, нулевым хранением данных, собственными ключами шифрования или сторонними провайдерами вроде Bedrock.",
+        "en": "On November 30, Anthropic extended the Projects redesign first trialed in September with some Pro/Max users to Team and Enterprise plans: a project gets a coordinator chat that splits work into parallel threads — separate Claude Code cloud sessions on their own branches — sharing project memory and continuing after you close your laptop. For eligible Team organizations, Projects turns on by default December 9 unless an Owner explicitly keeps it disabled; on Enterprise it stays opt-in and is unavailable to organizations with HIPAA configuration, zero data retention, customer-managed encryption keys, or third-party providers like Bedrock."
+      },
+      "impact_score": 5,
+      "impact_reason": {
+        "ru": "Делает паттерн «координатор делегирует работу параллельным агентным сессиям», обкатанный в узкой бете, поведением по умолчанию для массовых корпоративных тарифов — заметный сдвиг именно в охвате и принятых-по-умолчанию привычках работы, а не в самой технике.",
+        "en": "Turns the \"coordinator delegates to parallel agent sessions\" pattern, tested in a narrow beta, into default behavior for mainstream corporate plans — a real shift in reach and default work habits, even though the underlying technique itself isn't new."
+      },
+      "source_url": "https://claude.com/blog/claude-projects-beta-on-team-and-enterprise",
+      "opinions": [
+        {
+          "author": "VentureBeat",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Несмотря на новые админ-инструменты для Team и Enterprise, Anthropic подтвердила, что пятичасовые лимиты использования для премиальных мест на этих тарифах остаются такими же, как у Max 5x — критики по-прежнему требуют убрать лимиты вовсе.",
+            "en": "Despite the new admin tooling for Team and Enterprise, Anthropic confirmed the five-hour usage limits for premium seats on those plans stay the same as on Max 5x — critics are still pushing for limits to be removed entirely."
+          },
+          "url": "https://venturebeat.com/ai/enterprise-claude-gets-admin-compliance-tools-just-not-unlimited-usage"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Подготовка к запуску продукта, разбор потока тикетов поддержки, правки конфигурации по всему репозиторию, миграция библиотек — примеры из самого анонса Anthropic",
+            "en": "Launch preparation, support-ticket triage, repo-wide config changes, library migrations — examples from Anthropic's own announcement"
+          },
+          "url": "https://claude.com/blog/claude-projects-beta-on-team-and-enterprise"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-claude-managed-agents-bedrock",
+      "cluster_id": "anthropic-managed-agents-bedrock",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "Claude Managed Agents вышли в превью на Amazon Bedrock",
+        "en": "Claude Managed Agents reach public preview on Amazon Bedrock"
+      },
+      "summary": {
+        "ru": "1 декабря Anthropic и AWS запустили Claude Managed Agents на Amazon Bedrock: сервис работает и выставляет счета через AWS, доступ управляется через IAM. На время превью Bedrock не добавляет наценку сверх платы Anthropic за активный час сессии агента ($0.08) плюс токены. HIPAA BAA пока покрывает не все под-функции Managed Agents.",
+        "en": "On December 1, Anthropic and AWS launched Claude Managed Agents on Amazon Bedrock: AWS runs and bills the service, and access is governed through IAM. During the preview, Bedrock adds no markup on top of Anthropic's $0.08 per active agent session-hour plus tokens. HIPAA BAA coverage doesn't yet extend to every Managed Agents sub-feature."
+      },
+      "impact_score": 4,
+      "impact_reason": {
+        "ru": "Даёт AWS-ориентированным предприятиям способ разворачивать и администрировать агентов Claude через уже привычную инфраструктуру governance (IAM, биллинг AWS), не затрагивая саму агентную технологию.",
+        "en": "Gives AWS-centric enterprises a way to deploy and govern Claude agents through governance infrastructure they already run (IAM, AWS billing) without changing the underlying agent technology itself."
+      },
+      "source_url": "https://claude.com/blog/claude-managed-agents-for-amazon-bedrock",
+      "opinions": [
+        {
+          "author": "AlphaSignal",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Материал подаёт запуск как способ считать агентов, рабочие пространства и ключи шифрования по той же модели plan-and-apply, что и остальную инфраструктуру, но подчёркивает, что ценовые условия превью ещё не говорят о реальной экономике на этапе GA.",
+            "en": "Coverage frames the launch as handling agents, workspaces and encryption keys with the same plan-and-apply model as other infrastructure, but notes preview pricing terms don't yet establish the real economics once the service reaches general availability."
+          },
+          "url": "https://alphasignal.ai/news/anthropic-s-claude-managed-agents-hit-amazon-bedrock-cutting-costs-by-41"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Перенос уже работающего агента Claude на управление через Bedrock/IAM за несколько дней без переписывания логики агента",
+            "en": "Moving an already-running Claude agent under Bedrock/IAM governance in a few days without rewriting the agent's own logic"
+          },
+          "url": "https://claude.com/blog/claude-managed-agents-for-amazon-bedrock"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-claude-apple-watch",
+      "cluster_id": "anthropic-apple-watch",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "Claude стал доступен на Apple Watch",
+        "en": "Claude is now available on Apple Watch"
+      },
+      "summary": {
+        "ru": "1 декабря Anthropic выпустила голосовое приложение Claude для Apple Watch на всех тарифах, включая бесплатный. Приложение требует watchOS 26+ и актуальную версию Claude на привязанном iPhone; можно начинать и продолжать разговоры голосом и подтверждать действия инструментов прямо с запястья. На Enterprise-тарифе приложение по умолчанию выключено и требует ручного включения администратором.",
+        "en": "On December 1, Anthropic shipped a voice-first Claude app for Apple Watch, available on every plan including Free. It requires watchOS 26+ and an up-to-date Claude app on the paired iPhone; users can start and resume voice conversations and approve tool actions right from the wrist. On Enterprise, the app is off by default and must be turned on manually by an administrator."
+      },
+      "impact_score": 3,
+      "impact_reason": {
+        "ru": "Расширяет существующий голосовой чат на новую точку входа (запястье), но не добавляет новой возможности самой модели.",
+        "en": "Extends existing voice chat to a new touchpoint (the wrist) but doesn't add any new capability to the model itself."
+      },
+      "source_url": "https://claude.com/changelog",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Голосовой чат с Claude и просмотр календаря/напоминаний прямо с часов, без необходимости доставать телефон",
+            "en": "Voice chat with Claude and checking calendar/reminders straight from the watch without reaching for the phone"
+          },
+          "url": "https://www.igeeksblog.com/claude-apple-watch-app/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-06-claude-terraform-provider",
+      "cluster_id": "anthropic-terraform-provider",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "Anthropic выпустила Terraform-провайдер для управления Claude Platform как кодом",
+        "en": "Anthropic ships a Terraform provider to manage Claude Platform as code"
+      },
+      "summary": {
+        "ru": "3 декабря Anthropic представила бета-версию официального Terraform-провайдера (anthropics/anthropic): он описывает как код рабочие пространства, сервисные аккаунты, правила федерации и ресурсы Managed Agents — агентов, окружения, хранилища секретов, скиллы. Требует Terraform 1.11+ и вход через ant CLI; защита от удаления включена по умолчанию, terraform destroy не пройдёт без её явного отключения.",
+        "en": "On December 3, Anthropic unveiled a beta official Terraform provider (anthropics/anthropic) that codifies workspaces, service accounts, federation rules, and Managed Agents resources — agents, environments, secret vaults, skills. It requires Terraform 1.11+ and sign-in via the ant CLI; deletion protection is on by default, so terraform destroy fails until it's explicitly turned off."
+      },
+      "impact_score": 3,
+      "impact_reason": {
+        "ru": "Удобство для платформенных/devops-команд при управлении ресурсами Claude, но не меняет ни возможности моделей, ни подходы к их использованию.",
+        "en": "A convenience for platform/devops teams managing Claude resources, but it changes neither model capability nor usage patterns."
+      },
+      "source_url": "https://claude.com/changelog",
+      "opinions": [
+        {
+          "author": "AlphaSignal",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Теперь агентами, рабочими пространствами и ключами шифрования Claude можно управлять тем же циклом plan-and-apply, что и остальной инфраструктурой — но схема ресурсов ещё может измениться в бете, так что лок-файл стоит зафиксировать.",
+            "en": "Claude agents, workspaces and encryption keys can now go through the same plan-and-apply cycle as the rest of your infrastructure — but the resource schema may still change during beta, so pin your lock file."
+          },
+          "url": "https://alphasignal.ai/news/anthropic-drops-a-terraform-provider-to-manage-claude-agents-like-infrastructure"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Git фиксирует, кто и когда изменил агента или рабочее пространство; CI проверяет предлагаемые изменения перед apply; откат — через правку HCL и повторный terraform apply",
+            "en": "Git records who changed an agent or workspace and when; CI validates proposed changes before apply; rollback is editing the HCL and running terraform apply again"
+          },
+          "url": "https://ai-tldr.dev/releases/anthropic-claude-terraform-provider/"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-06-willison-code-driven-illustrations",
+      "type": "article",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "Изображения, созданные кодом, полезнее, чем картинки от выделенных моделей-генераторов",
+        "en": "Code-driven AI illustrations are more useful than images from dedicated image models"
+      },
+      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+      "summary": {
+        "ru": "Саймон Уиллисон показывает на примере постера про попугая кракапо, как текстовые LLM второй половины 2026 года (Gemini 4 Neon, Claude Opus 5.5, GPT-6 Astra) — через код (SVG, HTML/CSS, Canvas, Blender-скрипты) — обходят выделенные модели-генераторы изображений там, где важна редактируемость и точность данных.",
+        "en": "Simon Willison uses a kākāpō conservation poster to show how late-2026 text-output LLMs (Gemini 4 Neon, Claude Opus 5.5, GPT-6 Astra) — working through code (SVG, HTML/CSS, Canvas, Blender scripts) — beat dedicated image-generation models wherever editability and factual precision matter."
+      },
+      "note_page": "notes/articles/code-driven-ai-illustrations-beat-dedicated-image-models.html"
+    },
+    {
+      "id": "2026-12-06-willison-coding-is-solved",
+      "type": "article",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "Код решён — что теперь? Второй разговор с Lenny's Podcast",
+        "en": "Coding is solved — now what do we do? A follow-up on Lenny's Podcast"
+      },
+      "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+      "summary": {
+        "ru": "Второе за год появление Саймона Уиллисона в подкасте Ленни Рачицки: что изменилось в инженерии за 12 месяцев повсеместного использования кодинг-агентов — какие инженерные навыки остаются нужны, почему автор не боится «захвата ИИ» из-за отсутствия у агентов собственной воли, и как выглядит на практике тезис «50% инженеров пишут 95% кода с ИИ».",
+        "en": "Simon Willison's second appearance this year on Lenny Rachitsky's podcast: what has changed in software engineering over twelve months of widespread coding-agent adoption — which engineering skills still matter, why he isn't scared of an \"AI takeover\" given agents lack their own agency, and what the \"50% of engineers writing 95% of their code with AI\" prediction looks like in practice."
+      },
+      "note_page": "notes/articles/coding-is-solved-what-comes-next-for-software-engineers.html"
+    }
+  ]
+}

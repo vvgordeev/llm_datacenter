@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T05:10:30Z",
+  "environment_note": "Седьмой подряд день системной деградации облачного окружения: egress-прокси пропускает по сути только anthropic.com/claude.com (и youtube.com/googlevideo.com по имени хоста, но не www.youtube.com, через который реально идут запросы yt-dlp и RSS — так что видео-пайплайн всё равно недоступен). Все остальные домены из config/sources.yaml — openai.com, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, news.smol.ai, tldr.tech, simonwillison.net, hn.algolia.com, news.ycombinator.com, reddit.com, latent.space, oneusefulthing.org, releasebot.io, neoteo.com — дают ENOTFOUND на уровне агент-прокси (не antibot конкретного сайта, а отказ на CONNECT). В начале прогона была запрошена персональная облачная среда с явным network allowlist под эти хосты (create_environment, switch_session=network_only) — отклонено автоматически: 'нужно подтверждение человека, а в routine-прогоне его нет'. Из-за этого: (1) прямой WebFetch источников почти везде недоступен, кроме anthropic.com/claude.com; (2) видео-пайплайн (yt-dlp, RSS-дискавери по каналам экспертов) полностью заблокирован, несмотря на GEMINI_API_KEY в окружении и доступный ffmpeg; (3) для Simon Willison сработал задокументированный в SKILL.md обходной путь — git clone simonwillisonblog-backup (GitHub-прокси работает отдельно от общего egress-прокси и не подчиняется тому же allowlist), это и дало единственный реально прочитанный полнотекстовый источник. WebSearch отработал устойчиво и в этот раз догнал по свежести: впервые за семь дней нашлись события с 1-3 декабря 2026, а не только ноябрьские/более старые. Пожалуйста, рассмотрите одобрение create_environment в следующем интерактивном запуске (кнопка 'Run now' с подтверждением) — иначе деградация будет повторяться.",
+  "sources": [
+    {"source": "anthropic blog (WebFetch)", "status": "ok", "candidates": 0, "note": "Единственный новый пункт в окне — совместное с OpenAI заявление о криптографии (не продуктовая LLM-новость, не по теме)"},
+    {"source": "anthropic (WebSearch x2)", "status": "ok", "candidates": 1, "note": "Через claude.com/changelog и claude.com/blog нашлись реальные декабрьские пункты: Projects (бета Team/Enterprise), Managed Agents на Bedrock, Apple Watch, Terraform-провайдер — 4 кандидата отобраны в сводку"},
+    {"source": "openai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND openai.com"},
+    {"source": "openai (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Единственный найденный декабрьский кандидат (GPT-5.6 Sol) оказался анонсом от 26 июня 2026 — индекс спутал даты, не включено"},
+    {"source": "google/gemini blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND blog.google"},
+    {"source": "google/gemini (WebSearch x2 + уточняющий поиск)", "status": "ok", "candidates": 1, "note": "Gemini 4 Live / Live Translate (2 декабря) подтверждён по заголовку и содержанию в нескольких независимых источниках (androidauthority, ppc.land, testingcatalog, itechpost, 9to5google) — включён"},
+    {"source": "meta/llama blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND ai.meta.com"},
+    {"source": "meta/llama (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Ничего декабрьского; упоминания Muse Spark без точных дат"},
+    {"source": "xai/grok blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND x.ai"},
+    {"source": "xai/grok (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Самое свежее подтверждённое — Grok 4.6, август; упоминания Grok 4.7 без даты и первоисточника"},
+    {"source": "mistral blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND mistral.ai"},
+    {"source": "mistral (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Самое свежее — Mistral Large 4 Public Preview, октябрь; декабрьского GA весов не найдено"},
+    {"source": "deepseek blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND api-docs.deepseek.com"},
+    {"source": "deepseek (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Последний релиз в индексе — V4, апрель 2026"},
+    {"source": "aggregator: AI News (smol.ai) (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND news.smol.ai"},
+    {"source": "aggregator: TLDR AI (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND tldr.tech"},
+    {"source": "aggregator: Simon Willison linkblog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND simonwillison.net; discovery выполнен через git-зеркало (см. ниже)"},
+    {"source": "Hacker News API", "status": "blocked", "candidates": 0, "note": "ENOTFOUND hn.algolia.com"},
+    {"source": "Hacker News (WebFetch news.ycombinator.com)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND news.ycombinator.com"},
+    {"source": "r/LocalLLaMA (WebFetch)", "status": "blocked", "candidates": 0, "note": "сетевой уровень отказал (не ENOTFOUND-формулировка, но тот же эффект)"},
+    {"source": "широкий фолбэк-проход (LLM news / AI model release <дата>)", "status": "ok", "candidates": 0, "note": "Повторил LLM news December 5 2026 и OpenAI announcement December 2026 — без новых кандидатов сверх уже найденных через claude.com/blog.google"},
+    {"source": "expert: Simon Willison — WebFetch", "status": "blocked", "candidates": 0, "note": "ENOTFOUND simonwillison.net"},
+    {"source": "expert: Simon Willison — git clone simonwillisonblog-backup (обходной путь из SKILL.md)", "status": "ok", "candidates": 2, "note": "GitHub-прокси отработал в обход общего egress-блока; из blog_entry.ndjson за последние ~7 дней отобраны 2 полнотекстовые статьи по теме (29 и 28 ноября), обе опубликованы в сводке"},
+    {"source": "expert: Andrej Karpathy (видео, RSS/WebSearch)", "status": "blocked", "candidates": 0, "note": "youtube.com в allowlist по имени хоста, но фактические запросы идут на www.youtube.com — ENOTFOUND; WebSearch не нашёл датированных декабрём загрузок"},
+    {"source": "expert: AI Explained (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Самое свежее найденное — без точной декабрьской даты"},
+    {"source": "expert: Latent Space (WebFetch + WebSearch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND latent.space"},
+    {"source": "expert: Ethan Mollick / One Useful Thing (WebFetch + WebSearch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND oneusefulthing.org"},
+    {"source": "expert: Matt Wolfe, Nate Herk, Matt Pocock (видео)", "status": "blocked", "candidates": 0, "note": "Тот же блок www.youtube.com, что и для Karpathy; не проверялись отдельно по видео-каналам — только общий WebSearch, без находок"}
+  ],
+  "totals": {
+    "candidates": 7,
+    "published": 5,
+    "rejected": {"не подтверждена дата/первоисточник (GPT-5.6 Sol — старый анонс)": 1, "не по теме (криптография, не LLM-фича)": 1}
+  },
+  "video_pipeline": {
+    "gemini": "not attempted: ни одного кандидата видео не найдено (YouTube-дискавери полностью заблокирован на сетевом уровне)",
+    "frames": "error: yt-dlp не может подключиться — 'Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)' на www.youtube.com, несмотря на youtube.com/googlevideo.com в allowlist окружения"
+  },
+  "expert_content_shortfall": "Опубликовано 2 из требуемых минимум 5 (limits.min_expert_total) статей+видео. Карпати/AI Explained/Latent Space/Mollick/Matt Wolfe/Nate Herk/Matt Pocock — все недоступны по сети в этом прогоне (см. sources выше). Не стал растягивать до 5 выдумыванием содержания по WebSearch-пересказам без доступа к полному тексту — это противоречило бы правилу 'не выдумывать'."
+}
