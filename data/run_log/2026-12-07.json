@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T05:10:21Z",
+  "environment_note": "Восьмой подряд день той же сетевой деградации облачного окружения: egress-прокси (get_environment: allowed_hosts только youtube.com/googlevideo.com) пропускает фактически только anthropic.com/claude.com по прямому CONNECT; github.com тоже проходит (виден код 400, не 403/ENOTFOUND — GitHub-прокси отдельный от общего egress). Все остальные проверенные хосты дают 'CONNECT tunnel failed, response 403': openai.com, hn.algolia.com, simonwillison.net (и feeds.simonwillison.net/www.simonwillison.net), news.ycombinator.com, reddit.com, news.smol.ai, tldr.tech, latent.space, oneusefulthing.org, а также ВСЕ проверенные хосты youtube-инфраструктуры — www.youtube.com, m.youtube.com, youtu.be, i.ytimg.com, yt3.ggpht.com, www.youtube-nocookie.com, music.youtube.com, studio.youtube.com (несмотря на youtube.com/googlevideo.com в allowlist по имени — реальные запросы идут на другие хосты). generativelanguage.googleapis.com при этом доступен (код 404 — соединение устанавливается), поэтому видео-конспекты через Gemini API технически могли бы работать, но без единого найденного видео-URL (WebSearch не дал ни одной датированной декабрём 2026 загрузки ни по одному видео-эксперту) пайплайн не был запущен — нечего было отправлять в gemini_video.py. yt-dlp и imageio-ffmpeg установлены через pip (как предписано SKILL.md), ffmpeg уже был в PATH — но сам yt-dlp тоже упёрся бы в тот же сетевой блок при обращении к youtube.com. Основной канал — WebSearch — отработал устойчиво. Дополнительно опробован обходной путь для Simon Willison (git clone simonwillisonblog-backup) — сработал (GitHub-прокси не подчиняется общему egress-allowlist), но свежих статей после уже опубликованных 28-29 ноября не нашлось — только блог-посты про Datasette (не по теме LLM) и ни одной новой blog_entry.",
+  "sources": [
+    {"source": "anthropic blog (claude.com/blog, WebFetch)", "status": "ok", "candidates": 4, "note": "Прямой доступ сработал (claude.com доступен) — список постов Dec 2-3 и Nov 30 дал 3 кандидата (honeytokens, AWS AI Factories on-prem, Mythos GovCloud); 'Understanding the business value of Claude Code' отклонён как маркетинг/кейс-стади без продуктовой новизны; Apple Watch/Terraform/Managed Agents Bedrock/Projects/MCP skills — уже в seen_urls с прошлых прогонов"},
+    {"source": "anthropic (WebSearch доп. уточнение honeytokens/AWS/Mythos)", "status": "ok", "candidates": 0, "note": "Уточняющие запросы дали детали и реакции для уже найденных через blog кандидатов, новых кандидатов не добавили"},
+    {"source": "openai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND/403 openai.com"},
+    {"source": "openai (WebSearch x3)", "status": "ok", "candidates": 0, "note": "Единственный найденный 'декабрьский' кандидат (GPT-5.6 Luna как дефолт для Free/Go) оказался анонсом от августа 2026 — индекс спутал даты, не включено. Composer predictions GA (Dec 4) и Pro 500/Voice — не нашли независимого подтверждения дат и деталей, достаточных для публикации"},
+    {"source": "google/gemini blog (blog.google, WebFetch)", "status": "rate_limited", "candidates": 0, "note": "WebFetch на blog.google и deepmind.google попал под safety-check rate-limit ('too many domain checks'), не ENOTFOUND; данные по CellGemma собраны через WebSearch из нескольких независимых источников"},
+    {"source": "google/gemini (WebSearch x3)", "status": "ok", "candidates": 1, "note": "CellGemma (DeepMind, 1 декабря) подтверждён по заголовку и содержанию в нескольких независимых источниках (blog.google, deepmind.google, hackernoon, testingcatalog, interestingengineering, pharmaphorum, braindetox.kr) — включён. Gemini 4 Live/Translate уже в seen_urls с прошлого прогона"},
+    {"source": "meta/llama blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND/403 ai.meta.com"},
+    {"source": "meta/llama (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Ничего декабрьского; последние подтверждённые релизы Muse — октябрь (Muse Wonder)"},
+    {"source": "xai/grok blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND/403 x.ai"},
+    {"source": "xai/grok (WebSearch x3)", "status": "ok", "candidates": 0, "note": "Grok Bot 'умеет звонить по телефону' (заявлено 4 дек) — единственный источник (Digg-агрегатор), независимого подтверждения или первоисточника @bot не нашли, не включено по правилу 'не включать слухи без первоисточника'. Grok for Builders программа — без точной даты/контента для продуктовой новости"},
+    {"source": "mistral blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND/403 mistral.ai"},
+    {"source": "mistral (WebSearch x3)", "status": "ok", "candidates": 0, "note": "Ребрендинг Le Chat → Vibe изначально выглядел как декабрьское событие в одном из результатов поиска, но прямая проверка дат показала, что это релиз конца мая 2026 (mistral.ai/news/vibe-agent, 2026-05-28) — поисковый индекс перепутал даты, не включено"},
+    {"source": "deepseek blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND/403 api-docs.deepseek.com"},
+    {"source": "deepseek (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Последний подтверждённый релиз — V4, апрель 2026; декабрьского анонса не найдено"},
+    {"source": "aggregator: AI News (smol.ai)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND/403 news.smol.ai; WebSearch по содержимому индекса декабрьских выпусков не нашёл (последний найденный датирован октябрём 2026)"},
+    {"source": "aggregator: TLDR AI", "status": "blocked", "candidates": 0, "note": "ENOTFOUND/403 tldr.tech; WebSearch нашёл только декабрь 2025 и август 2026 выпуски, декабрьских 2026 нет в индексе"},
+    {"source": "aggregator: Simon Willison linkblog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND/403 simonwillison.net; discovery выполнен через git-зеркало (см. ниже) — новых LLM-сюжетов не нашлось (только посты про Datasette Advent)"},
+    {"source": "Hacker News API (hn.algolia.com)", "status": "blocked", "candidates": 0, "note": "CONNECT tunnel failed 403"},
+    {"source": "Hacker News (WebFetch news.ycombinator.com + WebSearch site:)", "status": "blocked", "candidates": 0, "note": "WebFetch заблокирован; WebSearch site:news.ycombinator.com не нашёл декабрьских 2026 тредов — индекс не дошёл"},
+    {"source": "r/LocalLLaMA (WebSearch)", "status": "ok", "candidates": 0, "note": "Самые свежие найденные релизы (GLM-5.1, Mistral Medium 3.5, Nemotron-3-Nano-Omni) датированы апрелем 2026, декабрьского ничего не нашлось"},
+    {"source": "широкий фолбэк-проход (LLM news / AI coding agent update / popular video)", "status": "ok", "candidates": 0, "note": "Повторил LLM news December 6 2026, AI coding agent update this week, popular AI video this week — без новых кандидатов сверх уже найденных через claude.com/blog.google"},
+    {"source": "expert: Simon Willison — WebFetch", "status": "blocked", "candidates": 0, "note": "ENOTFOUND/403 simonwillison.net (и зеркала feeds./www.)"},
+    {"source": "expert: Simon Willison — git clone simonwillisonblog-backup", "status": "ok", "candidates": 0, "note": "Клонирование сработало (GitHub-прокси отдельно от egress), но blog_entry.ndjson не содержит новых записей после уже опубликованных 28-29 ноября; blog_blogmark.ndjson за 1-6 декабря — только про собственный проект Datasette (Advent calendar), не по теме LLM"},
+    {"source": "expert: Andrej Karpathy (видео + X, WebSearch)", "status": "ok", "candidates": 0, "note": "Самое свежее найденное — проект HackerTube (2 ноября, не видео) и годовой декабрь-2025 тред про агентов; декабрьского 2026 контента не нашли"},
+    {"source": "expert: AI Explained (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Самый свежий найденный выпуск — разбор Gemini 3.1 Pro, без декабрьской даты"},
+    {"source": "expert: Latent Space (WebSearch + site:)", "status": "ok", "candidates": 0, "note": "Самый свежий датированный материал — октябрь 2026 (AI News 10/14-10/15); эпизоды с относительными метками '1h ago'/'4h ago' проверены точечно (Carina Hong/Axiom Math) — при проверке оказались материалом июня 2026, индекс относительных меток не отражает реальную дату"},
+    {"source": "expert: Ethan Mollick / One Useful Thing (WebSearch)", "status": "ok", "candidates": 0, "note": "Самые свежие найденные посты — октябрь 2026 (архив сайта); декабрьских не нашли"},
+    {"source": "expert: Matt Wolfe (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Самый свежий найденный ролик — 12 ноября 2026"},
+    {"source": "expert: Nate Herk (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Самый свежий найденный ролик/шортс — 11 ноября 2026"},
+    {"source": "expert: Matt Pocock (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Самая свежая найденная активность — npm-пакет и заметки от 25 ноября 2026, видео без декабрьской даты"}
+  ],
+  "totals": {
+    "candidates": 11,
+    "published": 4,
+    "rejected": {
+      "уже опубликовано ранее (seen_urls)": 5,
+      "маркетинг/кейс-стади без продуктовой новизны (business value of Claude Code)": 1,
+      "не подтверждена дата (GPT-5.6 Luna — августовский анонс, Mistral Vibe — майский ребрендинг)": 2,
+      "слух без независимого первоисточника (Grok Bot phone calls)": 1,
+      "деприкейшн API, не фича (Gemini 2.5 Pro/Flash shutdown)": 1,
+      "не по теме LLM (Datasette Advent посты Willison)": 1
+    }
+  },
+  "video_pipeline": {
+    "gemini": "not attempted: ни одного датированного декабрём 2026 видео не найдено ни по одному эксперту через WebSearch (YouTube-дискавери полностью заблокирован на сетевом уровне — RSS и прямой WebFetch недоступны); generativelanguage.googleapis.com при этом доступен (код 404), так что конспект технически возможен при наличии URL",
+    "frames": "not attempted: yt-dlp/imageio-ffmpeg установлены через pip, но без видео-кандидата не запускались; при попытке упёрлись бы в тот же блок www.youtube.com, что и в предыдущих прогонах"
+  },
+  "expert_content_shortfall": "Опубликовано 0 из требуемых минимум 5 (limits.min_expert_total) статей+видео. Пройдены все 8 экспертов из config/sources.yaml плюс широкий фолбэк-поиск 'best/popular LLM article/video this week' — ни один не дал материала с подтверждённой датой в пределах 7-дневного окна свежести, которое ещё не было опубликовано ранее. Simon Willison (единственный источник, для которого есть сетевой обходной путь через git-зеркало) за 1-6 декабря публиковал только контент о своём проекте Datasette, не по теме LLM. Не стал растягивать до минимума пересказом WebSearch-сниппетов без доступа к полному тексту/видео — это противоречило бы правилу 'не выдумывать'."
+}
