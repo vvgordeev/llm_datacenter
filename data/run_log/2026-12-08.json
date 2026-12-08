@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T05:08:49Z",
+  "environment_note": "Девятый подряд день той же сетевой деградации облачного окружения: egress-прокси пропускает прямой CONNECT фактически только на claude.com/anthropic.com, github.com и generativelanguage.googleapis.com (код 404 — соединение устанавливается). Все остальные проверенные хосты дают 'getaddrinfo ENOTFOUND'/CONNECT 403: openai.com, hn.algolia.com, news.ycombinator.com, news.smol.ai, tldr.tech, cohere.com, huggingface.co, entrepreneur.com, fourweekmba.com, www.oneusefulthing.org, www.latent.space, а также вся инфраструктура youtube.com (webpage, RSS-фид videos.xml, yt-dlp через pip — всё упирается в 'Tunnel connection failed: 403 Forbidden'). Основной канал — WebSearch — отработал устойчиво, но его индекс по-прежнему отстаёт на 1-2+ дня для большинства источников. Обходной путь для Simon Willison (git clone simonwillisonblog-backup) сработал и на этот раз дал решающий улов: два новых поста от 7 декабря (Cohere Transcribe 2 live-app, LLM UI smells), которые WebSearch ещё не проиндексировал. yt-dlp/imageio-ffmpeg переустановлены через pip в начале прогона (требование SKILL.md), ffmpeg уже был в PATH — видео-пайплайн не запускался: ни одного датированного декабрём видео не найдено ни через WebSearch, ни через YouTube (полностью заблокирован на уровне прокси)."
+  ,
+  "sources": [
+    {"source": "anthropic blog (claude.com/blog, WebFetch)", "status": "ok", "candidates": 3, "note": "Прямой доступ сработал. Новые с прошлого прогона: 'How Anthropic's engineers turn ideas into AI agents' (Dec 7, методология — включена как expert_content), 'New ways to build with Claude on AWS' (Dec 2, роундап уже опубликованных Managed Agents for Bedrock + AWS AI Factories — отклонён как дубль), 'Claude Duet' (найден по ссылке, но дата Oct 21 — слишком старая для новости, не экспертный контент). Остальные посты списка уже в seen_urls"},
+    {"source": "anthropic research (anthropic.com/research, WebFetch)", "status": "ok", "candidates": 1, "note": "'Finding logic bugs without general-purpose bug oracles' (Dec 2) — найден через WebSearch, прочитан напрямую; включён как expert_content (метод + результаты)"},
+    {"source": "openai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND openai.com"},
+    {"source": "openai (WebSearch x4 + help.openai.com release notes)", "status": "ok", "candidates": 1, "note": "ChatGPT Tax Checkup (Dec 3) подтверждён несколькими независимыми вторичными источниками — включён (impact 2). Composer predictions GA (Dec 4) — противоречивые данные о статусе (бета vs GA), не включено, как и в прошлом прогоне. GPT-6.2 Sol/Astra retirement дата (Dec 23) — это план, не релиз, не включено"},
+    {"source": "google/gemini blog (WebFetch + WebSearch x3)", "status": "ok", "candidates": 0, "note": "Декабрьского анонса сверх уже опубликованного (Gemini 4 Live/Translate, CellGemma) не найдено"},
+    {"source": "meta/llama (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Декабрьских релизов не найдено"},
+    {"source": "xai/grok (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Декабрьских релизов не найдено"},
+    {"source": "mistral (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Декабрьских релизов не найдено"},
+    {"source": "deepseek (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Декабрьских релизов не найдено"},
+    {"source": "aggregator: AI News (smol.ai)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND news.smol.ai"},
+    {"source": "aggregator: TLDR AI", "status": "blocked", "candidates": 0, "note": "ENOTFOUND tldr.tech"},
+    {"source": "aggregator: Simon Willison linkblog (git-зеркало)", "status": "ok", "candidates": 2, "note": "simonwillisonblog-backup дал два новых поста за 7 декабря: blog_entry про Cohere Transcribe 2 (и сам факт релиза модели — новость, и сам пост — expert_content) и blogmark 'LLM UI Smells' (expert_content)"},
+    {"source": "Hacker News API (hn.algolia.com)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND"},
+    {"source": "Hacker News (WebFetch + WebSearch site:)", "status": "blocked", "candidates": 0, "note": "WebFetch заблокирован; WebSearch индекс не дошёл до декабрьских тредов. HN-тред про 'LLM UI Smells' найден косвенно через ссылку в посте Уиллисона"},
+    {"source": "r/LocalLLaMA (WebSearch)", "status": "ok", "candidates": 0, "note": "Qwen4-35B-A3B найден, но Qwen отключён в sources.yaml (enabled: false) — пропущен по правилу конфига"},
+    {"source": "широкий фолбэк-проход (AI news / coding agent update / new model release this week)", "status": "ok", "candidates": 2, "note": "Этот проход дал Amazon Ergo (1 дек, 1.1T MoE, широко подтверждён десятками независимых изданий + Latent Space AINews с данными Artificial Analysis) и подтвердил Claude Code 2.1.339 changelog (continuing cluster claude-code-code-mode)"},
+    {"source": "Claude Code changelog (code.claude.com/docs/en/changelog, WebFetch)", "status": "ok", "candidates": 1, "note": "v2.1.339 (7 дек) сняла задокументированное ограничение: Code Mode теперь работает вместе с Remote Control/background/fork — включено как продолжение существующего кластера claude-code-code-mode"},
+    {"source": "expert: Simon Willison — WebFetch", "status": "blocked", "candidates": 0, "note": "ENOTFOUND simonwillison.net"},
+    {"source": "expert: Simon Willison — git clone simonwillisonblog-backup", "status": "ok", "candidates": 2, "note": "См. выше — решающий источник этого прогона"},
+    {"source": "expert: Andrej Karpathy (видео + X, WebSearch)", "status": "ok", "candidates": 0, "note": "Декабрьского контента не найдено, индекс отстаёт"},
+    {"source": "expert: AI Explained (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Декабрьского выпуска не найдено"},
+    {"source": "expert: Latent Space (WebSearch + site:)", "status": "ok", "candidates": 0, "note": "Декабрьские issue найдены (Amazon Ergo Dec 1, NeurIPS field report Dec 7), но оба — вторичные по теме уже выбранных новостей, не добавлены отдельным expert_content, чтобы не превышать max_articles_per_day=4"},
+    {"source": "expert: Ethan Mollick / One Useful Thing (WebFetch + WebSearch)", "status": "blocked/ok", "candidates": 0, "note": "WebFetch на oneusefulthing.org заблокирован; WebSearch не нашёл постов свежее 20 октября"},
+    {"source": "expert: Matt Wolfe (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Самый свежий найденный ролик — около 19 ноября"},
+    {"source": "expert: Nate Herk (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Декабрьского контента не найдено"},
+    {"source": "expert: Matt Pocock (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Декабрьского контента не найдено"},
+    {"source": "YouTube RSS discovery (все видео-эксперты)", "status": "blocked", "candidates": 0, "note": "www.youtube.com/feeds/videos.xml — ENOTFOUND для всех channel_id; yt-dlp через pip тоже упёрся в 'Tunnel connection failed: 403 Forbidden' на youtube.com"}
+  ],
+  "totals": {
+    "candidates": 10,
+    "published": 4,
+    "rejected": {
+      "уже опубликовано ранее или дубль по содержанию (seen_urls / роундап)": 2,
+      "противоречивые данные о статусе (Composer predictions beta vs GA)": 1,
+      "план на будущее, не релиз (GPT retirement date)": 1,
+      "отключённый источник по конфигу (Qwen4, qwen.enabled=false)": 1,
+      "слишком старая дата для новости текущего дня (Claude Duet, Oct 21)": 1
+    }
+  },
+  "video_pipeline": {
+    "gemini": "not attempted: ни одного датированного декабрём 2026 видео не найдено ни по одному видео-эксперту — YouTube полностью заблокирован на сетевом уровне (RSS, WebFetch, yt-dlp) девятый день подряд; generativelanguage.googleapis.com при этом доступен, так что конспект технически возможен при наличии URL, но взять его неоткуда",
+    "frames": "not attempted: без видео-кандидата не запускались"
+  },
+  "expert_content_shortfall": "Опубликовано 4 из требуемых минимум 5 (limits.min_expert_total) статей+видео — все 4 статьи (достигнут max_articles_per_day=4), 0 видео. Видео-пайплайн категорически заблокирован сетью (девятый день подряд), пятую качественную статью сверх уже выбранных четырёх найти не удалось без риска задублировать тему (Latent Space issue про Amazon Ergo и NeurIPS — обе уже покрыты темами выбранных материалов). Решено опубликовать 4 настоящих, полноценно проверенных материала, а не растягивать до 5 пересказом непроверенных WebSearch-сниппетов."
+}

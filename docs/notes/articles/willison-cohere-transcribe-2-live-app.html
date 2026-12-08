@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Саймон Уиллисон — «Веб-приложение для живой транскрипции на Cohere Transcribe 2» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Simon Willison · 2026-12-07</span>
+      <span data-lang="en">Article digest · Simon Willison · 2026-12-07</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Веб-приложение для живой транскрипции на Cohere Transcribe 2</span>
+      <span data-lang="en">A web app for running live transcription through Cohere Transcribe 2</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://simonwillison.net/2026/Dec/7/transcribe-2/" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Утром 7 декабря Cohere выпустила семейство Transcribe 2 — две модели распознавания речи под лицензией Apache 2.0: полноразмерную (4,32 ГБ) и компактную «nano» (933 МБ), обе хорошо показывающие себя на лидерборде Hugging Face Open ASR. Прочитав об этом с телефона, Саймон Уиллисон тут же запустил удалённую сессию Claude Code на своём MacBook Pro через Claude Code Remote Control, чтобы собрать веб-приложение поверх новых моделей — и почти всю доработку провёл прямо с телефона, просматривая результат через Tailscale.</span>
+      <span data-lang="en">On the morning of December 7, Cohere released the Transcribe 2 family — two speech-to-text models under the Apache 2.0 license: a full-sized one (4.32GB) and a compact "nano" variant (933MB), both scoring well on the Hugging Face Open ASR leaderboard. Reading about it on his phone, Simon Willison immediately kicked off a remote Claude Code session on his MacBook Pro via Claude Code Remote Control to build a web app around the new models — doing almost all of the iteration straight from his phone, previewing the result over Tailscale.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: живая транскрипция там, где модель её не умеет</span><span data-lang="en">The method: live transcription where the model doesn't support it</span></h2>
+    <p>
+      <span data-lang="ru">Сами модели Transcribe 2 не поддерживают потоковую («живую») транскрипцию — они принимают законченный аудиофрагмент и возвращают текст. Claude Opus 5.5, которому Уиллисон поручил разработку, предложил обходной приём: детектировать короткие паузы в живом аудиопотоке с микрофона и в момент паузы отправлять модели всё накопленное с начала записи до этой паузы; затем, по мере того как пользователь продолжает говорить, клип продолжает расти и непрерывно переобрабатывается заново — вплоть до потолка в 20 секунд, после которого начинается новый сегмент. Из-за этого готовый текст иногда «подправляется» на лету: например, слово «ocean» может на секунду превратиться в «oceonography», когда более длинный фрагмент аудио даёт модели больше контекста и она пересматривает свою более раннюю догадку.</span>
+      <span data-lang="en">The Transcribe 2 models themselves don't support streaming ("live") transcription — they take a complete audio clip and return text for it. Claude Opus 5.5, which Willison tasked with the build, came up with a workaround: detect short pauses in the live microphone stream, and at each pause send the model everything accumulated since the start of the recording up to that pause; then, as the user keeps talking, the clip keeps growing and gets continuously reprocessed from scratch — up to a 20-second cap, after which a new segment begins. As a result, the displayed text sometimes gets "corrected" on the fly: a word like "ocean" might briefly turn into "oceonography" as a longer clip gives the model more context and it revises an earlier guess.</span>
+    </p>
+
+    <h2><span data-lang="ru">Что получилось: выбор модели, запись и сравнение</span><span data-lang="en">The result: model choice, recording, and comparison</span></h2>
+    <p>
+      <span data-lang="ru">Готовое приложение (код — в <a href="https://github.com/simonw/cohere-transcribe-ui" target="_blank" rel="noopener">simonw/cohere-transcribe-ui</a>) позволяет загрузить аудио- или видеофайл или записать звук с микрофона и прогнать его через полную модель, nano-модель или обе сразу — для сравнения. В интерфейсе есть выбор языка (с автоопределением), переключатель режима (дословная расшифровка с заполнителями речи или «причёсанный» текст) и опция пословных таймстемпов. Самой заметной функцией стал именно режим живой транскрипции, выводящий результат по мере того, как пользователь говорит — Уиллисон приложил <a href="https://www.youtube.com/watch?v=Zru_YHvgCFM" target="_blank" rel="noopener">видеодемонстрацию</a> этого режима в действии.</span>
+      <span data-lang="en">The finished app (code at <a href="https://github.com/simonw/cohere-transcribe-ui" target="_blank" rel="noopener">simonw/cohere-transcribe-ui</a>) lets you upload an audio or video file, or record from a microphone, and run it through the full model, the nano model, or both at once for comparison. The interface offers a language picker (with auto-detect), a mode toggle (verbatim transcription with filler words, or cleaned-up text), and an option for word-level timestamps. The standout feature is the live transcription mode, which streams results out as the user speaks — Willison included a <a href="https://www.youtube.com/watch?v=Zru_YHvgCFM" target="_blank" rel="noopener">video demo</a> of it in action.</span>
+    </p>
+
+    <h2><span data-lang="ru">Почему это показательно: телефон как полноценное рабочее место для Claude Code</span><span data-lang="en">Why it matters: a phone as a real Claude Code workstation</span></h2>
+    <p>
+      <span data-lang="ru">Помимо самой модели, пост интересен как демонстрация рабочего процесса: от чтения новости о релизе до работающего прототипа прошло, по сути, одно утро, причём бóльшая часть итераций — постановка задачи, правки, просмотр промежуточных результатов — происходила не за ноутбуком, а с телефона благодаря связке Claude Code Remote Control (удалённое управление уже запущенной сессией на своей машине) и Tailscale (приватный доступ к локально поднятому веб-серверу). Это пример того, как инфраструктура для удалённого агентного кодинга убирает последний барьер — необходимость сидеть за компьютером, чтобы начать или продолжить разработку.</span>
+      <span data-lang="en">Beyond the model itself, the post is a useful demonstration of workflow: from reading about the release to a working prototype took, in effect, one morning, with most of the iteration — framing the task, making edits, checking intermediate results — happening not at a laptop but on a phone, thanks to the combination of Claude Code Remote Control (driving an already-running session on your own machine remotely) and Tailscale (private access to a locally running web server). It's a small case study in how remote agentic-coding infrastructure removes the last barrier — needing to be at a computer to start or continue building something.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по полному тексту статьи, полученному из ежедневного бэкапа блога Уиллисона (github.com/simonw/simonwillisonblog-backup) — прямой WebFetch на simonwillison.net из облачной песочницы не проходит (домен не резолвится через прокси в этом прогоне).</span>
+      <span data-lang="en">Digest built from the article's full text, obtained from the daily backup of Willison's blog (github.com/simonw/simonwillisonblog-backup) — a direct WebFetch to simonwillison.net fails from this cloud sandbox (the domain doesn't resolve through the proxy during this run).</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

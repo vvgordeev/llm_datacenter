@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Anthropic — «Поиск логических багов без универсальных детекторов» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Anthropic Frontier Red Team · 2026-12-02</span>
+      <span data-lang="en">Article digest · Anthropic Frontier Red Team · 2026-12-02</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Поиск логических багов без универсальных детекторов</span>
+      <span data-lang="en">Finding logic bugs without general-purpose bug oracles</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.anthropic.com/research/finding-logic-bugs" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Логические баги нарушают неявные инварианты программы, но обычно не приводят к падению процесса — поэтому стандартные «детекторы» вроде санитайзеров и ловушек для крашей их не замечают, и находить такие ошибки десятилетиями приходилось в основном вручную, через код-ревью. Frontier Red Team Anthropic сравнила четыре способа поручить эту работу LLM и показала: самые простые из них оказались самыми результативными.</span>
+      <span data-lang="en">Logic bugs violate a program's implicit invariants but usually don't crash it, so standard bug oracles like sanitizers and crash detectors never notice them — for decades, finding them has mostly meant human code review. Anthropic's Frontier Red Team compared four ways of handing that job to an LLM, and found that the simplest ones worked best.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: четыре способа превратить LLM в охотника за багами</span><span data-lang="en">The method: four ways to turn an LLM into a bug hunter</span></h2>
+    <p>
+      <span data-lang="ru">Исследователи сравнили: (1) <strong>LLM-оракулы для фаззинга</strong> — модель пишет утверждения (asserts), которые затем пытается нарушить обычный фаззер; (2) <strong>LLM-управляемое символьное исполнение</strong> — модель пишет «обвязку» с утверждениями, а движок символьного исполнения с SMT-солвером ищет вход, который их нарушает; (3) <strong>агентное код-ревью</strong> — агент с доступом к исходному коду и возможностью запускать программу сам изучает код и присылает входные данные, доказывающие наличие бага; (4) <strong>неформальные доказательства корректности</strong> — агент сначала пишет доказательство инвариантов кода на естественном языке, а затем превращает недоказанные им самим утверждения в тестовые входные данные. Проверка шла на бенчмарке из 21 исторического бага (уже исправленного) из SQLite, zstd, brotli и image-png, раскрытых с 2016 по 2026 год; модели видели только неисправленный код. Каждую технику гоняли по три раза на каждый баг в двух режимах — «с подсказкой» (нарушаемый инвариант дан явно) и «вслепую» (инвариант нужно вывести из кода самому).</span>
+      <span data-lang="en">The researchers compared: (1) <strong>LLM oracles for fuzzing</strong> — the model writes assert statements that a regular fuzzer then tries to violate; (2) <strong>LLM-driven symbolic execution</strong> — the model writes a harness with asserts, and a symbolic-execution engine with an SMT solver searches for an input that violates them; (3) <strong>agentic code review</strong> — an agent with source access and the ability to run the program studies the code itself and submits a proof-of-concept input; (4) <strong>informal correctness proofs</strong> — the agent first writes a natural-language proof of the code's invariants, then turns any claim it couldn't prove into a test input. The benchmark used 21 historical, already-patched bugs from SQLite, zstd, brotli, and image-png, disclosed between 2016 and 2026; models saw only the unpatched source. Each technique ran three times per bug in two settings — "informed" (the violated invariant given explicitly) and "blind" (the model has to infer the invariant from the code itself).</span>
+    </p>
+
+    <h2><span data-lang="ru">Результат: агентное ревью и доказательства обходят фаззинг и символьное исполнение</span><span data-lang="en">The result: agentic review and proofs beat fuzzing and symbolic execution</span></h2>
+    <p>
+      <span data-lang="ru">На Claude Mythos 5 из 21 бага в режиме с подсказкой агентное код-ревью нашло 20, а неформальные доказательства — все 21; LLM-символьное исполнение нашло 13, а LLM-фаззинг — только 1. В «слепом» режиме разрыв ещё заметнее: агентное ревью — 11 из 21, доказательства — 8, а фаззинг и символьное исполнение не нашли ни одного. Авторы отмечают, что даже успехи символьного исполнения и фаззинга объясняются не более сильным инструментарием, а тем, что модель сама замечала баг при чтении кода, а затем лишь заставляла инструмент до него «дотянуться». По модельному прогрессу агентного ревью вслепую: Sonnet 4.5 находил 1 баг из 21, Opus 4.5 — 5, Opus 5 — 9, Claude Mythos 5.2 — 15; из девяти багов, которые не вспомнила ни одна модель (то есть не могла просто «знать ответ» по обучающим данным), Mythos 5.2 нашла 5. Параллельно, во всех прогонах, модели нашли 316 уникальных логических багов за пределами бенчмарка — из них 189 уже были известны или исправлены, а 127 на момент публикации только проходили процесс раскрытия.</span>
+      <span data-lang="en">On Claude Mythos 5, in the informed setting, agentic code review found 20 of 21 bugs and informal correctness proofs found all 21; LLM-driven symbolic execution found 13, and LLM fuzzing just 1. The gap widens in the blind setting: agentic review found 11 of 21, proofs found 8, while fuzzing and symbolic execution found none. The authors note that even the symbolic-execution and fuzzing successes came from the model spotting the bug itself while reading the code, then simply forcing the tool to reach it — not from stronger tooling. Model progression on blind agentic review: Sonnet 4.5 found 1 of 21, Opus 4.5 found 5, Opus 5 found 9, and Claude Mythos 5.2 found 15; of the nine bugs no model appeared to have memorized, Mythos 5.2 found 5. Across all runs, the models also turned up 316 unique logic bugs outside the benchmark — 189 already known or fixed, and 127 still going through disclosure at publication time.</span>
+    </p>
+
+    <h2><span data-lang="ru">Ограничения и практический вывод</span><span data-lang="en">Limitations and the practical takeaway</span></h2>
+    <p>
+      <span data-lang="ru">Главное ограничение — память моделей о публичном бенчмарке: новые модели нередко «узнавали» старые CVE, поэтому авторы отдельно приводят цифры по багам, которые не вспомнила ни одна модель. Второе — именно вывод инварианта оказывается узким местом: в режиме с подсказкой модели находят почти всё (20–21 из 21), а вслепую результат заметно слабее. Авторы приводят реальные находки за пределами бенчмарка: уязвимость time-of-check-to-time-of-use в прошивке Caliptra (CVE-2026-11835), логическая ошибка в root-демоне macOS, позволяющая захватить владение файлом (CVE-2026-43783), несколько десятков проблем типобезопасности в компиляторе Rust и свыше сотни багов в верификаторе eBPF, включая уязвимость локального повышения привилегий (CVE-2026-98041) — все уже исправлены. Главный практический вывод Anthropic: защитникам стоит в первую очередь прогонять свой код через агентное ревью и неформальные доказательства корректности — и только потом инвестировать в специализированный инструментарий вроде фаззеров и символьного исполнения.</span>
+      <span data-lang="en">The main limitation is model memorization of the public benchmark: newer models often "recognized" old CVEs, so the authors separately report numbers for bugs no model appeared to recall. The second is that invariant inference itself is the bottleneck: in the informed setting models find almost everything (20-21 of 21), while blind results are noticeably weaker. The authors cite real findings beyond the benchmark: a time-of-check-to-time-of-use flaw in Caliptra firmware (CVE-2026-11835), a logic flaw in a macOS root helper daemon allowing file-ownership takeover (CVE-2026-43783), several dozen type-safety issues in the Rust compiler, and over a hundred bugs in the eBPF verifier, including a local privilege-escalation flaw (CVE-2026-98041) — all since patched. Anthropic's main practical takeaway: defenders should first run their own code through agentic review and informal correctness proofs, and only then invest in specialized tooling like fuzzers and symbolic execution.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по полному тексту статьи на anthropic.com/research — страница доступна напрямую (claude.com/anthropic.com проходят через egress-прокси этого прогона).</span>
+      <span data-lang="en">Digest built from the article's full text on anthropic.com/research — the page is directly reachable (claude.com/anthropic.com pass through this run's egress proxy).</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

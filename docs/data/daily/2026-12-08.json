@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T05:08:49Z",
+  "news": [
+    {
+      "id": "2026-12-08-amazon-ergo",
+      "cluster_id": "amazon-ergo-open-weight-model",
+      "models": [
+        "amazon"
+      ],
+      "title": {
+        "ru": "Amazon выходит в гонку открытых моделей с Ergo — 1,1 трлн параметров MoE для агентного кодинга",
+        "en": "Amazon enters the open-weight race with Ergo, a 1.1-trillion-parameter MoE model for agentic coding"
+      },
+      "summary": {
+        "ru": "1 декабря на AWS re:Invent Amazon представила Ergo — свою первую собственную модель с открытыми весами: mixture-of-experts на 1,1 трлн параметров (~55 млрд активных на токен), контекст 1М токенов, вывод до 128К токенов. Модель ориентирована на агентный кодинг и доступна на Amazon Bedrock (на чипах Trainium3, $1/$3 за млн токенов вход/выход) и на Hugging Face под отдельной Amazon Ergo Open-Weights License. По собственным бенчмаркам Amazon (FMR-Bench), Ergo опережает другие американские открытые модели на ряде кодовых задач.",
+        "en": "On December 1 at AWS re:Invent, Amazon unveiled Ergo, its first in-house open-weight model: a 1.1-trillion-parameter mixture-of-experts model (~55B active parameters per token) with a 1M-token context window and up to 128K tokens of output. Aimed at agentic coding, it's available on Amazon Bedrock (served on Trainium3 chips at $1/$3 per million input/output tokens) and on Hugging Face under a separate Amazon Ergo Open-Weights License. By Amazon's own benchmark (FMR-Bench), Ergo leads other American open-weight models on several coding tasks."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Крупный облачный провайдер впервые выходит на рынок открытых frontier-моделей с конкурентным на кодовых задачах продуктом — расширяет выбор инструментов для агентного кодинга, но не меняет сами подходы к использованию LLM; заявленное превосходство пока в основном подтверждено только внутренними бенчмарками Amazon.",
+        "en": "A major cloud provider enters the open-weight frontier race for the first time with a product competitive on coding tasks — widening tool choice for agentic coding without changing how LLMs are used; the claimed edge is so far backed mostly by Amazon's own internal benchmarks."
+      },
+      "source_url": "https://www.techradar.com/pro/aws-unveils-ergo-its-us-made-open-weight-ai-model-as-worries-over-global-crackdown-looms",
+      "opinions": [
+        {
+          "author": "Latent Space (AINews)",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Независимый индекс Artificial Analysis оценивает Ergo в 38 баллов — на 7 пунктов выше Inkling 2 Small, но это не подтверждает заявления Amazon о превосходстве на кодовых задачах.",
+            "en": "The independent Artificial Analysis index scores Ergo at 38 — seven points ahead of Inkling 2 Small — though that doesn't confirm Amazon's own coding-benchmark superiority claims."
+          },
+          "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/"
+        },
+        {
+          "author": "VKTR",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Бесплатная модель Amazon обходит американских конкурентов, но не может догнать Kimi — заявленное лидерство ограничено узким кругом сравнений.",
+            "en": "Amazon's free model tops US rivals but can't catch Kimi — the claimed lead holds only within a narrow set of comparisons."
+          },
+          "url": "https://www.vktr.com/ai-platforms/amazons-free-ergo-model-tops-us-rivals-but-cant-catch-kimi/"
+        },
+        {
+          "author": "levelup.gitconnected.com (независимый разбор)",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Amazon не публикует ни список задач, ни методику подсчёта очков для своего внутреннего FMR-Bench — независимого повторного прогона пока не было.",
+            "en": "Amazon publishes no task list, task count, or scoring rubric for its internal FMR-Bench, and no independent rerun has surfaced yet."
+          },
+          "url": "https://levelup.gitconnected.com/amazon-ergo-open-weights-closed-questions-111a8eecb1e7"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Агентный кодинг на Amazon Bedrock: Ergo вызывается из Claude Code, Codex и OpenCode через Bedrock-эндпоинт, с маршрутизацией между Ergo и более мощными моделями по сложности задачи",
+            "en": "Agentic coding on Amazon Bedrock: Ergo is driven from Claude Code, Codex, and OpenCode through a Bedrock endpoint, with routing between Ergo and more capable models by task difficulty"
+          },
+          "url": "https://computingforgeeks.com/amazon-ergo-bedrock-claude-code-codex-opencode/"
+        },
+        {
+          "text": {
+            "ru": "Генерация юнит-тестов поверх существующего кода с помощью Ergo в связке с Kiro — пример из блога AWS Builder",
+            "en": "Generating unit tests for existing code with Ergo paired with Kiro — an example from the AWS Builder blog"
+          },
+          "url": "https://builder.aws.com/content/3MuARhSgDciuyM7CuvHJnSEn3Jm/putting-amazon-ergo-to-work-beyond-code-generation-ai-powered-unit-test-generation-with-kiro"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-cohere-transcribe-2",
+      "cluster_id": "cohere-transcribe-2-speech-model",
+      "models": [
+        "cohere"
+      ],
+      "title": {
+        "ru": "Cohere выпустила Transcribe 2 — открытые модели распознавания речи (full + nano) под Apache 2.0",
+        "en": "Cohere ships Transcribe 2 — open speech-to-text models (full + nano) under Apache 2.0"
+      },
+      "summary": {
+        "ru": "Утром 7 декабря Cohere выпустила семейство Transcribe 2 — две модели распознавания речи под лицензией Apache 2.0: полноразмерную (4,32 ГБ) и «nano»-вариант (933 МБ). Обе хорошо показывают себя на лидерборде Hugging Face Open ASR. В тот же день Саймон Уиллисон с помощью Claude Opus 5.5 собрал веб-приложение поверх моделей с режимом живой транскрипции в реальном времени — модели сами по себе такого режима не поддерживают, но приложение опрашивает паузы в аудио и постепенно перепроцессирует растущий фрагмент.",
+        "en": "On the morning of December 7, Cohere released the Transcribe 2 family — two speech-to-text models under the Apache 2.0 license: a full-sized one (4.32GB) and a 'nano' variant (933MB). Both score well on the Hugging Face Open ASR leaderboard. The same day, Simon Willison used Claude Opus 5.5 to build a web app on top of the models with a live, real-time transcription mode — not supported by the models themselves — by detecting pauses in the audio and progressively reprocessing the growing clip."
+      },
+      "impact_score": 4,
+      "impact_reason": {
+        "ru": "Полезное пополнение открытой экосистемы распознавания речи (не текстовый LLM) с доступной лицензией и малым весом для локального запуска — расширяет нишевый сценарий, не меняя основные подходы к использованию языковых моделей.",
+        "en": "A useful addition to the open speech-recognition ecosystem (not a text LLM) with a permissive license and small footprint for local use — extends a niche scenario rather than changing how language models are generally used."
+      },
+      "source_url": "https://cohere.com/blog/transcribe-2",
+      "opinions": [
+        {
+          "author": "Simon Willison",
+          "stance": "positive",
+          "quote": {
+            "ru": "После нескольких итераций — почти полностью с телефона, через Tailscale — получилось приложение, которое отлично работает.",
+            "en": "After some iteration — almost all of it through my phone, previewing the app via Tailscale — I had something that worked really well."
+          },
+          "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Живая транскрипция речи в браузере с выбором модели (full/nano), записью с микрофона и покадровыми таймстемпами — открытый прототип Саймона Уиллисона",
+            "en": "Live in-browser speech transcription with a model picker (full/nano), microphone recording, and word-level timestamps — Simon Willison's open-source prototype"
+          },
+          "url": "https://github.com/simonw/cohere-transcribe-ui"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-openai-tax-checkup",
+      "cluster_id": "openai-chatgpt-tax-checkup",
+      "models": [
+        "openai"
+      ],
+      "title": {
+        "ru": "OpenAI добавила в ChatGPT «налоговую проверку» — оценку возврата или доплаты по налогам США",
+        "en": "OpenAI adds a Tax Checkup to ChatGPT — estimating US users' refund or amount owed"
+      },
+      "summary": {
+        "ru": "С 3 декабря OpenAI поэтапно раскатывает в ChatGPT функцию Tax Checkup для пользователей тарифов Free, Go, Plus и Pro в США: по текстовому запросу или через раздел Finances → Taxes сервис оценивает, должен ли пользователь доплатить налоги за 2026 год или получит возврat, и подсказывает подходящие налоговые льготы. Документы или привязанный банковский счёт не обязательны для старта — оценку можно уточнять по мере добавления данных (например, после получения W-2). OpenAI подчёркивает, что функция не подаёт декларацию и не проводит платежи, и указывает, что число налоговых запросов в ChatGPT в Q1 2026 выросло вчетверо год к году.",
+        "en": "Starting December 3, OpenAI is rolling out a Tax Checkup feature in ChatGPT to Free, Go, Plus and Pro users in the US: via a chat request or through Finances → Taxes, it estimates whether the user will owe money or get a refund for the 2026 tax year and surfaces applicable tax breaks. No documents or linked bank account are required to start — the estimate can be refined as details are added (e.g., once a W-2 arrives). OpenAI stresses the feature doesn't file returns or make payments, and says tax-related ChatGPT queries quadrupled year-over-year in Q1 2026."
+      },
+      "impact_score": 2,
+      "impact_reason": {
+        "ru": "Массовая, но узкоспециализированная потребительская функция сезонного назначения в рамках уже существующего подхода (чат-ассистент с доступом к личным финансовым данным) — расширяет охват, не меняя способ применения LLM.",
+        "en": "A mass-market but narrowly seasonal consumer feature within an existing approach (a chat assistant with access to personal financial data) — widens reach without changing how LLMs are used."
+      },
+      "source_url": "https://ai-tldr.dev/releases/openai-chatgpt-tax-checkup/",
+      "opinions": [
+        {
+          "author": "Entrepreneur",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Эксперты предупреждают: использование ChatGPT или Claude для подготовки налоговой декларации «точно создаст проблемы».",
+            "en": "Experts warn that using ChatGPT or Claude to file your taxes 'is definitely going to create issues.'"
+          },
+          "url": "https://www.entrepreneur.com/business-news/chatgpt-or-claude-to-file-your-taxes-use-caution"
+        },
+        {
+          "author": "NerdWallet",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Разбор показывает, что ИИ-инструменты годятся для грубой оценки и общих вопросов по налогам, но ощутимо ошибаются в деталях, зависящих от конкретной ситуации пользователя.",
+            "en": "The analysis finds AI tools are fine for rough estimates and general tax questions, but noticeably err on details that depend on a user's specific situation."
+          },
+          "url": "https://www.nerdwallet.com/taxes/studies/doing-taxes-with-ai"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Пользователь без на руках документов начинает оценку в чате и уточняет её по мере поступления W-2 и других форм",
+            "en": "A user with no documents on hand starts an estimate in chat and refines it as W-2s and other forms arrive"
+          },
+          "url": "https://ai-tldr.dev/releases/openai-chatgpt-tax-checkup/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-08-claude-code-mode-remote-fork",
+      "cluster_id": "claude-code-code-mode",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Claude Code 2.1.339: Code Mode снял ограничение — теперь работает с Remote Control, /background и /fork",
+        "en": "Claude Code 2.1.339: Code Mode drops its restriction — now works with Remote Control, /background, and /fork"
+      },
+      "summary": {
+        "ru": "В релизе 2.1.339 (7 декабря) Anthropic сняла с экспериментального Code Mode (Claude пишет код для оркестрации вызовов инструментов вместо прямых вызовов) ранее задокументированное ограничение: он больше не исключает одновременное использование Remote Control, фоновых сессий (/background) и ответвлений (/fork). Релиз также добавил Haiku 5.5 в /model для Bedrock/Vertex/Foundry и обновил поведение auto mode при недоступности проверки безопасности.",
+        "en": "In release 2.1.339 (December 7), Anthropic lifted a previously documented restriction on the experimental Code Mode (where Claude writes code to orchestrate tool calls instead of calling them directly): it no longer excludes using Remote Control, background sessions (/background), and forks (/fork) at the same time. The release also added Haiku 5.5 to /model for Bedrock/Vertex/Foundry and changed auto mode's behavior when its safety check is unavailable."
+      },
+      "impact_score": 3,
+      "impact_reason": {
+        "ru": "Расширяет возможности уже существующей экспериментальной функции для продвинутых агентных сценариев Claude Code — полезно узкой аудитории разработчиков, не меняет основной подход к использованию LLM.",
+        "en": "Extends an already-existing experimental feature for advanced Claude Code agentic workflows — useful to a narrow developer audience, without changing the primary approach to using LLMs."
+      },
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Запуск Code Mode-оркестрации внутри фоновой или удалённой (Remote Control) сессии Claude Code, включая её ответвление через /fork для параллельной работы",
+            "en": "Running Code Mode orchestration inside a background or Remote Control Claude Code session, including forking it via /fork for parallel work"
+          },
+          "url": "https://code.claude.com/docs/en/changelog"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-08-willison-cohere-transcribe-2",
+      "type": "article",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "Веб-приложение для живой транскрипции на Cohere Transcribe 2",
+        "en": "A web app for running live transcription through Cohere Transcribe 2"
+      },
+      "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+      "summary": {
+        "ru": "Уиллисон за одно утро собрал рабочее веб-приложение поверх новых моделей Cohere, управляя Claude Code через Remote Control прямо с телефона.",
+        "en": "Willison built a working web app around Cohere's new models in a single morning, driving Claude Code via Remote Control straight from his phone."
+      },
+      "note_page": "notes/articles/willison-cohere-transcribe-2-live-app.html"
+    },
+    {
+      "id": "2026-12-08-anthropic-finding-logic-bugs",
+      "type": "article",
+      "author": "Anthropic Frontier Red Team",
+      "title": {
+        "ru": "Поиск логических багов без универсальных детекторов: простые агентные методы обгоняют специализированные",
+        "en": "Finding logic bugs without general-purpose bug oracles: simple agentic methods beat specialized tooling"
+      },
+      "url": "https://www.anthropic.com/research/finding-logic-bugs",
+      "summary": {
+        "ru": "Сравнение четырёх подходов на 21 историческом баге из SQLite, zstd, brotli и image-png показало: агентное ревью кода и неформальные доказательства корректности находят больше багов, чем LLM-фаззинг или символьное исполнение.",
+        "en": "Comparing four approaches on 21 historical bugs from SQLite, zstd, brotli, and image-png found that agentic code review and informal correctness proofs catch far more bugs than LLM-driven fuzzing or symbolic execution."
+      },
+      "note_page": "notes/articles/anthropic-finding-logic-bugs.html"
+    },
+    {
+      "id": "2026-12-08-anthropic-fde-methodology",
+      "type": "article",
+      "author": "Abby Sticha (Anthropic)",
+      "title": {
+        "ru": "Как инженеры Anthropic доводят идею агента до продакшена: 5 фаз, 13 шагов",
+        "en": "How Anthropic's engineers turn ideas into AI agents: 5 phases, 13 steps"
+      },
+      "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+      "summary": {
+        "ru": "Методология forward deployed engineers Anthropic — от решения, стоит ли вообще строить агента, до постепенного снижения доли ревью человеком по мере роста доверия к нему в продакшене.",
+        "en": "Anthropic's forward-deployed-engineering methodology — from deciding whether an agent is even worth building, to gradually reducing human review as trust in it grows in production."
+      },
+      "note_page": "notes/articles/anthropic-fde-agent-methodology.html"
+    },
+    {
+      "id": "2026-12-08-willison-llm-ui-smells",
+      "type": "article",
+      "author": "Simon Willison (со ссылкой на Taylor Finley)",
+      "title": {
+        "ru": "«Запахи» ИИ-интерфейсов и как их избегать",
+        "en": "LLM UI smells and how to avoid them"
+      },
+      "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+      "summary": {
+        "ru": "Восемь узнаваемых визуальных тиков, которые Claude и другие модели оставляют в сгенерированных интерфейсах — от «моноширинных бровей» до фальшивой телеметрии — и промпт для их автоматического аудита.",
+        "en": "Eight recognizable visual tics that Claude and other models leave behind in generated interfaces — from 'monospace eyebrows' to fake telemetry badges — plus a prompt for auditing them away automatically."
+      },
+      "note_page": "notes/articles/willison-llm-ui-smells.html"
+    }
+  ]
+}

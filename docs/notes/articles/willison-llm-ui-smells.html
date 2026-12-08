@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Саймон Уиллисон — «"Запахи" ИИ-интерфейсов и как их избегать» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Simon Willison, со ссылкой на Taylor Finley · 2026-12-07</span>
+      <span data-lang="en">Article digest · Simon Willison, citing Taylor Finley · 2026-12-07</span>
+    </p>
+    <h1>
+      <span data-lang="ru">«Запахи» ИИ-интерфейсов и как их избегать</span>
+      <span data-lang="en">LLM UI smells and how to avoid them</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://simonwillison.net/2026/Dec/7/llm-ui-smells/" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Все уже привычны к словесным «тик-токам» ИИ-генерируемого текста — «важно отметить», «дело не в X, а в Y» и так далее, для которых Уиллисон даже держит отдельный инструмент (llm-cliche-highlighter). Но чем активнее люди используют такие модели, как Claude, для дизайна интерфейсов, тем заметнее становятся похожие тики уже в визуальном коде. Тейлор Финли собрал восемь таких узнаваемых «запахов» в один гист, который Уиллисон нашёл через обсуждение на Hacker News и опробовал на собственных проектах.</span>
+      <span data-lang="en">Everyone is already familiar with the verbal tells of AI-generated text — "it's worth noting," "it's not X, it's Y," and so on, for which Willison even keeps a dedicated tool (llm-cliche-highlighter). But the more people lean on models like Claude for interface design, the more similar tells start showing up in the visual code itself. Taylor Finley collected eight such recognizable "smells" into a single gist, which Willison found through a Hacker News discussion and tried out on his own projects.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: восемь узнаваемых тиков и как их убрать</span><span data-lang="en">The method: eight recognizable tics and how to remove them</span></h2>
+    <p>
+      <span data-lang="ru">Список включает: <strong>«моноширинные брови» и «тактическую мебель»</strong> — мелкие подзаголовки ВСЕМИ ЗАГЛАВНЫМИ в моноширинном шрифте, которые Claude любит ставить над разделами просто чтобы интерфейс выглядел «технично» (убираются, если заголовок раздела и так всё объясняет); <strong>утечку контекста в тексте и заголовках</strong> — когда модель не может удержаться от фразы вроде «Все файлы обрабатываются локально в браузере» на любом инструменте с `&lt;input type="file"&gt;`, даже если загрузки на сервер там и не было (лечится проверкой каждой строки текста с точки зрения пользователя); <strong>пульсирующие бейджи и фальшивую телеметрию</strong> — индикаторы вроде мигающей точки или надписей «ACTIVE»/«VERIFIED»/«LIVE» на состояниях, которые на самом деле постоянны и ничем не примечательны (бейджи стоит приберечь для реально исключительных состояний, а анимировать — только действительно идущие процессы); <strong>фиолетово-«северное сияние» монокультуру</strong> — дефолтные индиго/фиолетовые кнопки, диагональные градиенты и размытые цветные пятна на фоне (вместо этого — контрастные нейтральные тона и один осознанно выбранный акцентный цвет); <strong>карточки-«ноготки» и «карточки в карточках»</strong> — вырезанные или скруглённые «вкладки»-выступы по краям карточек, вложенные друг в друга на жёсткой сетке (вместо этого — разделение контента отступами, разделителями и типографской иерархией); <strong>избыток эмодзи и иконок</strong> — эмодзи перед каждым заголовком, пунктом меню и маркированным списком (решение — один последовательный набор иконок, используемый только там, где иконка реально что-то добавляет к смыслу); <strong>маркетинговую «пустую» риторику</strong> — раздутые глаголы и слоганы вроде «Elevate» или «Supercharge» и подсказки, дублирующие подпись на кнопке (вместо этого — простой, буквальный текст о том, что функция реально делает); и, наконец, <strong>«ловушку второго порядка» — нарочитый анти-фиолетовый «со вкусом подобранный ИИ-стиль»</strong>, когда модель, явно избегая фиолетовой монокультуры, скатывается в другой столь же узнаваемый шаблон — кремовые фоны, редакторские засечки пополам с моноширинным шрифтом, землистые акценты и декоративные двойные слэши (здесь совет один — пусть дизайн следует из материала и предметной области, а не из того, какой стиль сейчас в тренде).</span>
+      <span data-lang="en">The list covers: <strong>monospace "eyebrows" and tactical furniture</strong> — tiny, ALL-CAPS monospace sub-headings Claude loves placing above a section just to make an interface look "technical" (removable if the section header already says what's there); <strong>context leakage in copy and headers</strong> — the model can't resist a line like "All files processed locally in your browser" on any tool with an `&lt;input type="file"&gt;`, even when there was no upload path to begin with (fixed by checking every string from the user's point of view); <strong>pulsing badges and fake telemetry</strong> — status indicators like a pulsing dot or "ACTIVE"/"VERIFIED"/"LIVE" labels on states that are actually permanent and unremarkable (badges should be reserved for genuinely exceptional states, and animation only for processes that are actually in flight); <strong>the generic purple/aurora monoculture</strong> — default indigo-violet buttons, diagonal gradients, and blurred color blobs in the background (replaced by high-contrast neutrals and one deliberately chosen accent color); <strong>"fingernail" cards and card inception</strong> — notched or pill-shaped tab cutouts on card edges, cards nested inside cards on a rigid grid (replaced by separating content with whitespace, dividers, and typographic hierarchy); <strong>emoji and icon over-decoration</strong> — an emoji before every heading, nav item, and bullet (fixed with one consistent icon set, used only where an icon actually adds meaning); <strong>performative marketing copy</strong> — inflated verbs and slogans like "Elevate" or "Supercharge," and hint text that just repeats the button label (replaced with plain, literal copy describing what the feature actually does); and finally, <strong>the second-order "tasteful AI" trap</strong> — where a model, visibly avoiding the purple monoculture, overcorrects into an equally recognizable template of its own: cream backgrounds, editorial serifs paired with monospace, earthy accents, and decorative double slashes (the advice here is simply to let the design follow the medium and the problem at hand, not whatever style happens to be trending).</span>
+    </p>
+
+    <h2><span data-lang="ru">Применение: промпт для автоматического аудита</span><span data-lang="en">Application: a prompt for an automated audit</span></h2>
+    <p>
+      <span data-lang="ru">Гист Финли задуман так, чтобы его можно было целиком вставить в агента (например, в Claude Code) и запустить как отдельный проход аудита интерфейса — то есть это не просто чек-лист для человека, а готовый промпт для самостоятельной проверки. Уиллисон прогнал его на одном из своих проектов и нашёл паттерн, который сам ещё не успел «вытравить» из кода — несмотря на то, что уже знал о большинстве перечисленных тиков по собственному опыту работы с <a href="https://tools.simonwillison.net/" target="_blank" rel="noopener">своей коллекцией инструментов</a>, почти целиком сгенерированных с помощью Claude.</span>
+      <span data-lang="en">Finley's gist is designed to be pasted whole into an agent (such as Claude Code) and run as a standalone interface-audit pass — so it's not just a checklist for a human to read, but a ready-made prompt for self-review. Willison ran it against one of his own projects and found a pattern he hadn't yet stamped out, despite already recognizing most of the listed tics from his own experience building <a href="https://tools.simonwillison.net/" target="_blank" rel="noopener">his tools collection</a>, almost entirely generated with Claude.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по полному тексту заметки, полученному из ежедневного бэкапа блога Уиллисона (github.com/simonw/simonwillisonblog-backup); сам гист (gist.github.com) прочитан напрямую — прямой WebFetch на simonwillison.net из облачной песочницы не проходит (домен не резолвится через прокси в этом прогоне).</span>
+      <span data-lang="en">Digest built from the note's full text, obtained from the daily backup of Willison's blog (github.com/simonw/simonwillisonblog-backup); the gist itself (gist.github.com) was read directly — a direct WebFetch to simonwillison.net fails from this cloud sandbox (the domain doesn't resolve through the proxy during this run).</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

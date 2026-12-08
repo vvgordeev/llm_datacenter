@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Anthropic — «Как инженеры Anthropic доводят идею агента до продакшена» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Abby Sticha (Anthropic) · 2026-12-07</span>
+      <span data-lang="en">Article digest · Abby Sticha (Anthropic) · 2026-12-07</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Как инженеры Anthropic доводят идею агента до продакшена</span>
+      <span data-lang="en">How Anthropic's engineers turn ideas into AI agents</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Команда forward deployed engineers (FDE) Anthropic — инженеры, которые внедряют агентов на базе Claude в процессы крупных заказчиков, — опубликовала собственную методологию: пять фаз и 13 шагов, по которым идея превращается в агента, реально работающего в продакшене. Это не описание нового продукта, а разбор рабочего процесса, который команда выработала на практике и теперь предлагает как шаблон для любой организации, строящей агентов поверх Claude Platform.</span>
+      <span data-lang="en">Anthropic's forward-deployed-engineering (FDE) team — the engineers who embed Claude-based agents into large customers' processes — published its own methodology: five phases and 13 steps that take an idea through to an agent genuinely running in production. It's not a product announcement but a breakdown of a workflow the team developed through practice and is now offering as a template for any organization building agents on the Claude Platform.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: пять фаз от приоритизации до поддержания в строю</span><span data-lang="en">The method: five phases from prioritization to sustaining</span></h2>
+    <p>
+      <span data-lang="ru">Методология начинается не со сборки, а с решения, стоит ли вообще строить агента для конкретного кейса: на фазе <strong>«Приоритизация»</strong> кандидатов сортируют на «строить», «отложить», «перенаправить в другую команду» или «в бэклог» — ещё до того, как написана хоть строчка кода. Дальше идёт фаза <strong>«Исследование и проектирование»</strong>: команда фиксирует текущий (человеческий) workflow как есть, пишет Agent Requirement Document (ARD) — документ требований к агенту — и проектирует архитектуру, выбор агентной платформы и критерии приёмки. Третья фаза, <strong>«Сборка, оценка и проверка в проде»</strong>, включает сборку прототипа, создание эвалов на данных, близких к продакшн-данным, подъём качества относительно этих эвалов, настройку продакшн-окружения и работу агента в «теневом режиме» (shadow mode) — он действует параллельно с человеком, но его решения пока не применяются напрямую. Четвёртая фаза — <strong>«Запуск»</strong>: решение go/no-go и финальное согласование. Пятая — <strong>«Поддержание»</strong>: постепенный рост доли автономии агента, по мере того как к нему растёт доверие, выкладка на более широкую аудиторию и текущее сопровождение.</span>
+      <span data-lang="en">The methodology doesn't start with building — it starts with deciding whether an agent is even worth building for a given case: in the <strong>Prioritize</strong> phase, candidates get sorted into Build, Delay, Redirect, or Backlog before a line of code is written. Next comes <strong>Discover and design</strong>: the team captures the current (human) workflow as it actually runs, writes an Agent Requirement Document (ARD), and designs the architecture, the agent platform, and the acceptance criteria. The third phase, <strong>Build, evaluate, and prove in production</strong>, covers building a prototype, creating evals from production-like data, hillclimbing against those evals, setting up the production environment, and running the agent in shadow mode — acting alongside a human without its decisions being applied directly yet. The fourth phase is <strong>Go live</strong>: the go/no-go call and final sign-off. The fifth is <strong>Sustain</strong>: gradually reducing human review as trust grows, rolling out to a wider audience, and ongoing maintenance.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда и зачем это применять: критический путь — не сама сборка</span><span data-lang="en">When and why to apply it: the critical path isn't the build</span></h2>
+    <p>
+      <span data-lang="ru">Ключевой практический совет статьи — договариваться о критериях приёмки до начала разработки, а не в процессе или по факту. Второй совет касается планирования сроков: команда настаивает, что настоящим критическим путём проекта почти никогда не оказывается сама сборка агента — им становятся настройка окружения, получение доступа к нужным системам, доступность профильных экспертов (SME) со стороны заказчика и финальное согласование (sign-off). То есть организационные и административные барьеры предсказуемо занимают больше времени, чем код, и их стоит закладывать в план в первую очередь. Метод явно рассчитан на enterprise-сценарии с высокими ставками (решения, влияющие на реальные бизнес-процессы), а не на быстрые внутренние прототипы — отсюда и акцент на «теневом режиме» перед запуском и на постепенном снижении доли ревью человеком, а не на мгновенной полной автономии.</span>
+      <span data-lang="en">The article's key practical advice is to agree on acceptance criteria before development starts, not during or after the fact. The second piece of advice is about scheduling: the team insists that the real critical path of a project is almost never the agent build itself — it's environment setup, getting access to the right systems, the availability of subject-matter experts on the customer's side, and final sign-off. In other words, organizational and administrative barriers predictably take longer than the code, and should be planned for first. The method is explicitly built for high-stakes enterprise scenarios (decisions that touch real business processes), not quick internal prototypes — hence the emphasis on shadow mode before launch and on gradually reducing human review rather than granting full autonomy immediately.</span>
+    </p>
+
+    <h2><span data-lang="ru">Ограничения: это описание процесса, а не нового инструмента</span><span data-lang="en">Limits: a process writeup, not a new tool</span></h2>
+    <p>
+      <span data-lang="ru">Статья не вводит ни одного нового продукта: упоминаемые Claude Platform, Claude Code (используемый для ревью прогонов агента и предложений по улучшению), Claude Managed Agents (в публичной бете), self-hosted Managed Agents и Claude Agent SDK — всё это уже существующие инструменты Anthropic, а MCP-серверы описаны просто как коннекторы между агентом и системами компании-заказчика. Ценность материала — в самой методологии и словаре терминов (ARD, shadow mode, hillclimbing против эвалов), который можно заимствовать независимо от того, на чьей агентной платформе ведётся разработка.</span>
+      <span data-lang="en">The article introduces no new product: the Claude Platform, Claude Code (used to review agent runs and propose improvements), Claude Managed Agents (in public beta), self-hosted Managed Agents, and the Claude Agent SDK it mentions are all existing Anthropic tools, and MCP servers are described simply as the connectors between an agent and a customer company's systems. The value of the piece is the methodology and vocabulary itself (ARD, shadow mode, hillclimbing against evals), which can be borrowed regardless of whose agent platform the work runs on.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по полному тексту статьи на claude.com/resources — страница доступна напрямую (claude.com/anthropic.com проходят через egress-прокси этого прогона).</span>
+      <span data-lang="en">Digest built from the article's full text on claude.com/resources — the page is directly reachable (claude.com/anthropic.com pass through this run's egress proxy).</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>
