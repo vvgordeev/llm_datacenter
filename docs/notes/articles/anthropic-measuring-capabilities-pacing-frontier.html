@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Джаред Каплан — «Как измерять возможности моделей, чтобы задавать темп гонки» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Джаред Каплан, Chief Science Officer, Anthropic · 2026-12-04</span>
+      <span data-lang="en">Article digest · Jared Kaplan, Chief Science Officer, Anthropic · 2026-12-04</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Как измерять возможности моделей, чтобы задавать темп гонки</span>
+      <span data-lang="en">Measuring model capabilities for pacing the frontier</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Главный научный сотрудник OpenAI Якуб Пахоцки ранее предложил лабораториям договориться об общих «потолках» на основе loss предобучения (насколько хорошо сырая модель сжимает текст) и не пересекать их, пока индустрия не научится надёжно понимать и мониторить поведение ИИ. Джаред Каплан, сооснователь и Chief Science Officer Anthropic, отвечает развёрнуто: идею приветствует, но саму метрику считает полезным исследовательским инструментом и плохой основой для жёсткого ограничения. Вместо одного числа он предлагает комбинацию метрик и независимых проверяющих.</span>
+      <span data-lang="en">OpenAI's chief scientist Jakub Pachocki earlier proposed that labs agree on shared "limits" tied to pretraining loss — how well a raw model compresses text — and not cross them until the industry can reliably understand and monitor AI behavior. Jared Kaplan, Anthropic's co-founder and Chief Science Officer, responds at length: he welcomes the proposal but argues the metric itself is a useful research tool and a poor basis for a binding limit. In its place, he proposes a combination of metrics plus independent evaluators.</span>
+    </p>
+
+    <h2><span data-lang="ru">Почему loss — удобная метрика</span><span data-lang="en">Why loss is an attractive metric</span></h2>
+    <p>
+      <span data-lang="ru">У loss предобучения (часто выражаемого через перплексию) есть реальные достоинства, которые Каплан признаёт: это одно число, суммирующее широкий спектр возможностей модели; оно остаётся информативным даже тогда, когда конкретные бенчмарки уже «насыщены» (модели упираются в потолок); оно способно проявлять возможности, которые никто целенаправленно не тестировал; и, что важно для безопасности, оно показывает силу модели ДО этапа обучения с подкреплением (RL) — а именно RL учит модель решать задачи, писать код и вести себя как ассистент, и сам по себе может нести риск.</span>
+      <span data-lang="en">Pretraining loss has real strengths, which Kaplan acknowledges: it's a single number summarizing a broad range of a model's capabilities; it stays informative even once specific benchmarks are "saturated" (models hit a ceiling on them); it can surface capabilities nobody explicitly tested for; and, importantly for safety, it reflects a model's strength before reinforcement learning (RL) — the stage that teaches a model to solve problems, write code, and act like an assistant, and which can itself carry risk.</span>
+    </p>
+
+    <h2><span data-lang="ru">Три проблемы loss как жёсткого лимита</span><span data-lang="en">Three problems with loss as a hard limit</span></h2>
+    <p>
+      <span data-lang="ru">Первая и главная: loss не видит прогресс от RL. Каплан приводит конкретные цифры по моделям OpenAI: у GPT-4o и o1 loss почти одинаковый (~0,904), но o1 набрал 142,5 балла по индексу возможностей AECI против 127 у GPT-4o; у o3 loss даже чуть ниже (~0,902), а балл — 149; при этом у GPT-5.4 loss ниже, чем у всех (~0,876), а итоговый балл — всего 137. То есть лимит по одному лишь loss заблокировал бы GPT-4.5 ещё до появления куда более способного o3 — притом что o3 как раз и был тем самым «более способным». Вторая проблема — метрику проще обмануть: loss можно ухудшить через выбор расписания обучения, альтернативные цели или форматирование данных, не ослабляя при этом финальную модель после RL; с индексом возможностей так не выйдет, потому что от реальных способностей модели напрямую зависит выручка от клиентов. Третья проблема — жёсткий потолок на предобучение подтолкнул бы лаборатории перекладывать усилия на RL, производя много маленьких, но сильно «отполированных» моделей, — а по наблюдениям Anthropic именно RL поверх более сильного предобучения связан с ухудшением интерпретируемости цепочки рассуждений, то есть с ростом, а не снижением рисков мониторинга.</span>
+      <span data-lang="en">The first and biggest problem: loss doesn't see RL's progress. Kaplan cites concrete OpenAI numbers: GPT-4o and o1 have almost identical loss (~0.904), yet o1 scored 142.5 on the AECI capability index versus 127 for GPT-4o; o3 has slightly lower loss (~0.902) and scores 149; meanwhile GPT-4.5 has the lowest loss of the group (~0.876) but scores only 137. A loss-only limit would have blocked GPT-4.5 before the far more capable o3 ever shipped — and o3 was exactly the "more capable" model such a limit is meant to catch. The second problem is that the metric is cheaper to game: loss can be worsened through a chosen training schedule, alternative objectives, or data formatting, without weakening the final model after RL — the same trick doesn't work on a capability index, because customer revenue tracks real capability directly. The third problem is that a hard pretraining ceiling would push labs to shift effort into RL instead, producing many small, heavily polished models — and, by Anthropic's own observations, RL layered on top of a stronger pretrained base tends to correlate with better, not worse, chain-of-thought interpretability, meaning the opposite ceiling would raise monitoring risk rather than lower it.</span>
+    </p>
+
+    <h2><span data-lang="ru">Что предлагает Каплан вместо одной метрики</span><span data-lang="en">What Kaplan proposes instead of a single metric</span></h2>
+    <p>
+      <span data-lang="ru">Вместо лимита на loss Каплан предлагает отслеживать несколько показателей одновременно: общий индекс возможностей после всего обучения (учитывающий и предобучение, и RL, и будущие методы); отдельно — способность модели обходить мониторинг («evasion capability»); и, возможно самое важное, — вклад самого ИИ в исследования ИИ, то есть насколько сильно модели ускоряют работу над следующими моделями и остаётся ли человек «в контуре» принятия решений. Он соглашается, что рекурсивное самоускорение ИИ — серьёзный риск, поддерживает идею независимых встроенных проверяющих и предложение Дарио Амодея отложить использование внутренних frontier-моделей для исследований в области ИИ-возможностей. Итоговая позиция — не «метрика против лимита по времени», а их сочетание: хорошие метрики плюс отсрочка там, где нужно, при этом сам Каплан подчёркивает, что доказательства связи между размером предобучения и согласованностью модели пока предварительные и косвенные, а не окончательные.</span>
+      <span data-lang="en">Instead of a loss limit, Kaplan proposes tracking several metrics in parallel: an overall post-training capability index (covering pretraining, RL, and future methods together); a separate measure of "evasion capability" — whether a model can get around monitoring; and, possibly the most important one, AI's own contribution to AI research — how much models accelerate work on the next models, and whether a human stays in the loop on decisions. He agrees that recursive self-improvement is a serious risk, endorses independent embedded evaluators, and backs Dario Amodei's proposal to delay using internal frontier models for AI-capability research itself. His bottom line isn't "metrics instead of a time-based limit" but both together: good metrics plus a deliberate delay where it's warranted — while Kaplan himself stresses that the evidence linking pretraining scale to alignment is still preliminary and circumstantial, not conclusive.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по полному тексту статьи на anthropic.com/research — страница доступна напрямую (claude.com/anthropic.com проходят через egress-прокси этого прогона). Числовые значения loss и AECI приведены так, как их изложил автор; абсолютные шкалы loss у разных лабораторий не сравнимы напрямую.</span>
+      <span data-lang="en">Digest built from the article's full text on anthropic.com/research — the page is directly reachable (claude.com/anthropic.com pass through this run's egress proxy). Loss and AECI figures are given as the author presented them; absolute loss scales aren't directly comparable across labs.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

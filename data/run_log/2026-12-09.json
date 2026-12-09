@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T05:12:09Z",
+  "environment_note": "Десятый подряд день той же сетевой деградации облачного окружения: egress-прокси пропускает прямой CONNECT фактически только на claude.com/anthropic.com (включая code.claude.com), github.com и generativelanguage.googleapis.com. Все остальные проверенные хосты дают 'getaddrinfo ENOTFOUND' на уровне CONNECT: openai.com, hn.algolia.com, news.ycombinator.com, news.smol.ai, tldr.tech, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, simonwillison.net, www.youtube.com (webpage и RSS-фид videos.xml), www.nature.com, tech.yahoo.com, www.streetinsider.com, www.deccanherald.com, mlq.ai, www.unite.ai, alphasignal.ai. Основной канал — WebSearch — отработал устойчиво (включая extended-режим для нескольких уточняющих запросов), но индекс отстаёт на 1-2+ дня почти для всех источников кроме Anthropic. Обходной путь для Simon Willison (git clone simonwillisonblog-backup, github.com доступен) сработал технически, но на этот раз не дал новых LLM-релевантных материалов за 9 декабря (единственный новый пост дня — про SQLite+AT Protocol, вне темы дайджеста; посты про Cohere Transcribe 2 и 'LLM UI Smells' за 7 декабря уже опубликованы вчера). yt-dlp недоступен даже через pip (не установлен, youtube.com полностью заблокирован на сетевом уровне) — видео-пайплайн не запускался: ни одного видео-кандидата не найдено ни по одному видео-эксперту."
+  ,
+  "sources": [
+    {"source": "anthropic blog (claude.com/anthropic.com news, WebFetch)", "status": "ok", "candidates": 0, "note": "Прямой доступ сработал. Новых анонсов продуктов с 8 декабря не найдено: Dec 5 joint statement про постквантовую криптографию и Dec 2 аналогичное совместное заявление — это не анонсы функций/релизов LLM, а совместные policy-заявления по безопасности; отклонены как не по теме дайджеста (не продуктовая новость)"},
+    {"source": "anthropic research (anthropic.com/research, WebFetch)", "status": "ok", "candidates": 5, "note": "Dec 8 'A new dwarf planet, hidden in public data' — включена как новость (есть первоисточник, независимое подтверждение MIT, широкое медиа-покрытие). Dec 7 'Can coding agents accelerate social science?' и Dec 4 'Measuring model capabilities for pacing the frontier' (Jared Kaplan) — оба включены как expert_content (полноценные методологические материалы с цифрами и выводами). Dec 3 'Looking back on the 2026 midterms' и Dec 2 'Wellbeing and AI use' — прочитаны, отклонены: социологические срезы использования без методологического разбора подхода к LLM, не тянут ни на новость, ни на полноценный экспертный конспект при лимите в 4 статьи"},
+    {"source": "anthropic engineering (anthropic.com/engineering, WebFetch)", "status": "ok", "candidates": 0, "note": "Самый свежий пост — 25 ноября ('Migrating our Messages API to Rust'), декабрьских публикаций нет"},
+    {"source": "Claude Code changelog (code.claude.com/docs/en/changelog, WebFetch)", "status": "ok", "candidates": 1, "note": "v2.1.340 (8 дек) — административные/enterprise настройки (lockedEffortLevel, Google sign-in для Vertex AI, managed.require_loaded_settings, аудит IP/user-agent). Включено как самостоятельный новый кластер (тема отличается от claude-code-code-mode, завершённого вчера)"},
+    {"source": "openai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND openai.com"},
+    {"source": "openai (WebSearch x4 + help.openai.com)", "status": "ok", "candidates": 1, "note": "Composer predictions (Codex/ChatGPT) вышли из беты 4 декабря, расширение на Business/Enterprise — подтверждено несколькими независимыми источниками (Neowin, cryptobriefing, help.openai.com). Включено с низким impact (инкрементальный UX). Прямых quote-реакций в Reddit/HN не найдено — опинионы взяты из самого объявления и заголовка Neowin"},
+    {"source": "google/gemini blog (WebFetch blog.google — ENOTFOUND; WebSearch x3)", "status": "blocked/ok", "candidates": 0, "note": "Декабрьских анонсов не найдено. Встретился непроверяемый слух о флагманской модели 'Argon' (Khaleej Times) с конфликтующими деталями (включая уход Хассабиса из DeepMind) — не включено как недостаточно достоверное"},
+    {"source": "meta/llama (WebFetch ai.meta.com — ENOTFOUND; WebSearch x2)", "status": "blocked/ok", "candidates": 0, "note": "Декабрьских релизов не найдено"},
+    {"source": "xai/grok (WebFetch x.ai — ENOTFOUND; WebSearch x2)", "status": "blocked/ok", "candidates": 0, "note": "Декабрьских релизов не найдено"},
+    {"source": "mistral (WebFetch mistral.ai — ENOTFOUND; WebSearch x2)", "status": "blocked/ok", "candidates": 0, "note": "Декабрьских релизов не найдено"},
+    {"source": "deepseek (WebFetch api-docs.deepseek.com — ENOTFOUND; WebSearch x2)", "status": "blocked/ok", "candidates": 0, "note": "Декабрьских релизов не найдено"},
+    {"source": "aggregator: AI News (smol.ai)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND news.smol.ai"},
+    {"source": "aggregator: TLDR AI", "status": "blocked", "candidates": 0, "note": "ENOTFOUND tldr.tech"},
+    {"source": "aggregator: Simon Willison linkblog (git-зеркало simonwillisonblog-backup)", "status": "ok", "candidates": 0, "note": "github.com доступен, клонировано успешно. Новые записи за 8-9 декабря: 'dbshare.town' (SQLite+AT Protocol, не LLM), 'The Datasette JSON API', 'Earshot' (локальный speech-to-text, не LLM) — все вне темы дайджеста. Релевантные посты за 7 декабря уже опубликованы в прошлом прогоне"},
+    {"source": "Hacker News API (hn.algolia.com)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND"},
+    {"source": "Hacker News (WebSearch site:)", "status": "ok", "candidates": 0, "note": "Найден только более старый тред (29 ноября) про отдельное открытие карликовой планеты любителями (Wolk/Farritor/DePue, данные Rubin Observatory) — это ДРУГАЯ история, чем сегодняшняя (Koblischke/MIT, данные TESS); решено не путать источники и не приписывать реплики из того треда сегодняшней новости. Треда конкретно про историю Koblischke/TESS TNO-2 пока не найдено (индекс отстаёт)"},
+    {"source": "r/LocalLLaMA, r/ClaudeAI (WebSearch)", "status": "ok", "candidates": 0, "note": "Ничего декабрьского по теме отключённого Qwen или по Claude Code 2.1.340 не найдено"},
+    {"source": "широкий фолбэк-проход (AI news / coding agent update / model release this week)", "status": "ok", "candidates": 0, "note": "Ничего нового сверх уже найденного; встретились неподтверждаемые агрегаторные слухи (GPT-6.2, Gemini 4 Argon price hike) — отклонены как недостаточно достоверные для одного источника"},
+    {"source": "expert: Simon Willison — WebFetch", "status": "blocked", "candidates": 0, "note": "ENOTFOUND simonwillison.net"},
+    {"source": "expert: Andrej Karpathy (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Декабрьского видео не найдено, индекс отстаёт"},
+    {"source": "expert: AI Explained (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Самый свежий найденный выпуск — апрель 2026"},
+    {"source": "expert: Latent Space (WebSearch + site:)", "status": "ok", "candidates": 0, "note": "Декабрьского issue/эпизода не найдено, индекс останавливается на начале ноября"},
+    {"source": "expert: Ethan Mollick / One Useful Thing (WebSearch)", "status": "ok", "candidates": 0, "note": "Архив останавливается на 20 октября; декабрьский хит — только стороннее интервью (Fast Company), не авторский пост"},
+    {"source": "expert: Matt Wolfe, Nate Herk, Matt Pocock (видео, WebSearch)", "status": "ok", "candidates": 0, "note": "Декабрьского контента не найдено"},
+    {"source": "YouTube RSS discovery (все видео-эксперты)", "status": "blocked", "candidates": 0, "note": "ENOTFOUND www.youtube.com для webpage и videos.xml; yt-dlp не установлен и сам YouTube недоступен, так что переустановка через pip не опробована бы дала результата"}
+  ],
+  "totals": {
+    "candidates": 7,
+    "published": 3,
+    "rejected": {
+      "не продуктовая новость (совместные заявления по постквантовой криптографии)": 2,
+      "недостаточно методологической глубины для expert_content при лимите 4 статьи (midterms, wellbeing)": 2,
+      "недостаточно достоверный слух одного источника с конфликтующими деталями (Gemini 'Argon', Hassabis)": 1
+    }
+  },
+  "video_pipeline": {
+    "gemini": "not attempted: ни одного видео-кандидата не найдено ни по одному видео-эксперту — YouTube полностью заблокирован на сетевом уровне (webpage, RSS, yt-dlp недоступен) десятый день подряд; generativelanguage.googleapis.com доступен, конспект технически возможен при наличии URL, но взять его неоткуда",
+    "frames": "not attempted: без видео-кандидата не запускались"
+  },
+  "expert_content_shortfall": "Опубликовано 2 статьи из требуемых минимум 5 (limits.min_expert_total) при max_articles_per_day=4 и 0 видео. Обе публикации — собственные исследовательские посты Anthropic (methodology-уровня, с цифрами и воспроизводимыми выводами); третью и четвёртую статью решено не добирать за счёт более слабых кандидатов (Anthropic 'midterms'/'wellbeing' — социологические срезы без разбора метода; сторонние эксперты из конфига не дали декабрьского контента совсем из-за блокировки их доменов и отставания поискового индекса). Видео-пайплайн заблокирован сетью десятый день подряд. Решено опубликовать 2 настоящих, полноценно проверенных материала, а не растягивать до нормы пересказом непроверенных сниппетов."
+}

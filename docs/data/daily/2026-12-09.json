@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-09",
+  "generated_at": "2026-12-09T05:12:09Z",
+  "news": [
+    {
+      "id": "2026-12-09-claude-dwarf-planet",
+      "cluster_id": "anthropic-claude-dwarf-planet-discovery",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Claude нашёл кандидата в карликовые планеты в архивных данных телескопа TESS",
+        "en": "Claude finds a dwarf planet candidate hidden in archival TESS telescope data"
+      },
+      "summary": {
+        "ru": "8 декабря Anthropic рассказала, как аспирант Университета Торонто Нолан Коблишке попросил Claude поискать в открытых архивах телескопа TESS следы гипотетической Девятой планеты. Девятую планету Claude не нашёл, но за пять часов работы самостоятельно написал ПО для метода shift-and-stack, провёл поиск по наименее изученной северной полосе Млечного Пути и обнаружил яркого кандидата в карликовые планеты диаметром 700–900 км — около трети диаметра Плутона. Независимо тот же объект нашла команда MIT во главе с Те Хань; объединив данные, группы уточнили орбиту объекта (получившего обозначение TESS TNO-2) примерно в четыре раза точнее исходного расчёта MIT. Международный астрономический союз пока не признал объект карликовой планетой.",
+        "en": "On December 8, Anthropic described how University of Toronto PhD student Nolan Koblischke asked Claude to search public TESS telescope archives for traces of the hypothetical Planet Nine. Claude didn't find Planet Nine, but within about five hours it wrote its own shift-and-stack search software, searched the under-explored northern Milky Way band, and turned up a bright dwarf planet candidate 700-900 km across — about a third of Pluto's diameter. An MIT team led by Te Han independently found the same object; combining both groups' data refined the candidate's orbit (now designated TESS TNO-2) to roughly four times the precision of MIT's original fit. The International Astronomical Union has not yet recognized the object as a dwarf planet."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Показательный, хотя и единичный случай: агент не просто помогает писать код, а сам выбирает метод, пишет исследовательское ПО и доводит поиск кандидата в новый объект Солнечной системы до результата, независимо подтверждённого другой научной группой — расширяет класс сценариев применения LLM-агентов на открытую научную работу с большими архивами данных, но это пока один кейс, а не готовый инструмент.",
+        "en": "A striking, if single, demonstration: the agent doesn't just help write code — it independently chooses the method, writes the research software, and carries a search for a new solar-system object through to a result that another research group corroborated independently. It widens the class of scenarios for LLM agents toward open-ended scientific work on large data archives, though it remains one case study, not a packaged tool."
+      },
+      "source_url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data",
+      "opinions": [
+        {
+          "author": "Nolan Koblischke (via Anthropic)",
+          "stance": "positive",
+          "quote": {
+            "ru": "Направив Claude на эти данные, я недавно нашёл яркого нового кандидата в карликовые планеты.",
+            "en": "By directing Claude at this data, I recently found a bright new dwarf planet candidate."
+          },
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+        },
+        {
+          "author": "Reuters (via Deccan Herald)",
+          "stance": "neutral",
+          "quote": {
+            "ru": "«Claude помог найти кандидата в карликовые планеты», — утверждает Anthropic (статус объекта изложен со слов компании, независимо пока не подтверждён).",
+            "en": "\"Claude helped find dwarf planet candidate, Anthropic says\" — the claim is reported as Anthropic's own account, not yet independently confirmed."
+          },
+          "url": "https://www.deccanherald.com/technology/artificial-intelligence/claude-helped-find-dwarf-planet-candidate-anthropic-says-4247489"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Агент самостоятельно проектирует весь исследовательский пайплайн — вычитание звёздного фона, метод shift-and-stack, перебор до 25 000 возможных орбит на участок неба — из одного исследовательского запроса на естественном языке.",
+            "en": "The agent independently designs the entire research pipeline — starlight subtraction, the shift-and-stack method, testing up to 25,000 possible orbital paths per sky patch — from a single natural-language research prompt."
+          },
+          "url": "https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data"
+        },
+        {
+          "text": {
+            "ru": "Результат, полученный с помощью ИИ-агента, перепроверяется независимой командой учёных (MIT) на других архивных наборах данных (TESS, ZTF, Pan-STARRS, Subaru), прежде чем считаться надёжным.",
+            "en": "A result obtained with an AI agent is cross-checked by an independent team of scientists (MIT) against other archival datasets (TESS, ZTF, Pan-STARRS, Subaru) before being treated as reliable."
+          },
+          "url": "https://arxiv.org/abs/2611.18452"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-claude-code-2-1-340",
+      "cluster_id": "claude-code-2-1-340-enterprise-controls",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Claude Code 2.1.340: блокировка уровня усилий для организаций и вход через Google для Vertex AI",
+        "en": "Claude Code 2.1.340: locked effort levels for organizations and Google sign-in for Vertex AI"
+      },
+      "summary": {
+        "ru": "8 декабря вышла Claude Code 2.1.340. Из административных изменений: в managed-настройках появился lockedEffortLevel — организации теперь могут жёстко зафиксировать уровень усилий (effort) для всех сотрудников; для организаций на Vertex AI, управляемых через Enterprise Admin Console, на /login добавлен вход через Google; в шлюзе появилась настройка managed.require_loaded_settings, отклоняющая запросы от клиентов, не загрузивших настройки организации, а в аудит-события добавлены факты входа, IP-адрес и user-agent каждого запроса. Также добавлены предупреждения, если корпоративный плагин не ставится или claude -p не может сохранить транскрипт, и расширен live-вывод команд в облачных сессиях Claude Code на вебе.",
+        "en": "Claude Code 2.1.340 shipped on December 8. On the administrative side: managed settings gained lockedEffortLevel, letting organizations hard-lock the effort level for every user; organizations on Vertex AI managed through the Enterprise Admin Console got Google sign-in at /login; the gateway gained managed.require_loaded_settings, which refuses requests from clients that haven't loaded the organization's settings, and audit events now record sign-ins plus each request's IP address and user agent. The release also adds warnings when an org-assigned plugin fails to install or claude -p can't save its transcript, and extends live output to more commands in cloud sessions of Claude Code on the web."
+      },
+      "impact_score": 2,
+      "impact_reason": {
+        "ru": "Набор административных и защитных настроек для корпоративных развёртываний — реальная, но узкая по аудитории функциональность: расширяет контроль организаций над поведением Claude Code, но не меняет подходы к использованию LLM для обычных пользователей.",
+        "en": "A set of admin and governance controls for enterprise rollouts — real functionality, but narrow in audience: it extends organizations' control over Claude Code's behavior without changing how everyday users approach LLMs."
+      },
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Администратор организации на Vertex AI включает lockedEffortLevel, чтобы ограничить расходы команды на задачи с высоким уровнем усилий.",
+            "en": "An organization admin on Vertex AI turns on lockedEffortLevel to cap the team's spend on high-effort tasks."
+          },
+          "url": "https://code.claude.com/docs/en/changelog"
+        },
+        {
+          "text": {
+            "ru": "Корпоративный шлюз с managed.require_loaded_settings блокирует клиентов, которые не подтягивают настройки организации.",
+            "en": "A corporate gateway with managed.require_loaded_settings blocks clients that haven't loaded the organization's settings."
+          },
+          "url": "https://code.claude.com/docs/en/changelog"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-09-openai-composer-predictions-ga",
+      "cluster_id": "openai-composer-predictions-ga",
+      "models": [
+        "openai"
+      ],
+      "title": {
+        "ru": "OpenAI выводит Composer predictions из беты в Codex и ChatGPT",
+        "en": "OpenAI takes Composer predictions out of beta in Codex and ChatGPT"
+      },
+      "summary": {
+        "ru": "4 декабря OpenAI объявила о выходе Composer predictions — функции, предлагающей после каждого ответа вероятное следующее сообщение пользователя в духе автодополнения, — из беты. Доступ расширяется с личных Pro-аккаунтов на Business и Enterprise в десктоп-приложении Codex, а также на облачные треды Codex и ChatGPT Work; в обычном режиме чата функция недоступна. По данным Neowin, подсказки не расходуют кредиты и не учитываются в лимитах использования — в отличие от аналогичной функции Claude Code.",
+        "en": "On December 4, OpenAI announced that Composer predictions — a feature that suggests a user's likely next message after each reply, autocomplete-style — is out of beta. Access is expanding from personal Pro accounts to Business and Enterprise users in the Codex desktop app, plus Codex cloud threads and ChatGPT Work; it isn't available in regular chat mode. Per Neowin, suggestions don't consume credits or count toward usage limits — unlike the equivalent feature in Claude Code."
+      },
+      "impact_score": 3,
+      "impact_reason": {
+        "ru": "Полезное, но инкрементальное улучшение UX в рамках уже существующего подхода (автодополнение следующего сообщения) — не меняет практики использования LLM и не открывает новых сценариев.",
+        "en": "A useful but incremental UX improvement within an existing approach (next-message autocomplete) — it doesn't change LLM usage practices or open new scenarios."
+      },
+      "source_url": "https://www.neowin.net/news/openai-finally-brings-a-useful-claude-code-feature-to-chatgpt-and-codex/",
+      "opinions": [
+        {
+          "author": "Neowin",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "«OpenAI наконец-то приносит в ChatGPT и Codex полезную функцию» — заголовок намекает, что функция подсмотрена у Claude Code.",
+            "en": "\"OpenAI finally brings a useful Claude Code feature to ChatGPT and Codex\" — the headline frames it as catching up to Claude Code."
+          },
+          "url": "https://www.neowin.net/news/openai-finally-brings-a-useful-claude-code-feature-to-chatgpt-and-codex/"
+        },
+        {
+          "author": "OpenAI (цитата через Neowin)",
+          "stance": "positive",
+          "quote": {
+            "ru": "Одна из самых любимых новых функций, которые мы тестировали внутри компании.",
+            "en": "One of the most loved new features it has tested internally."
+          },
+          "url": "https://www.neowin.net/news/openai-finally-brings-a-useful-claude-code-feature-to-chatgpt-and-codex/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Pro/Business/Enterprise-пользователи десктопного Codex получают кликабельную подсказку вероятного следующего сообщения прямо в ходе итеративной сессии кодинга.",
+            "en": "Codex Pro/Business/Enterprise desktop users get a one-tap suggested next message mid-conversation, speeding up iterative coding sessions."
+          },
+          "url": "https://www.neowin.net/news/openai-finally-brings-a-useful-claude-code-feature-to-chatgpt-and-codex/"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-09-anthropic-social-science-rct",
+      "type": "article",
+      "author": "Thomas Lyttelton, Maxim Massenkoff, Nathan Wilmers (Anthropic/MIT)",
+      "title": {
+        "ru": "Ускоряют ли кодинг-агенты социальные науки?",
+        "en": "Can coding agents accelerate social science?"
+      },
+      "url": "https://www.anthropic.com/research/social-science-rct",
+      "summary": {
+        "ru": "Рандомизированный эксперимент на 960 количественных исследователях: часть получила два месяца бесплатного Claude Max. За полгода группа с доступом запустила на 14% больше эмпирических проектов, но не нарастила число поданных статей — доступ к агенту сместил только задачи кодинга и очистки данных, не тронув поиск данных и письмо, которые сами учёные называли главным узким местом.",
+        "en": "A randomized trial across 960 quantitative researchers: half got two months of free Claude Max. Over six months, the treated group started 14% more empirical projects but didn't produce more submitted papers — access shifted only coding and data-cleaning tasks, leaving data access and writing, the bottlenecks researchers themselves named most often, largely untouched."
+      },
+      "note_page": "notes/articles/anthropic-coding-agents-social-science-rct.html"
+    },
+    {
+      "id": "2026-12-09-anthropic-pacing-frontier",
+      "type": "article",
+      "author": "Jared Kaplan (Anthropic)",
+      "title": {
+        "ru": "Как измерять возможности моделей, чтобы задавать темп гонки",
+        "en": "Measuring model capabilities for pacing the frontier"
+      },
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "summary": {
+        "ru": "Ответ на предложение OpenAI ограничивать лаборатории порогом по loss предобучения. Каплан показывает на данных OpenAI, что loss не отражает прирост возможностей от RL (o1 и o3 обошли GPT-4.5 по бенчмаркам при более высоком loss), и предлагает вместо одной метрики — комбинацию индекса возможностей, способности обходить мониторинг и вклада ИИ в исследования ИИ.",
+        "en": "A response to OpenAI's proposal to cap labs using a pretraining-loss threshold. Kaplan shows, using OpenAI's own data, that loss misses capability gains from RL (o1 and o3 beat GPT-4.5 on benchmarks despite higher loss), and proposes tracking a combination of metrics instead — a capability index, evasion capability, and AI's own contribution to AI research."
+      },
+      "note_page": "notes/articles/anthropic-measuring-capabilities-pacing-frontier.html"
+    }
+  ]
+}
