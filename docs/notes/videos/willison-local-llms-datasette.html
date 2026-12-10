@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: локальные LLM внутри Datasette — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект видео · Simon Willison · 2026-12-09 · 07:32</span>
+      <span data-lang="en">Video digest · Simon Willison · 2026-12-09 · 07:32</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Локальные LLM вроде Qwen внутри Datasette: анализ данных и сборка приложений без облака</span>
+      <span data-lang="en">Running local LLMs like Qwen inside Datasette to analyze data and build custom apps</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.youtube.com/watch?v=_cUd4W6HMXI" target="_blank" rel="noopener">
+        <span data-lang="ru">Смотреть видео ↗</span><span data-lang="en">Watch the video ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Это девятый день адвент-календаря Datasette, и в этот раз Саймон Уиллисон показывает совершенно новый плагин <code>datasette-llama-server</code> <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=0">[00:00]</a>: он запускает подпроцесс <code>llama-server</code> из <code>llama.cpp</code> прямо рядом с Datasette и позволяет обращаться к локальным моделям через уже существующий Datasette Agent — без каких-либо внешних API и без интернета после того, как модели скачаны.</span>
+      <span data-lang="en">This is day nine of the Datasette Advent calendar, and this time Simon Willison demos a brand-new plugin, <code>datasette-llama-server</code> <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=0">[00:00]</a>: it runs a <code>llama-server</code> subprocess from <code>llama.cpp</code> right alongside Datasette and lets you talk to local models through the existing Datasette Agent — no external API, and no internet needed once the models are downloaded.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: одна команда через uvx, менеджер моделей в интерфейсе</span><span data-lang="en">The method: one uvx command, a model manager in the UI</span></h2>
+    <p>
+      <span data-lang="ru">Весь стек поднимается одной командой <code>uvx</code>, которая тянет Datasette вместе с плагинами <code>datasette-apps</code>, <code>datasette-llama-server-mac</code> и <code>datasette-agent</code> — никакой ручной установки <code>llama.cpp</code> или моделей заранее не требуется <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=20">[00:20]</a>. Сам плагин добавляет в интерфейс Datasette меню управления локальными моделями: прямо оттуда можно искать и скачивать GGUF-модели с Hugging Face, не уходя в терминал <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=60">[01:00]</a>. Когда модель установлена, она сразу становится доступна как бэкенд для Datasette Agent — того же ассистента для анализа данных, который раньше работал только через облачные API.</span>
+      <span data-lang="en">The whole stack comes up with a single <code>uvx</code> command that pulls in Datasette along with the <code>datasette-apps</code>, <code>datasette-llama-server-mac</code>, and <code>datasette-agent</code> plugins — no manual <code>llama.cpp</code> or model install beforehand <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=20">[00:20]</a>. The plugin itself adds a local-model management menu right inside Datasette's UI: you can search and download GGUF models from Hugging Face straight from there, without dropping to a terminal <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=60">[01:00]</a>. Once a model is installed, it's immediately available as a backend for Datasette Agent — the same data-analysis assistant that used to only work through cloud APIs.</span>
+    </p>
+
+    <h2><span data-lang="ru">Маленькая модель против крупной: скорость против надёжности</span><span data-lang="en">Small model vs. large model: speed vs. reliability</span></h2>
+    <p>
+      <span data-lang="ru">Уиллисон сравнивает два полюса напрямую. Qwen 3.5 4B (2.7 ГБ) отвечает быстро и спокойно работает даже на обычном ноутбуке <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=117">[01:57]</a>, но склонна к галлюцинациям и обрывает ответ, если скормить ей слишком много данных сразу. Qwen 4 35B-A3B (58.8 ГБ) — модель совсем другого калибра: она уверенно справляется со сложным анализом и генерацией SQL-запросов <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=184">[03:04]</a> и на демонстрации с реальными данными о скачиваниях пакетов даёт точный, воспроизводимый результат <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=240">[04:00]</a> — но ей нужно от 64 ГБ оперативной памяти, то есть не любой рабочий ноутбук потянет такую модель локально.</span>
+      <span data-lang="en">Willison contrasts the two ends of the spectrum directly. Qwen 3.5 4B (2.7 GB) responds quickly and runs fine even on an ordinary laptop <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=117">[01:57]</a>, but it's prone to hallucinating and cuts answers short when handed too much data at once. Qwen 4 35B-A3B (58.8 GB) is a different class of model altogether: it confidently handles complex analysis and SQL generation <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=184">[03:04]</a>, and in a demo against real package-download data it produces an accurate, reproducible result <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=240">[04:00]</a> — but it needs 64GB+ of RAM, so it isn't something every laptop can run locally.</span>
+    </p>
+
+    <h2><span data-lang="ru">От ответа к приложению: datasette-apps достраивает дашборд</span><span data-lang="en">From an answer to an app: datasette-apps builds the dashboard</span></h2>
+    <p>
+      <span data-lang="ru">Последний шаг демонстрации выходит за рамки простого чата с данными: подключив плагин <code>datasette-apps</code>, крупная модель самостоятельно пишет HTML и JavaScript для визуализации тех же данных о скачиваниях — и когда сгенерированный код не работает с первого раза, модель сама видит ошибку и исправляет её прямо в интерфейсе, без участия человека <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=307">[05:07]</a>.</span>
+      <span data-lang="en">The demo's final step goes beyond just chatting with the data: with the <code>datasette-apps</code> plugin wired in, the larger model writes its own HTML and JavaScript to visualize that same download data — and when the generated code doesn't work on the first try, the model spots the error itself and fixes it right there in the interface, with no human in the loop <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=307">[05:07]</a>.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда это применимо и чего ждать</span><span data-lang="en">When this applies, and what to expect</span></h2>
+    <p>
+      <span data-lang="ru">Главный довод в пользу подхода — полный оффлайн-режим: раз модель и данные остаются на своей машине, это подходит для работы с чувствительными датасетами или без доступа в интернет. Но выбор модели — это прямой компромисс между скоростью/доступностью и качеством: маленькая модель подойдёт для быстрых и несложных вопросов к данным, а для чего-то посерьёзнее — вроде генерации рабочего SQL или кода приложения — нужна модель крупнее, а значит и более мощное железо. Это демонстрация возможностей свежего плагина, а не готовая production-инструкция: видео не поднимает вопросов безопасности при автогенерации кода моделью или поведения плагина на Windows/Linux (готовый пакет показан только для Mac).</span>
+      <span data-lang="en">The headline argument for this approach is full offline operation: since both the model and the data stay on the machine, it suits sensitive datasets or no-internet environments. But picking a model is a direct speed/accessibility-vs-quality tradeoff: a small model is fine for quick, simple questions about the data, while anything more demanding — like generating working SQL or app code — needs a bigger model, and therefore beefier hardware. This is a capability demo for a brand-new plugin, not a production playbook: the video doesn't address the security implications of a model auto-generating code, or how the plugin behaves on Windows/Linux (the ready-made package shown is Mac-only).</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по анализу видео через Gemini API (тезисы и таймкоды); кадры извлечь не удалось — в текущем облачном окружении egress-прокси блокирует потоковый доступ yt-dlp к YouTube (403 на туннель), несмотря на установленные через pip yt-dlp/imageio-ffmpeg. Статус — в run_log дня.</span>
+      <span data-lang="en">Digest built from a Gemini API video analysis (theses and timestamps); frame extraction failed — in this cloud environment the egress proxy blocks yt-dlp's streaming access to YouTube (403 on the tunnel), despite yt-dlp/imageio-ffmpeg being installed via pip. Status is recorded in the day's run_log.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T05:11:24Z",
+  "news": [
+    {
+      "id": "2026-12-10-cryptanalysis-safeguards",
+      "cluster_id": "anthropic-openai-cryptanalysis-safeguards",
+      "models": [
+        "anthropic",
+        "openai"
+      ],
+      "title": {
+        "ru": "Anthropic и OpenAI раскрыли найденные их моделями слабости интернет-криптографии и ограничили криптоанализ в Usage Policy",
+        "en": "Anthropic and OpenAI disclose cryptography weaknesses their models found, then restrict cryptanalysis in their Usage Policy"
+      },
+      "summary": {
+        "ru": "5 декабря Anthropic и OpenAI опубликовали совместное заявление: исследователи обеих компаний независимо друг от друга обнаружили слабости в некоторых алгоритмах интернет-криптографии при тестировании ещё не выпущенных моделей. Находки не затрагивают постквантовые стандарты NIST и не несут немедленной угрозы, но обе компании ускоряют собственный переход на постквантовую криптографию (первая половина 2027 года) и сообщили о находках властям США. 8 декабря Anthropic обновила Usage Policy, прямо запретив использовать Claude для разработки новых или улучшенных способов взлома широко используемой криптографии — защита уже действует для Opus 5.5, Fable 5.2 и Mythos 5.2.",
+        "en": "On December 5, Anthropic and OpenAI published a joint statement: researchers at both companies independently found weaknesses in some internet cryptography while testing unreleased models. The findings don't affect NIST's post-quantum standards and pose no immediate threat, but both companies are accelerating their own migration to post-quantum cryptography (first half of 2027) and reported the findings to the US government. On December 8, Anthropic updated its Usage Policy to explicitly prohibit using Claude to develop new or improved ways to break widely used cryptography — the safeguard is already live on Opus 5.5, Fable 5.2, and Mythos 5.2."
+      },
+      "impact_score": 7,
+      "impact_reason": {
+        "ru": "Редкий случай, когда возможности frontier-моделей обогнали защитные меры настолько, что потребовался скоординированный ответ двух конкурирующих лабораторий и правительства США, а не просто пресс-релиз об очередной функции — это расширяет сферу влияния LLM с продуктовых фич на инфраструктуру интернет-безопасности в целом и создаёт прецедент отдельной категории ограничений («криптоанализ») в политике использования.",
+        "en": "A rare case where frontier model capability outran safety measures enough to require a coordinated response from two competing labs and the US government, not just a feature press release — it extends LLMs' sphere of impact from product features to internet security infrastructure at large, and sets a precedent for a dedicated restriction category (\"cryptanalysis\") in a usage policy."
+      },
+      "source_url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "opinions": [
+        {
+          "author": "Nadim Kobeissi (прикладной криптограф)",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Всё указывает на то, что 128-битные эллиптические кривые частично ослаблены, но не взломаны полностью; практических оснований считать их сегодня взламываемыми нет.",
+            "en": "Everything points to 128-bit security elliptic curves being partially weakened without being broken outright; there is absolutely no reason to think these curves are practically broken today."
+          },
+          "url": "https://decrypt.co/384254/anthropic-crypto-breakthrough-real-bitcoin-safe-cryptography"
+        },
+        {
+          "author": "Bruce Schneier, криптограф",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Надёжный источник сообщил, что P-256 «взломан» — но у криптографов другое определение слова «взломан», чем у обычных людей, и деталей, которые как раз важны, я не знаю.",
+            "en": "A reliable source told him ECC P-256 was broken — but cryptographers have a different definition of \"broken\" than normal people do, and he doesn't know the details, which matter."
+          },
+          "url": "https://runtimewire.com/article/bruce-schneier-says-a-reliable-source-told-him-ecc-p-256-was-broken"
+        },
+        {
+          "author": "Bitsight (анализ индустрии безопасности)",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Пока не видно огня — хотя дыма вокруг кривой P-256 стало заметно больше: публично никто взлом не продемонстрировал, и ни один официальный орган не назвал P-256 взломанной.",
+            "en": "No fire yet (as of this writing), but plenty of smoke around NIST's P-256 elliptic curve — nobody has publicly demonstrated a break, and no official body has said it's broken."
+          },
+          "url": "https://www.bitsight.com/blog/is-nist-p-256-elliptic-curve-broken"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Легитимные криптографические исследования (поиск багов в коде, новые схемы шифрования, постквантовые алгоритмы) остаются разрешены, но запросы, которые защита классифицирует как криптоанализ, теперь блокируются; пострадавшие пользователи из Cyber Verification Program могут запросить индивидуальный пересмотр доступа.",
+            "en": "Legitimate cryptography work (bug-finding in crypto code, new encryption schemes, post-quantum algorithms) stays allowed, but requests the safeguard classifies as cryptanalysis are now blocked; affected users in the Cyber Verification Program can apply for adjusted access."
+          },
+          "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-10-claude-async-tools",
+      "cluster_id": "anthropic-async-tools-messages-api",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Claude научился не простаивать, пока выполняется долгий вызов инструмента",
+        "en": "Claude can now keep working while a long-running tool call is still in progress"
+      },
+      "summary": {
+        "ru": "9 декабря Anthropic выпустила «асинхронные инструменты» (async tools) в Messages API: раньше Claude был вынужден останавливаться и ждать результата каждого вызова инструмента, теперь приложение может сообщить, что инструмент ещё работает (status: \"running\"), и прислать итоговый результат позже, пока модель продолжает другие шаги. Функция доступна в общем доступе в Messages API и в бете для Claude Managed Agents, требует Claude Opus 4.8 или новее.",
+        "en": "On December 9, Anthropic shipped \"async tools\" in the Messages API: previously Claude had to pause and wait at every tool call, now an app can report that a tool is still running (status: \"running\") and deliver the final result later while the model keeps working on other steps. The feature is generally available on the Messages API and in public beta for Claude Managed Agents, and requires Claude Opus 4.8 or newer."
+      },
+      "impact_score": 5,
+      "impact_reason": {
+        "ru": "Меняет базовый паттерн агентного использования LLM — раньше долгие операции (сборка, деплой, внешний API с задержкой) блокировали модель целиком, теперь агент может планировать работу вокруг таких задержек; затрагивает любого разработчика, строящего многошаговых агентов на Claude, но пока не меняет подходы к использованию LLM за пределами разработки агентов.",
+        "en": "Changes a basic pattern of agentic LLM use — long-running operations (builds, deploys, a slow external API) used to block the model entirely, now an agent can plan work around that latency; it affects anyone building multi-step agents on Claude, though it doesn't yet change LLM usage patterns outside agent development."
+      },
+      "source_url": "https://claude.com/changelog/async-tools-keep-claude-working",
+      "opinions": [],
+      "use_cases": []
+    },
+    {
+      "id": "2026-12-10-claude-code-2-1-341",
+      "cluster_id": "claude-code-2-1-341-sandbox-hardening",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Claude Code 2.1.341: песочница по умолчанию перестаёт читать сохранённые логины",
+        "en": "Claude Code 2.1.341: sandboxed commands stop reading saved logins by default"
+      },
+      "summary": {
+        "ru": "В выпуске от 9 декабря песочница Claude Code по умолчанию больше не даёт выполняемым в ней командам читать сохранённые SSH-ключи, облачные и другие логины — доступ нужно явно разрешить настройкой sandbox.filesystem.allowRead (или снять ограничение полностью через sandbox.credentials.preset: \"none\"). Релиз также добавляет автоматическое возобновление сабагентов после перезапуска облачной сессии и опцию «Compare against» для сравнения запушенных коммитов сессии с другой веткой GitHub.",
+        "en": "The December 9 release changes Claude Code's sandbox so that commands running inside it no longer read saved SSH keys, cloud logins and similar credentials by default — access now needs an explicit sandbox.filesystem.allowRead setting (or sandbox.credentials.preset: \"none\" to drop the restriction entirely). The release also adds automatic resuming of subagents after a cloud session restart and a \"Compare against\" option for comparing a session's pushed commits with another GitHub branch."
+      },
+      "impact_score": 3,
+      "impact_reason": {
+        "ru": "Продолжение регулярной еженедельной цепочки релизов Claude Code; конкретное изменение — заметное ужесточение безопасности по умолчанию для агентных команд в песочнице, полезное практически всем пользователям инструмента, но не меняющее подходы к использованию LLM в целом.",
+        "en": "Continuation of Claude Code's regular weekly release cadence; the specific change is a meaningful default security tightening for sandboxed agent commands, useful to nearly all of the tool's users, but it doesn't change LLM usage approaches more broadly."
+      },
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "opinions": [],
+      "use_cases": []
+    },
+    {
+      "id": "2026-12-10-claude-explore-beta",
+      "cluster_id": "anthropic-claude-explore-beta",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Anthropic запускает Explore — бета-страницу для поиска и переиспользования артефактов коллег",
+        "en": "Anthropic launches Explore, a beta page for finding and reusing coworkers' artifacts"
+      },
+      "summary": {
+        "ru": "9 декабря в бету на web и десктопе вышла страница Explore: она показывает артефакты (дашборды, калькуляторы и прочее), которые коллеги опубликовали для компании, и позволяет либо использовать их как есть, либо нажать «Make your own» и получить приватную копию для доработки с Claude. Для Team-планов включена по умолчанию, для Enterprise — включается владельцем организации; есть отдельная публичная страница Explore без входа в аккаунт, пока недоступная в ЕС и Великобритании.",
+        "en": "On December 9, the Explore page reached beta on web and desktop: it lists artifacts (dashboards, calculators, and more) coworkers have published to the company, and lets you either use one as-is or hit \"Make your own\" for a private, editable copy. It's on by default for Team plans and opt-in for Enterprise owners; a separate public Explore page needs no login but isn't available in the EU or UK yet."
+      },
+      "impact_score": 3,
+      "impact_reason": {
+        "ru": "Полезное развитие существующего подхода (артефакты Claude) внутри компании — снижает дублирование работы и поощряет повторное использование готовых решений, но ограничено рамками Team/Enterprise-планов и не открывает принципиально новый класс сценариев применения LLM.",
+        "en": "A useful development of the existing artifacts approach inside a company — it cuts duplicated work and encourages reuse of finished solutions, but it's scoped to Team/Enterprise plans and doesn't open a fundamentally new class of LLM usage scenarios."
+      },
+      "source_url": "https://claude.com/changelog/explore-is-now-in-beta",
+      "opinions": [],
+      "use_cases": []
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-10-willison-local-llms-datasette",
+      "type": "video",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "Локальные LLM вроде Qwen внутри Datasette: анализ данных и сборка приложений без облака",
+        "en": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps"
+      },
+      "url": "https://www.youtube.com/watch?v=_cUd4W6HMXI",
+      "summary": {
+        "ru": "Саймон Уиллисон показывает новый плагин datasette-llama-server, который запускает локальные модели через llama.cpp и подключает их к Datasette Agent — весь анализ данных работает оффлайн, от маленькой модели для простых вопросов до крупной для сложных запросов и автогенерации веб-приложений.",
+        "en": "Simon Willison demos the new datasette-llama-server plugin, which runs local models via llama.cpp and wires them into Datasette Agent — all data analysis happens fully offline, from a small model for simple questions to a larger one for complex queries and auto-generated web apps."
+      },
+      "note_page": "notes/videos/willison-local-llms-datasette.html"
+    }
+  ]
+}
