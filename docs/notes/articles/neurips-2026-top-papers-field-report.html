@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Топ-100 статей 2026 года и отчёт с NeurIPS 2026 — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Latent Space (swyx и команда) · 2026-12-07</span>
+      <span data-lang="en">Article digest · Latent Space (swyx & team) · 2026-12-07</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Топ-100 статей 2026 года и отчёт с NeurIPS 2026</span>
+      <span data-lang="en">Top 100 Papers of 2026 and NeurIPS 2026 field report</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">NeurIPS 2026 прошла в Сиднее и побила собственный рекорд по заявкам: 30 709 работ на основной трек — на 42% больше, чем годом раньше. Latent Space читает это не как разовый всплеск, а как симптом того, что публикация на NeurIPS окончательно стала стандартной ступенью карьеры для любой лаборатории и аспиранта, работающих с LLM, — и именно поэтому раз в год имеет смысл не пытаться охватить всю программу, а выбрать несколько работ, которые реально меняют то, как тренируют и используют модели.</span>
+      <span data-lang="en">NeurIPS 2026 was held in Sydney and broke its own submission record: 30,709 main-track papers, up 42% from the year before. Latent Space reads that not as a one-off spike but as a sign that publishing at NeurIPS has become a standard career step for essentially every lab and grad student working on LLMs — which is exactly why, once a year, it's worth skipping the full program and instead picking out the handful of papers that actually change how models get trained and used.</span>
+    </p>
+
+    <h2><span data-lang="ru">Nemotron-Cascade и спор вокруг «Best Paper»</span><span data-lang="en">Nemotron-Cascade and the Best Paper dispute</span></h2>
+    <p>
+      <span data-lang="ru">Приз за лучшую статью достался Nemotron-Cascade — методу пост-тренинга, который проводит RL не одним большим прогоном по всем доменам сразу, а последовательно, по одному домену (математика, код, диалог и т.д.) за раз, переиспользуя политику между стадиями вместо того, чтобы обучать её с нуля для каждого нового навыка. Награда получилась спорной: один из критиков на конференции указал, что похожий каскадный приём уже применялся в тренировке GLM-4.5 как чисто инженерный обход нехватки инфраструктуры для совместного RL по всем доменам — то есть Nemotron-Cascade скорее формализовал и тщательно измерил уже известный трюк, чем открыл принципиально новый подход. Для практики это всё равно полезно: авторы показывают, при каком порядке доменов перенос навыков между стадиями максимален, а деградация старых навыков — минимальна.</span>
+      <span data-lang="en">The Best Paper award went to Nemotron-Cascade, a post-training method that runs RL not as one big pass over every domain at once, but sequentially, one domain at a time (math, code, dialogue, and so on), carrying the policy forward between stages instead of retraining it from scratch for each new skill. The award proved contentious: one critic at the conference pointed out that a similar cascaded trick was already used in training GLM-4.5, there purely as an infrastructure workaround for not being able to run joint multi-domain RL — meaning Nemotron-Cascade arguably formalized and carefully measured an already-known trick rather than discovering a genuinely new approach. It's still practically useful: the authors show which domain ordering maximizes skill transfer between stages while minimizing forgetting of earlier skills.</span>
+    </p>
+
+    <h2><span data-lang="ru">Длинный контекст без лишнего: рекурсивные языковые модели</span><span data-lang="en">Long context without the bloat: Recursive Language Models</span></h2>
+    <p>
+      <span data-lang="ru">Вместо того чтобы просто расширять окно контекста и платить за это квадратичным ростом вычислений, подход Recursive Language Models даёт модели инструмент для работы с длинным текстом как с внешней структурой: модель не читает весь документ целиком за один проход, а рекурсивно запрашивает у самой себя (или у копии себя меньшего размера) выдержки, суммаризации и ответы на подвопросы по частям текста, собирая финальный ответ из промежуточных вызовов. Это похоже на то, как агент пользуется инструментом поиска по файлу, только весь цикл «спросить-получить-обобщить» происходит внутри одной архитектуры, а не как отдельный шаг агентного пайплайна.</span>
+      <span data-lang="en">Instead of just widening the context window and paying for it with quadratically more compute, the Recursive Language Models approach gives the model a tool for treating long text as external structure: rather than reading an entire document in one pass, the model recursively queries itself (or a smaller copy of itself) for excerpts, summaries, and sub-answers over pieces of the text, then assembles the final answer from those intermediate calls. It resembles how an agent uses a file-search tool, except the whole ask-fetch-summarize loop happens inside one architecture instead of as a separate step in an agentic pipeline.</span>
+    </p>
+
+    <h2><span data-lang="ru">Дообучение через сэмплирование и зацикленные трансформеры</span><span data-lang="en">Finetuning-via-sampling and looped transformers</span></h2>
+    <p>
+      <span data-lang="ru">Finetuning with Sampling расширяет обычный supervised fine-tuning: вместо того, чтобы учить модель повторять один-единственный «правильный» ответ из датасета, метод даёт модели самой сгенерировать несколько вариантов ответа на тот же вопрос, а затем дообучает её на лучших из них же — это снижает риск того, что модель просто заучит стиль конкретного датасета, а не научится решать задачу общим образом. Четвёртая работа из подборки касается зацикленных (looped) трансформеров — архитектур, которые прогоняют один и тот же блок слоёв по кругу произвольное число раз вместо фиксированной глубины сети, и которые теперь умеют сами определять, когда прекратить «думать» по конкретному вопросу и выдать ответ, а не тратить одинаковое число итераций на лёгкие и сложные задачи.</span>
+      <span data-lang="en">Finetuning with Sampling extends ordinary supervised fine-tuning: instead of teaching the model to repeat the single "correct" answer from a dataset, the method has the model generate several candidate answers to the same question itself, then fine-tunes it on the best of those — which lowers the risk that the model just memorizes a dataset's style rather than learning to solve the task in general. The fourth paper in the set is about looped transformers — architectures that run the same block of layers around in a loop an arbitrary number of times instead of a fixed network depth — which can now decide on their own when to stop "thinking" about a given question and emit an answer, rather than spending the same number of iterations on easy and hard problems alike.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">latent.space проходит через egress-прокси этого прогона так же, как большинство внешних доменов, — конспект собран из текста статьи, доступного через полнотекстовый поиск, и независимых пересказов (aitoolly.com, newsference.com, agihunt.info, dailyai.report), совпадающих в деталях о масштабе конференции и содержании всех четырёх статей.</span>
+      <span data-lang="en">latent.space is blocked by this run's egress proxy like most external domains — this digest was assembled from the article's text surfaced via full-text search, plus independent secondary summaries (aitoolly.com, newsference.com, agihunt.info, dailyai.report) that agree on the conference's scale and the content of all four papers.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

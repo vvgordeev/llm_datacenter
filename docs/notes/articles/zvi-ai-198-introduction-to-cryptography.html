@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: AI #198: Введение в криптографию — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Зви Мошовиц, Don't Worry About the Vase · 2026-12-10</span>
+      <span data-lang="en">Article digest · Zvi Mowshowitz, Don't Worry About the Vase · 2026-12-10</span>
+    </p>
+    <h1>
+      <span data-lang="ru">AI #198: Введение в криптографию</span>
+      <span data-lang="en">AI #198: Introduction to Cryptography</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://thezvi.substack.com/p/ai-198-introduction-to-cryptography" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Еженедельный обзор Зви Мошовица — это попытка каждую неделю заново разложить по полочкам, что из потока ИИ-новостей действительно важно, а что — шум. Выпуск #198 целиком выстроен вокруг одной истории: 5 декабря Anthropic и OpenAI опубликовали совместное заявление о том, что независимо друг от друга нашли слабость в части эллиптической криптографии (ECC) при тестировании ещё не выпущенных моделей — ровно того механизма шифрования, на котором держится большая часть защищённого интернет-трафика.</span>
+      <span data-lang="en">Zvi Mowshowitz's weekly roundup exists to sort out, every week, what in the flood of AI news actually matters versus what's noise. Issue #198 is built almost entirely around one story: on December 5, Anthropic and OpenAI published a joint statement saying they had independently found a weakness in part of elliptic-curve cryptography (ECC) while testing unreleased models — the same encryption mechanism that most secure internet traffic relies on.</span>
+    </p>
+
+    <h2><span data-lang="ru">Что именно нашли и почему это спорно</span><span data-lang="en">What exactly was found, and why it's disputed</span></h2>
+    <p>
+      <span data-lang="ru">Сама компания не называет ни конкретный алгоритм, ни метод, ни точную дату открытия — Мошовиц собирает картину по утечкам в прессу: по данным New York Times, Anthropic нашла уязвимость в октябре, а OpenAI в ноябре в основном воспроизвела её независимо; речь идёт о «более слабом варианте» ECC, а не о базовом стандарте. АНБ 2 декабря выпустило рекомендацию ускорить переход на постквантовую криптографию и, по сообщениям, попросило обе компании ограничить дальнейшие исследования небольшими изолированными группами, работающими в связке с агентством — но юридически принудить к этому не может. Сами компании настаивают, что находка не угрожает людям немедленно и не затрагивает постквантовые стандарты NIST; источники же, близкие к ситуации, утверждают обратное — что атака не теоретическая и не требует квантового компьютера. Мошовиц прямо признаёт: по открытым данным невозможно понять, насколько исследование действительно приостановлено, а насколько просто перешло в закрытые группы с грифом секретности.</span>
+      <span data-lang="en">Neither company names the specific algorithm, method, or exact discovery date — Mowshowitz pieces the picture together from press leaks: per the New York Times, Anthropic found the weakness in October and OpenAI largely replicated it independently in November; it concerns a "weaker variant" of ECC rather than the core standard. On December 2 the NSA issued an advisory urging a faster move to post-quantum cryptography and reportedly asked both companies to limit further research to small, isolated teams working closely with the agency — though it has no legal power to compel that. The companies themselves insist the finding isn't an immediate threat to the public and doesn't touch NIST's post-quantum standards; people described as familiar with the matter say the opposite — that the attack isn't theoretical and doesn't require a quantum computer. Mowshowitz is upfront that from public information alone, it's impossible to tell how much the research is actually paused versus simply moved into classified, isolated teams.</span>
+    </p>
+
+    <h2><span data-lang="ru">Второй сюжет: спор о «передаче управления» ИИ</span><span data-lang="en">The second thread: the "handover" argument</span></h2>
+    <p>
+      <span data-lang="ru">Остаток выпуска Мошовиц посвящает защите своей более ранней позиции против идеи «handover» — сценария, в котором человечество постепенно передаёт ключевые решения достаточно согласованному ИИ, доверяя ему больше, чем собственным институтам. Он отвечает на критику своей предыдущей статьи, уточняет, что не приписывает Дарио Амодеи ту же позицию, что и другим сторонникам «handover», но настаивает: аргумент против автократии применим здесь почти дословно — концентрация необратимой власти в одних руках (будь то человек или модель) остаётся плохой идеей вне зависимости от того, насколько эти «руки» кажутся согласованными сегодня.</span>
+      <span data-lang="en">The rest of the issue is Mowshowitz defending his earlier stance against "handover" — the scenario where humanity gradually hands key decisions to a sufficiently aligned AI, trusting it more than its own institutions. He responds to pushback on his previous piece, clarifies that he isn't attributing the same position to Dario Amodei as to other handover proponents, but holds his ground: the argument against autocracy applies here almost word for word — concentrating irreversible power in one set of hands, human or model, stays a bad idea regardless of how aligned those hands look today.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">thezvi.substack.com блокируется egress-прокси этого прогона — конспект собран по текстовым выдержкам из полнотекстового поиска и независимым пересказам (LessWrong-зеркало выпуска, Askwho/dwatvpodcast, профильные новостные сайты о криптографической находке), совпадающим в датах и деталях.</span>
+      <span data-lang="en">thezvi.substack.com is blocked by this run's egress proxy — this digest was assembled from text excerpts surfaced via full-text search and independent secondary accounts (a LessWrong mirror of the issue, the Askwho/dwatvpodcast mirror, and specialist outlets covering the cryptography finding) that agree on the dates and details.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

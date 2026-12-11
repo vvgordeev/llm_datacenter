@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T05:12:07Z",
+  "news": [
+    {
+      "id": "2026-12-11-anthropic-risk-report-updates",
+      "cluster_id": "anthropic-pace-the-frontier-risk-report",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "Anthropic повысила оценки риска и снова сдвигает дату предобучения новой модели",
+        "en": "Anthropic raises its risk ratings and again pushes back pretraining of its next model"
+      },
+      "summary": {
+        "ru": "Anthropic обновила раздел рисков в своём Risk Report за август: оценку катастрофического риска от рассогласования подняли с «очень низкой» до «низкой», а риск от автоматизированных ИИ-исследований — с «низкой» до «неопределённой», в первую очередь из-за недостаточной защиты весов моделей от хищения. Компания подтвердила, что предобучение следующей frontier-модели откладывается минимум до января (решение анонсировано ещё 30 ноября в эссе Дарио Амодеи «We Must Pace the Frontier, Part 2»), ввела обязательную оценку рисков перед RL-этапом и внедрением модели «7» и требует использовать изолированные вычислительные кластеры для обучения самых мощных моделей.",
+        "en": "Anthropic updated the risk sections of its August Risk Report: it raised its rating of catastrophic misalignment risk from \"very low\" to \"low,\" and the risk from automated AI R&D from \"low\" to \"uncertain\" — mainly because no frontier lab yet has security strong enough to stop sophisticated actors from stealing model weights. The company confirmed that pretraining of its next frontier model stays delayed until at least January (a decision first announced November 30 in Dario Amodei's essay \"We Must Pace the Frontier, Part 2\"), made written risk assessments mandatory before Model 7's RL stage and internal deployment, and now requires restricted computing clusters for training its most capable models."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Решение задаёт темп релизов крупнейшей лаборатории и вводит новые обязательные практики (оценки рисков, изоляция весов), но это не новая функция для пользователей, а изменение процесса разработки.",
+        "en": "The decision paces releases at a leading lab and introduces new mandatory practices (risk assessments, weight isolation), but it changes the development process rather than shipping a new user-facing capability."
+      },
+      "source_url": "https://www.anthropic.com/news/risk-report-updates",
+      "opinions": [
+        {
+          "author": "Elon Musk",
+          "stance": "positive",
+          "quote": {"ru": "Дарио прав", "en": "Dario is right"},
+          "url": "https://aa.com.tr/en/science-technology/musk-altman-hassabis-back-amodei-s-call-to-slow-pace-of-ai-development/4055591"
+        },
+        {
+          "author": "AI Futures Project",
+          "stance": "skeptical",
+          "quote": {"ru": "Мы считаем этот пост шагом в правильном направлении, но у нас есть серьёзные разногласия", "en": "while we think the post is a step in the right direction, we have some serious disagreements"},
+          "url": "https://blog.aifutures.org/p/reacting-to-darios-we-must-pace-the"
+        }
+      ],
+      "use_cases": []
+    },
+    {
+      "id": "2026-12-11-claude-code-2-1-345",
+      "cluster_id": "claude-code-2-1-345-auto-memory-plan-mode",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "Claude Code 2.1.345: авто-режим запоминает ваши инструкции, план-режим стал умнее",
+        "en": "Claude Code 2.1.345: auto mode remembers your standing instructions, plan mode gets smarter"
+      },
+      "summary": {
+        "ru": "Релиз 2.1.345 учит авто-режим Claude Code действовать по заранее данным «постоянным» инструкциям («всегда делай push после коммита») без повторного запроса разрешения, а план-режим теперь сам решает, когда подключать агентов Explore/Plan, предлагая его только если подход неочевиден. Команда /release-notes переименована в /changelog, добавлен вход для Enterprise (Workforce Identity, Microsoft Entra ID), а хуки получили данные о модели и размере контекстного окна.",
+        "en": "Release 2.1.345 teaches Claude Code's auto mode to act on standing instructions you gave it earlier (\"always push after you commit\") without asking again each time, and plan mode now decides on its own whether to bring in Explore/Plan subagents, suggesting plan mode only when the approach is unclear. The /release-notes command is renamed /changelog, enterprise sign-in (Workforce Identity, Microsoft Entra ID) was added, and hooks now receive the model name and context-window size."
+      },
+      "impact_score": 5,
+      "impact_reason": {
+        "ru": "Меняет повседневное поведение авто-режима для всех пользователей Claude Code, но остаётся развитием уже существующего подхода (агентное кодирование), а не новым классом сценариев.",
+        "en": "Changes day-to-day auto-mode behavior for every Claude Code user, but it's a refinement of an existing approach (agentic coding), not a new class of use case."
+      },
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "opinions": [
+        {
+          "author": "DevSecOps AI (Medium)",
+          "stance": "positive",
+          "quote": {"ru": "Авто-режим Claude Code сократил число моих запросов на подтверждение на 90%", "en": "How Claude Code Auto Mode cut my approval prompts by 90%"},
+          "url": "https://medium.com/devsecops-ai/how-claude-codes-new-updates-change-daily-coding-work-7373b7c169eb"
+        },
+        {
+          "author": "Разработчик, баг-репорт claudeissues.com #44808",
+          "stance": "skeptical",
+          "quote": {"ru": "/release-notes вставляет весь changelog в контекст диалога и съедает токены", "en": "/release-notes injects full changelog into conversation context (eats tokens)"},
+          "url": "https://claudeissues.com/issue/44808-bug-release-notes-injects-full-changelog-into-conversation-context-eats-tokens"
+        }
+      ],
+      "use_cases": []
+    },
+    {
+      "id": "2026-12-11-claude-duet-ga",
+      "cluster_id": "anthropic-claude-duet-ga",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "Claude Duet вышел из исследовательского превью на Pro, Max, Ultra и Team",
+        "en": "Claude Duet leaves research preview for Pro, Max, Ultra and Team plans"
+      },
+      "summary": {
+        "ru": "Проактивный агент Claude Duet — который сам проверяет почту, календарь и подключённые инструменты и предлагает, что сделать, — покинул статус исследовательского превью (открытого 21 октября по вейтлисту только в США) и стал доступен на платных тарифах Pro, Max, Ultra и Team без отдельной вейтлист-очереди.",
+        "en": "Claude Duet, the proactive agent that checks your email, calendar and connected tools and suggests what to do next, has left its research-preview status (opened October 21 as a US-only waitlist) and is now available on the paid Pro, Max, Ultra and Team plans without a separate waitlist queue."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Расширяет доступ к проактивному агенту с узкой вейтлист-аудитории на всех платных пользователей — заметный шаг для нового класса «агент сам инициирует работу», но пока без подтверждённой международной доступности.",
+        "en": "Expands a proactive agent from a narrow waitlist to all paid users — a meaningful step for the \"agent that initiates work on its own\" category, though international availability still isn't confirmed."
+      },
+      "source_url": "https://claude.com/changelog",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Пример из анонса: агент готовит бриф к встрече, сверяя календарь, последнее письмо клиента с невыясненным вопросом и файл с актуальным предложением, и сам составляет черновики ответов на проверку.",
+            "en": "Example from the launch coverage: the agent preps a meeting brief by cross-checking the calendar, the client's last email with an open question, and a document with the current proposal, then drafts replies for review."
+          },
+          "url": "https://9to5mac.com/2026/10/21/anthropic-takes-on-chatgpt-dots-and-meta-muse-with-claude-duet/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-11-google-nano-banana-3",
+      "cluster_id": "google-nano-banana-3",
+      "models": ["google"],
+      "title": {
+        "ru": "Google выпустил Nano Banana 3 — точечное редактирование изображений и апскейл до 8K",
+        "en": "Google ships Nano Banana 3 with precise image editing and 8K upscaling"
+      },
+      "summary": {
+        "ru": "Google представил третье поколение своей модели генерации и редактирования изображений Gemini (Nano Banana 3): точечное редактирование отдельного объекта по тегу или текстовому промпту, разбивку изображения на слои, прозрачный фон, апскейл до 8K и экспорт в SVG через API. Модель доступна в приложении Gemini, Google Search и Gemini Notebook; по данным Gemini API, доступ — только на платном тарифе.",
+        "en": "Google introduced the third generation of its Gemini image generation/editing model (Nano Banana 3): spot-editing a single object by tag or text prompt, splitting an image into layers, transparent backgrounds, 8K upscaling, and SVG export via the API. It's rolling out in the Gemini app, Google Search, and Gemini Notebook; per the Gemini API docs, access is paid-tier only."
+      },
+      "impact_score": 5,
+      "impact_reason": {
+        "ru": "Заметное развитие линейки генерации изображений (точечное редактирование, слои) для широкой аудитории, но подход к работе с изображениями не меняется принципиально, а первые отзывы о качестве генерации смешанные.",
+        "en": "A notable step forward for image generation (spot editing, layers) reaching a broad audience, but it doesn't change the underlying approach, and early reactions to raw image quality are mixed."
+      },
+      "source_url": "https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api",
+      "opinions": [
+        {
+          "author": "TechRadar",
+          "stance": "skeptical",
+          "quote": {"ru": "Беглый взгляд на Reddit этим утром показал невероятное количество ненависти к новой модели", "en": "a quick look at Reddit this morning revealed an incredible amount of hate for the new model"},
+          "url": "https://www.techradar.com/ai-platforms-assistants/nano-banana-3-is-atrocious-googles-new-ai-image-generator-is-getting-a-kicking-on-reddit-so-i-tested-it-against-chatgpt-images-to-see-if-it-really-is-that-bad"
+        },
+        {
+          "author": "VentureBeat",
+          "stance": "positive",
+          "quote": {"ru": "Nano Banana 3 позволяет точечно редактировать ИИ-изображения, увеличивать до 8K и экспортировать SVG через API", "en": "Nano Banana 3 ... lets you spot edit AI images, upscale to 8K and export SVGs via API"},
+          "url": "https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Дизайнеры могут выделить один объект на изображении тегом или промптом и отредактировать только его, не затрагивая остальную композицию, либо экспортировать результат как SVG для дальнейшей векторной доработки.",
+            "en": "Designers can tag or prompt a single object in an image to edit just that part without touching the rest of the composition, or export the result as an SVG for further vector editing."
+          },
+          "url": "https://venturebeat.com/technology/googles-nano-banana-3-is-here-and-now-lets-you-spot-edit-ai-images-upscale-to-8k-and-export-svgs-via-api"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-11-latent-space-neurips-2026",
+      "type": "article",
+      "author": "Latent Space (swyx & team)",
+      "title": {
+        "ru": "Топ-100 статей 2026 года и отчёт с NeurIPS 2026",
+        "en": "Top 100 Papers of 2026 and NeurIPS 2026 field report"
+      },
+      "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/",
+      "summary": {
+        "ru": "Репортаж с NeurIPS 2026 в Сиднее (30 709 заявок на основной трек, +42% год к году) и разбор четырёх статей, отобранных авторами как самые важные подходы года: каскадный RL для пост-тренинга, рекурсивные языковые модели для длинного контекста, дообучение через сэмплирование и зацикленные трансформеры, которые сами решают, когда прекратить рассуждать.",
+        "en": "A field report from NeurIPS 2026 in Sydney (30,709 main-track submissions, up 42% year over year) alongside a breakdown of four papers the authors picked as the year's most important approaches: cascaded RL for post-training, recursive language models for long-context processing, finetuning-via-sampling, and looped transformers that decide for themselves when to stop reasoning."
+      },
+      "note_page": "notes/articles/neurips-2026-top-papers-field-report.html"
+    },
+    {
+      "id": "2026-12-11-zvi-ai-198-cryptography",
+      "type": "article",
+      "author": "Zvi Mowshowitz",
+      "title": {
+        "ru": "AI #198: Введение в криптографию",
+        "en": "AI #198: Introduction to Cryptography"
+      },
+      "url": "https://thezvi.substack.com/p/ai-198-introduction-to-cryptography",
+      "summary": {
+        "ru": "Еженедельный обзор Зви Мошовица разбирает главную новость недели — совместное заявление Anthropic и OpenAI о найденной слабости в эллиптической криптографии (ECC) и реакцию АНБ — и продолжает его собственную дискуссию о «передаче управления» ИИ, отвечая на возражения к своей более ранней статье.",
+        "en": "Zvi Mowshowitz's weekly roundup digs into the week's biggest story — Anthropic and OpenAI's joint statement on a newly found weakness in elliptic-curve cryptography (ECC) and the NSA's reaction — and continues his own argument against \"handing over\" control to AI, responding to pushback on an earlier piece."
+      },
+      "note_page": "notes/articles/zvi-ai-198-introduction-to-cryptography.html"
+    }
+  ]
+}

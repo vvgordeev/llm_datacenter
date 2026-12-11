@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T05:12:07Z",
+  "sources": [
+    {"source": "anthropic blog (WebFetch)", "status": "ok", "candidates": 1, "note": "www.anthropic.com/news доступен напрямую; нашёл risk-report-updates (10 дек)"},
+    {"source": "openai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "openai.com — ENOTFOUND на уровне egress-прокси"},
+    {"source": "google/deepmind blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "blog.google — ENOTFOUND"},
+    {"source": "meta blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ai.meta.com — ENOTFOUND"},
+    {"source": "xai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "x.ai — ENOTFOUND"},
+    {"source": "mistral blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "mistral.ai — ENOTFOUND"},
+    {"source": "deepseek blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "api-docs.deepseek.com — ENOTFOUND"},
+    {"source": "anthropic WebSearch (2 запроса)", "status": "ok", "candidates": 0, "note": "подтвердил отсутствие нового материала сверх risk-report-updates"},
+    {"source": "openai WebSearch (2 запроса)", "status": "ok", "candidates": 0, "note": "ближайшие релиз-ноуты (1-4 дек) старше окна/уже опубликованы ранее"},
+    {"source": "google WebSearch (2 запроса)", "status": "ok", "candidates": 1, "note": "Nano Banana 3 (8 дек, через secondary-источники: venturebeat, techradar, 9to5google)"},
+    {"source": "meta WebSearch (1 запрос)", "status": "empty", "candidates": 0, "note": "нет свежих анонсов Llama/Muse"},
+    {"source": "xai WebSearch (2 запроса)", "status": "empty", "candidates": 0, "note": "последние релизы (Grok 4.7, Grok Voice 3.0) старше недели"},
+    {"source": "mistral WebSearch (1 запрос)", "status": "empty", "candidates": 0, "note": "нет анонсов за окно"},
+    {"source": "deepseek WebSearch (1 запрос)", "status": "empty", "candidates": 0, "note": "слухи о V5/V4.2 не подтверждены официально"},
+    {"source": "AI News (smol.ai) / TLDR AI", "status": "blocked", "candidates": 0, "note": "news.smol.ai, tldr.tech — не удалось получить выпуск за дату через WebSearch"},
+    {"source": "Hacker News API", "status": "blocked", "candidates": 0, "note": "hn.algolia.com — ENOTFOUND; WebSearch по site:news.ycombinator.com не дал результатов за дату"},
+    {"source": "r/LocalLLaMA / X (WebSearch)", "status": "empty", "candidates": 0, "note": "поисковый индекс не покрывает последние дни по этим площадкам"},
+    {"source": "claude.com/code.claude.com changelog (WebFetch)", "status": "ok", "candidates": 2, "note": "Claude Code 2.1.345, Claude Duet GA — оба домена доступны напрямую"},
+    {"source": "расширенный проход (LLM news/AI model release/coding agent, 3 запроса)", "status": "ok", "candidates": 0, "note": "подтвердил тихий день сверх уже найденного"},
+    {"source": "Simon Willison (simonwillisonblog-backup, git clone)", "status": "ok", "candidates": 0, "note": "свежий пост (dbshare-town, 9 дек) не об LLM; на тему LLM ничего нового с 24 ноября (уже опубликовано)"},
+    {"source": "Andrej Karpathy (YouTube RSS/WebSearch)", "status": "blocked", "candidates": 0, "note": "youtube.com — ENOTFOUND на фетч; WebSearch не нашёл загрузок свежее мая"},
+    {"source": "AI Explained (YouTube/подкаст WebSearch)", "status": "empty", "candidates": 0, "note": "индекс не покрывает последнюю неделю"},
+    {"source": "Matt Wolfe (YouTube WebSearch)", "status": "empty", "candidates": 0, "note": "только статистика канала без дат, без конкретного видео за неделю"},
+    {"source": "Nate Herk (YouTube WebSearch)", "status": "empty", "candidates": 0, "note": "последняя подтверждённая дата — 11 ноября"},
+    {"source": "Matt Pocock (YouTube WebSearch)", "status": "empty", "candidates": 0, "note": "последняя подтверждённая дата — 12 ноября"},
+    {"source": "Latent Space (WebSearch)", "status": "ok", "candidates": 1, "note": "NeurIPS 2026 field report (7 дек), latent.space сам недоступен напрямую — собрано по выдержкам"},
+    {"source": "Ethan Mollick / One Useful Thing (WebSearch)", "status": "empty", "candidates": 0, "note": "архив не отдаёт ничего свежее октября"},
+    {"source": "дополнительный эксперт — Zvi Mowshowitz (WebSearch, вне sources.yaml)", "status": "ok", "candidates": 1, "note": "AI #198 (10 дек) — добавлен для добора минимума, тема прямо связана с новостью дня"}
+  ],
+  "totals": {
+    "candidates": 6,
+    "published": 4,
+    "rejected": {
+      "уже опубликовано ранее / дубль": 2,
+      "не по теме (не LLM)": 1
+    }
+  },
+  "video_pipeline": {
+    "gemini": "ok (проверено на стороннем видео, см. примечание)",
+    "frames": "не использовались — ни одно опубликованное expert_content не видео",
+    "note": "youtube.com полностью недоступен для прямого fetch/yt-dlp в этом прогоне (ENOTFOUND на egress-прокси); проверка на видео Simon Willison (Datasette Advent Day 10) подтвердила, что gemini_video.py всё же работает, т.к. Gemini API скачивает видео на своей стороне — но содержательных LLM-видео от сконфигурированных экспертов за последнюю неделю найти не удалось (WebSearch-индекс для всех 4 видеоканалов отстаёт на 3+ недели), поэтому видео в сводку не включены"
+  },
+  "note": "~2/3 источников (прямой WebFetch почти всех внешних доменов, кроме anthropic.com/claude.com/code.claude.com/github.com) недоступны в этой сессии — сильнее обычного даже для этого проекта (ENOTFOUND на уровне DNS egress-прокси, не только 403). Expert-секция вышла короче минимума (2 статьи вместо 5) при добросовестном расширенном поиске по всем 8 экспертам конфига плюс доп. авторам — WebSearch-индекс для индивидуальных YouTube-каналов отстаёт на несколько недель в этом прогоне."
+}
