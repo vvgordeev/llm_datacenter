@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Datasette Agent — ИИ-ассистент для анализа данных — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект видео · Simon Willison · 2026-12-05 · 06:31</span>
+      <span data-lang="en">Video digest · Simon Willison · 2026-12-05 · 06:31</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Datasette Agent: ИИ-ассистент для анализа данных в SQLite</span>
+      <span data-lang="en">Datasette Agent — an AI assistant for analyzing data in SQLite</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.youtube.com/watch?v=K3cf-0cBg9A" target="_blank" rel="noopener">
+        <span data-lang="ru">Смотреть видео ↗</span><span data-lang="en">Watch the video ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Пятый день адвент-календаря Datasette посвящён Datasette Agent <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=0">[00:00]</a> — плагину, который добавляет в Datasette чат-ассистента для исследования данных на естественном языке. Идея не в том, чтобы заменить SQL-запросы болтовнёй с моделью, а в том, чтобы агент сам решал, какими инструментами и в каком порядке пользоваться для ответа на вопрос о данных.</span>
+      <span data-lang="en">Day five of the Datasette Advent calendar covers Datasette Agent <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=0">[00:00]</a> — a plugin that adds a natural-language chat assistant for exploring data to Datasette. The point isn't to replace SQL with chit-chat with a model, but to let the agent decide for itself which tools to use, and in what order, to answer a question about the data.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: агент сам выбирает инструмент, а не просто генерирует SQL</span><span data-lang="en">The method: the agent picks the tool, it doesn't just generate SQL</span></h2>
+    <p>
+      <span data-lang="ru">На первом же запросе видно, как агент сам вызывает SQL-инструмент <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=30">[00:30]</a>: пользователь задаёт вопрос на обычном языке, а модель решает, что для ответа нужен конкретный запрос к базе, формулирует его и выполняет — пользователь при этом видит и сам сгенерированный SQL, и его результат, а не только текстовый пересказ. Это важное отличие от простого «текст-в-SQL»: агент может скомбинировать несколько шагов — запрос, затем визуализацию, затем ещё один уточняющий запрос — в рамках одного диалога, не дожидаясь, пока пользователь явно попросит о каждом шаге.</span>
+      <span data-lang="en">The very first query shows the agent calling the SQL tool itself <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=30">[00:30]</a>: the user asks a plain-language question, and the model decides a specific database query is needed, writes it, and runs it — the user sees both the generated SQL and its result, not just a prose summary. That's an important difference from plain "text-to-SQL": the agent can chain several steps — a query, then a chart, then another follow-up query — within a single conversation, without the user having to explicitly ask for each step.</span>
+    </p>
+
+    <h2><span data-lang="ru">От таблицы к карте и графику — без ручной настройки визуализации</span><span data-lang="en">From a table to a chart and a map — without manual visualization setup</span></h2>
+    <p>
+      <span data-lang="ru">Следующий блок демонстрации показывает интеграцию с плагинами визуализации: агент строит график прямо по результату своего же SQL-запроса и позволяет тут же посмотреть использованный запрос <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=100">[01:40]</a>, а на данных о солнечной энергетике собирает географическую карту <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=150">[02:30]</a> — то есть сам подбирает подходящий тип визуализации под форму данных, а не просто рисует таблицу. Отдельная демонстрация на данных о скачиваниях пакетов <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=197">[03:17]</a> показывает, как агент добавляет аннотации и штриховку прямо на готовый график <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=282">[04:42]</a> — например, чтобы отметить и объяснить провал в данных, — что превращает график из статичной картинки в объект, который можно донастраивать диалогом.</span>
+      <span data-lang="en">The next part of the demo shows integration with visualization plugins: the agent builds a chart straight from its own SQL query's result and lets you inspect that query right there <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=100">[01:40]</a>, and on a solar-energy dataset it assembles a geographic map <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=150">[02:30]</a> — choosing a visualization type that fits the shape of the data, rather than just rendering a table. A separate demo on package-download data <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=197">[03:17]</a> shows the agent adding annotations and shading directly onto an existing chart <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=282">[04:42]</a> — for instance to flag and explain a gap in the data — which turns a chart from a static picture into something you can keep refining through conversation.</span>
+    </p>
+
+    <h2><span data-lang="ru">История чата как данные, а не просто лог</span><span data-lang="en">Chat history as data, not just a log</span></h2>
+    <p>
+      <span data-lang="ru">Вся история запросов и ответов сохраняется во внутренней базе самого Datasette Agent, и Уиллисон показывает экспорт этой истории в Markdown <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=337">[05:37]</a> — то есть диалог с агентом сам становится структурированными данными, которые можно хранить, версионировать и передавать дальше, а не теряется при закрытии вкладки.</span>
+      <span data-lang="en">The full history of queries and answers is stored in Datasette Agent's own internal database, and Willison shows exporting that history to Markdown <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=337">[05:37]</a> — meaning a conversation with the agent becomes structured data in its own right, something you can store, version, and hand off, rather than something lost the moment the tab closes.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда это применимо</span><span data-lang="en">When this applies</span></h2>
+    <p>
+      <span data-lang="ru">Подход подходит для разведочного анализа данных, где заранее неизвестно, какой именно запрос или визуализация нужны, — агент перебирает инструменты сам, а не требует от пользователя заранее знать SQL и API конкретного графического плагина. Это демонстрация возможностей плагина, а не замена аналитику: видео не затрагивает ни точность сгенерированного SQL на сложных схемах баз данных, ни поведение агента при работе с действительно большими таблицами.</span>
+      <span data-lang="en">The approach fits exploratory data analysis, where you don't know in advance exactly which query or chart you need — the agent reaches for tools on its own, instead of requiring the user to already know SQL and the API of a specific charting plugin. This is a capability demo for the plugin, not a replacement for an analyst: the video doesn't address either the accuracy of generated SQL against complex database schemas, or how the agent behaves against genuinely large tables.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по анализу видео через Gemini API (тезисы и таймкоды); кадры извлечь не удалось — в текущем облачном окружении egress-прокси блокирует потоковый доступ yt-dlp к YouTube (403 на туннель), несмотря на установленные через pip yt-dlp/imageio-ffmpeg. Статус — в run_log дня.</span>
+      <span data-lang="en">Digest built from a Gemini API video analysis (theses and timestamps); frame extraction failed — in this cloud environment the egress proxy blocks yt-dlp's streaming access to YouTube (403 on the tunnel), despite yt-dlp/imageio-ffmpeg being installed via pip. Status is recorded in the day's run_log.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

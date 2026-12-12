@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: LLM CLI — рассуждения и эндпоинты OpenAI — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект видео · Simon Willison · 2026-12-07 · 05:06</span>
+      <span data-lang="en">Video digest · Simon Willison · 2026-12-07 · 05:06</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Инструмент LLM CLI: рассуждения моделей и локальные OpenAI-совместимые эндпоинты</span>
+      <span data-lang="en">The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.youtube.com/watch?v=Sseapp4W3yk" target="_blank" rel="noopener">
+        <span data-lang="ru">Смотреть видео ↗</span><span data-lang="en">Watch the video ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Седьмой день адвент-календаря Datasette выходит за рамки самого Datasette: Саймон Уиллисон показывает свой собственный инструмент командной строки <code>llm</code> <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=0">[00:00]</a> — универсальную обёртку для обращения к языковым моделям из терминала, которая за этот год получила два значимых обновления: вывод рассуждений модели и поддержку локальных OpenAI-совместимых серверов.</span>
+      <span data-lang="en">Day seven of the Datasette Advent calendar steps outside Datasette itself: Simon Willison demos his own command-line tool, <code>llm</code> <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=0">[00:00]</a> — a universal wrapper for talking to language models from the terminal, which picked up two significant features this year: visible model reasoning, and support for local OpenAI-compatible servers.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: рассуждения как видимый, логируемый поток</span><span data-lang="en">The method: reasoning as a visible, logged stream</span></h2>
+    <p>
+      <span data-lang="ru">Первая демонстрация — запуск модели с включённым рассуждением прямо из CLI <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=11">[00:11]</a>: токены размышления модели печатаются серым цветом в stderr, не смешиваясь с финальным ответом в stdout, и при этом полностью сохраняются — через Python API к ним можно обратиться отдельно от самого ответа. Это меняет расхожий подход «рассуждения — чёрный ящик»: разработчик видит процесс модели в реальном времени в терминале, а не только готовый результат, и может потом разобрать лог шаг за шагом, если ответ оказался неожиданным. Результаты диалогов при этом удобно шарить — Уиллисон сохраняет сессию прямо в GitHub Gist одной командой <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=94">[01:34]</a>, что превращает лог рассуждений в воспроизводимый артефакт, а не разовую консольную сессию.</span>
+      <span data-lang="en">The first demo is running a model with reasoning turned on, straight from the CLI <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=11">[00:11]</a>: the model's thinking tokens print in grey on stderr, kept separate from the final answer on stdout, while still being fully retained — the Python API lets you access them independently of the answer itself. That changes the usual "reasoning is a black box" assumption: a developer watches the model's process live in the terminal, not just the finished output, and can later step through the log if an answer turns out unexpected. The resulting conversations are easy to share, too — Willison saves a session straight to a GitHub Gist with a single command <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=94">[01:34]</a>, turning a reasoning log into a reproducible artifact rather than a one-off console session.</span>
+    </p>
+
+    <h2><span data-lang="ru">Локальные модели как равноправный бэкенд</span><span data-lang="en">Local models as a first-class backend</span></h2>
+    <p>
+      <span data-lang="ru">Вторая, более важная для подхода к использованию LLM вещь — поддержка эндпоинтов, совместимых с OpenAI API <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=113">[01:53]</a>. Это значит, что <code>llm</code> одинаково легко общается и с облачными моделями, и с моделью Qwen, запущенной локально через такой сервер, причём без необходимости вводить реальный API-ключ — для локального адреса он просто не нужен. Для пользователя это стирает границу между «облачной» и «локальной» моделью на уровне интерфейса: один и тот же набор команд, один и тот же формат вывода, один и тот же механизм логирования рассуждений, независимо от того, где физически исполняется модель.</span>
+      <span data-lang="en">The second, and more consequential, piece for how people use LLMs is support for OpenAI API-compatible endpoints <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=113">[01:53]</a>. That means <code>llm</code> talks just as easily to a cloud model as to a Qwen model running locally behind such a server, with no need to supply a real API key — a local address simply doesn't require one. For the user this erases the cloud-vs-local distinction at the interface level: the same commands, the same output format, the same reasoning-log mechanism, regardless of where the model actually runs.</span>
+    </p>
+
+    <h2><span data-lang="ru">Экосистема вместо одного инструмента</span><span data-lang="en">An ecosystem, not a single tool</span></h2>
+    <p>
+      <span data-lang="ru">Завершает демонстрацию интеграция с Datasette Agent <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=235">[03:55]</a> и экран управления доступными моделями внутри плагина LLM для Datasette <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=270">[04:30]</a>: один и тот же реестр моделей, настроенный через <code>llm</code>, автоматически становится доступен агенту, анализирующему данные в SQLite. Это ключевая мысль всего видео — <code>llm</code> задуман не как самостоятельный чат-бот, а как общий слой конфигурации моделей, который переиспользуют другие инструменты экосистемы Datasette, от CLI до веб-агента.</span>
+      <span data-lang="en">The demo closes with Datasette Agent integration <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=235">[03:55]</a> and a model-management screen inside Datasette's LLM plugin <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=270">[04:30]</a>: the same model registry configured through <code>llm</code> is automatically available to the agent that analyzes data in SQLite. That's the throughline of the whole video — <code>llm</code> isn't meant as a standalone chatbot, but as a shared model-configuration layer that other tools in the Datasette ecosystem, from the CLI to the web agent, reuse.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда это применимо</span><span data-lang="en">When this applies</span></h2>
+    <p>
+      <span data-lang="ru">Видимые рассуждения полезны прежде всего при отладке промптов и агентных сценариев: если ответ модели неверный или странный, лог рассуждений в stderr часто сразу показывает, на каком шаге рассуждение свернуло не туда. Локальные OpenAI-совместимые эндпоинты актуальны там же, где и в целом локальные модели — работа без интернета, конфиденциальные данные, эксперименты без расхода платных токенов — но здесь это достаётся без переписывания интеграций под новый формат API: модель просто подставляется в уже знакомый инструмент.</span>
+      <span data-lang="en">Visible reasoning is most useful for debugging prompts and agentic flows: when a model's answer is wrong or odd, the stderr reasoning log often shows right away where its thinking went off track. Local OpenAI-compatible endpoints matter for the same reasons local models generally do — offline work, sensitive data, experimenting without burning paid tokens — but here that comes without rewriting integrations for a new API shape: the model just drops into a tool you already know.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по анализу видео через Gemini API (тезисы и таймкоды); кадры извлечь не удалось — в текущем облачном окружении egress-прокси блокирует потоковый доступ yt-dlp к YouTube (403 на туннель), несмотря на установленные через pip yt-dlp/imageio-ffmpeg. Статус — в run_log дня.</span>
+      <span data-lang="en">Digest built from a Gemini API video analysis (theses and timestamps); frame extraction failed — in this cloud environment the egress proxy blocks yt-dlp's streaming access to YouTube (403 on the tunnel), despite yt-dlp/imageio-ffmpeg being installed via pip. Status is recorded in the day's run_log.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

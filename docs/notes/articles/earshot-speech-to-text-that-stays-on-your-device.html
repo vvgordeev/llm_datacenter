@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Earshot — распознавание речи, не покидающее устройство — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Robert Wittams · 2026-12-08</span>
+      <span data-lang="en">Article digest · Robert Wittams · 2026-12-08</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Earshot: распознавание речи, которое не покидает устройство</span>
+      <span data-lang="en">Earshot: speech to text that stays on your device</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://robert.wittams.com/posts/earshot/" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Днём ранее Саймон Уиллисон написал о свежевыпущенной Cohere Transcribe 2 Nano — компактной модели распознавания речи весом 933 МБ. Роберт Уиттамс решил проверить, можно ли ужать её настолько, чтобы она заработала прямо в браузере через WebGPU — без сервера, без отправки аудио куда-либо за пределы устройства пользователя. Результат — проект Earshot: 933 МБ превратились примерно в 290 МБ, и модель действительно запустилась в браузере, включая мобильный Safari на iPhone.</span>
+      <span data-lang="en">A day earlier, Simon Willison had written about the freshly released Cohere Transcribe 2 Nano — a compact, 933MB speech recognition model. Robert Wittams decided to test whether it could be shrunk down enough to run directly in a browser via WebGPU — no server, no audio leaving the user's device at all. The result is the Earshot project: 933MB became roughly 290MB, and the model genuinely ran in a browser, including mobile Safari on an iPhone.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: модель как соавтор собственного портирования</span><span data-lang="en">The method: a model co-authoring its own port</span></h2>
+    <p>
+      <span data-lang="ru">Показательная часть истории не столько в самой компактной модели, сколько в том, как она была туда доставлена: Уиттамс использовал Claude Opus 5.5, чтобы портировать веса Cohere Transcribe 2 Nano в формат ONNX и затем квантовать их до 4 бит. Это рутинная, но трудоёмкая инженерная работа — разбор формата весов исходной модели, сопоставление операций с тем, что поддерживает ONNX-рантайм, подбор схемы квантования, которая не разваливает качество распознавания, — и именно её Уиттамс передал модели как агенту, а не сделал вручную шаг за шагом.</span>
+      <span data-lang="en">The telling part of this story isn't the compact model itself so much as how it got there: Wittams used Claude Opus 5.5 to port Cohere Transcribe 2 Nano's weights to ONNX format and then quantize them to 4 bits. That's routine but labor-intensive engineering work — parsing the source model's weight format, mapping its operations onto what the ONNX runtime supports, picking a quantization scheme that doesn't wreck recognition quality — and that's exactly the part Wittams handed to the model as an agent, rather than doing step by step by hand.</span>
+    </p>
+
+    <h2><span data-lang="ru">Результат: от 933 МБ на сервере до 290 МБ в браузере</span><span data-lang="en">The result: from a 933MB server model to 290MB in the browser</span></h2>
+    <p>
+      <span data-lang="ru">Итоговая квантованная модель — около 290 МБ — размещена на Hugging Face вместе со скриптами экспорта и квантования, а живое демо работает прямо на странице проекта через WebGPU. Это достаточно компактно, чтобы модель загружалась и исполнялась в браузере на обычном телефоне, а не только на десктопе с мощной видеокартой — именно это и проверялось на iPhone в мобильном Safari.</span>
+      <span data-lang="en">The final quantized model — about 290MB — is hosted on Hugging Face along with the export and quantization scripts, and a live demo runs right on the project page via WebGPU. That's compact enough for the model to load and run in a browser on an ordinary phone, not just a desktop with a beefy GPU — which is exactly what got tested on an iPhone in mobile Safari.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда это применимо</span><span data-lang="en">When this applies</span></h2>
+    <p>
+      <span data-lang="ru">История показывает конкретный, воспроизводимый паттерн: брать свежевыпущенную открытую модель и поручать её портирование/квантование под конкретную целевую платформу не инженеру вручную, а коддинг-агенту — там, где раньше это требовало отдельной экспертизы в форматах весов и рантаймах инференса. Это не готовое решение «из коробки»: автор статьи не приводит цифр точности квантованной модели против оригинала, не указывает полный список поддерживаемых языков и не публикует лицензию на сконвертированные веса отдельно от самой демонстрации — так что для продакшена эти детали придётся выяснять самостоятельно.</span>
+      <span data-lang="en">The story shows a concrete, repeatable pattern: take a freshly released open model and hand its porting/quantization for a specific target platform to a coding agent rather than an engineer working by hand, in a place that used to require dedicated expertise in weight formats and inference runtimes. It isn't a ready-made, out-of-the-box solution: the post doesn't give accuracy numbers for the quantized model against the original, doesn't list the full set of supported languages, and doesn't publish a license for the converted weights separate from the demo itself — so those details would need to be worked out separately before production use.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по сведениям, найденным через WebSearch (цитаты и пересказ из блога Саймона Уиллисона и вторичных обзоров) — прямой WebFetch на robert.wittams.com из облачной песочницы не проходит (домен не резолвится через прокси в этом прогоне), полный текст оригинала не проверен напрямую.</span>
+      <span data-lang="en">Digest built from material found via WebSearch (quotes and summary from Simon Willison's blog and secondary coverage) — a direct WebFetch to robert.wittams.com fails from this cloud sandbox (the domain doesn't resolve through the proxy during this run), so the original's full text wasn't verified directly.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

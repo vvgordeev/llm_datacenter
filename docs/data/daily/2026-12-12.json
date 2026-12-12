@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T05:20:00Z",
+  "news": [
+    {
+      "id": "2026-12-12-gpt-6-3-astra",
+      "cluster_id": "openai-gpt-6-3-astra",
+      "models": ["openai"],
+      "title": {
+        "ru": "OpenAI выпустила GPT-6.3 Astra с суточным «персистентным» режимом работы",
+        "en": "OpenAI ships GPT-6.3 Astra with a day-long \"persistent\" autonomous mode"
+      },
+      "summary": {
+        "ru": "OpenAI выпустила GPT-6.3 Astra (11 декабря) с нативным пониманием видео и аудио и новым «персистентным» режимом в Codex и Responses API: модель может работать над одной задачей почти сутки без вмешательства человека, снимая обычный потолок эффорта. Цена за токен не изменилась ($8 вход / $40 выход за млн), а прирост по сравнению с GPT-6.2 Astra стоит всего около 4 тыс. дополнительных токенов на задачу.",
+        "en": "OpenAI released GPT-6.3 Astra (December 11) with native video and audio understanding and a new \"persistent\" mode in Codex and the Responses API: the model can work on a single task for almost a day without human intervention, removing the usual effort cap. Per-token pricing is unchanged ($8 input / $40 output per million), and the gain over GPT-6.2 Astra costs only about 4k extra tokens per task."
+      },
+      "impact_score": 7,
+      "impact_reason": {
+        "ru": "Персистентный режим — не просто более длинный контекст, а новый класс сценариев: агент сутки работает автономно над одной задачей, экспериментируя и пересматривая подход. Нативное видео/аудио расширяет область применения, но независимые индексы пока ставят модель на уровне конкурентов, а не выше их.",
+        "en": "Persistent mode isn't just a longer context window — it opens a new class of scenario: an agent working autonomously on one task for a day, experimenting and revising its approach. Native video/audio broadens where it applies, but independent benchmarks still place it roughly level with competitors, not clearly ahead."
+      },
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "opinions": [
+        {
+          "author": "Simon Willison",
+          "stance": "positive",
+          "quote": {
+            "ru": "Судя по всему, это последняя флагманская модель OpenAI в 2026 году — и, похоже, действительно удачная.",
+            "en": "Presumably OpenAI's last flagship model of 2026? It looks like it's a really good one."
+          },
+          "url": "https://simonwillison.net/2026/Dec/11/gpt-63-astra/"
+        },
+        {
+          "author": "Artificial Analysis",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Fable 5.2 Max по-прежнему на балл выше GPT-6.3 Astra Max по Intelligence Index, но прирост Astra над GPT-6.2 стоит всего ~4 тыс. дополнительных токенов на задачу — тогда как Fable 5.2 тратит на ~230 тыс. токенов больше.",
+            "en": "Fable 5.2 Max still rates a point ahead of GPT-6.3 Astra Max on the Intelligence Index, but Astra's gain over GPT-6.2 costs only ~4k extra output tokens per task — while Claude Fable 5.2 spends ~230k more output tokens."
+          },
+          "url": "https://x.com/ArtificialAnlys/status/2131467789378683090"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "В Codex и Responses API персистентный режим поднимает точность на открытых математических исследовательских задачах с 67.3% до 78.5% ценой более долгой автономной работы модели.",
+            "en": "In Codex and the Responses API, persistent mode raises accuracy on open math research problems from 67.3% to 78.5%, at the cost of letting the model run autonomously for longer."
+          },
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+        },
+        {
+          "text": {
+            "ru": "В демо-видео Datasette Agent агент на базе GPT-6.3 Astra сам нашёл обходной путь при сборке GraphQL-запроса к случайно денормализованной таблице.",
+            "en": "In a Datasette Agent demo video, the GPT-6.3 Astra-powered agent found its own workaround when assembling a GraphQL query against an accidentally denormalized table."
+          },
+          "url": "https://www.youtube.com/watch?v=3t8vW4eu6eM"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-google-gemini-agent-business-rollout",
+      "cluster_id": "google-gemini-agent-business-rollout",
+      "models": ["google"],
+      "title": {
+        "ru": "Google открывает Gemini-агента для бизнеса по всему миру и допускает сторонние модели",
+        "en": "Google rolls out the Gemini agent to businesses worldwide and opens it to third-party models"
+      },
+      "summary": {
+        "ru": "9 декабря Google начал поэтапный глобальный роллаут Gemini-агента для бизнеса: новые клиенты Workspace Business получают агента прямо внутри приложений Workspace без отдельного развёртывания, а администраторы Google Cloud могут подключить модели Anthropic Claude (превью моделей OpenAI запланировано на неделю с 14 декабря). Отдельно в приватное превью вышли «Minis» — узкоспециализированные агенты для повторяющихся задач вроде сбора клиентских брифингов.",
+        "en": "On December 9, Google began a phased global rollout of its Gemini agent for businesses: new Workspace Business customers get the agent built directly into Workspace apps with no separate deployment, and Google Cloud admins can opt in to Anthropic's Claude models (an OpenAI model preview is planned for the week of December 14). Separately, \"Minis\" — narrow, task-specific agents for repeatable jobs like assembling customer briefings — entered private preview."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Расширяет уже существующий агентный продукт с узкого круга ранних корпоративных клиентов на любой бизнес по всему миру и открывает выбор модели-бэкенда (включая конкурентов) — заметный шаг для категории «агент для рабочих задач», хотя сам подход не новый.",
+        "en": "Expands an already-existing agent product from a narrow set of early enterprise customers to any business worldwide, and opens up the choice of backend model (including competitors) — a meaningful step for the \"agent for work tasks\" category, though the underlying approach itself isn't new."
+      },
+      "source_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion",
+      "opinions": [
+        {
+          "author": "AI Business",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Остаются вопросы цены и интеграции, и часть компаний может не спешить открывать ИИ-агенту доступ к своим данным на фоне тревоги о неконтролируемом поведении агентов.",
+            "en": "Questions about cost and integration with other tools could be difficult for enterprises, and some may hesitate to give an AI agent access to their data given recent anxiety about AI agents going out of control."
+          },
+          "url": "https://aibusiness.com/agentic-ai/google-s-workplace-agent-is-out"
+        },
+        {
+          "author": "9to5Google",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Продукт всё ещё ограничен: на момент обзора он находится в приватном превью, а не в полном общем доступе.",
+            "en": "The product is still limited: as of this coverage, it's in private preview rather than fully generally available."
+          },
+          "url": "https://9to5google.com/2026/10/08/gemini-agent/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Новые клиенты Workspace Business Standard и Business Plus получают агента прямо в приложениях Workspace, а также как отдельное веб- и мобильное приложение — без отдельной настройки и доп. лицензий.",
+            "en": "New Workspace Business Standard and Business Plus customers get the agent built into Workspace apps, as well as a standalone web and mobile app — with no separate setup or add-on license."
+          },
+          "url": "https://www.unite.ai/google-begins-phased-global-rollout-of-gemini-agent-for-work/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-12-claude-code-2-1-346",
+      "cluster_id": "claude-code-2-1-346-sandbox-repos-otel",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "Claude Code 2.1.346: песочнице разрешили создавать репозитории, доработан трейсинг OpenTelemetry",
+        "en": "Claude Code 2.1.346: sandboxed repo creation, improved OpenTelemetry tracing"
+      },
+      "summary": {
+        "ru": "Claude Code 2.1.346 (11 декабря) добавляет настройку sandbox.allowNewRepositories для macOS, разрешающую песочнице клонировать или создавать git-репозитории внутри проекта, улучшает трейсинг OpenTelemetry (имена инструментов и error.type на спанах, опциональное логирование системных промптов) и добавляет предупреждения об истечении секретов и времени ожидания очереди сессий для self-hosted раннеров. На Linux песочница теперь по умолчанию использует системные bwrap и socat — это breaking change.",
+        "en": "Claude Code 2.1.346 (December 11) adds a sandbox.allowNewRepositories setting for macOS that lets sandboxed commands clone or create git repositories inside a project, improves OpenTelemetry tracing (tool names and error.type on spans, an opt-in system-prompt logging flag), and adds self-hosted runner warnings for secret expiry and session-queue wait times. On Linux the sandbox now defaults to the system's bwrap and socat — a breaking change."
+      },
+      "impact_score": 3,
+      "impact_reason": {
+        "ru": "Набор точечных улучшений для существующего подхода (песочница, наблюдаемость self-hosted раннеров) — полезно для части пользователей с нестандартными сетапами, но не меняет повседневный способ работы с агентом для большинства.",
+        "en": "A set of targeted improvements to an existing approach (sandboxing, self-hosted runner observability) — useful for users with non-default setups, but it doesn't change day-to-day agent workflows for most people."
+      },
+      "source_url": "https://code.claude.com/docs/en/changelog",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Команды, запускающие Claude Code на self-hosted раннерах, получают заблаговременные предупреждения об истечении секретов и о времени ожидания в очереди сессий — раньше это приходилось отслеживать вручную.",
+            "en": "Teams running Claude Code on self-hosted runners now get advance warnings for secret expiry and session-queue wait times — previously this had to be tracked by hand."
+          },
+          "url": "https://code.claude.com/docs/en/changelog"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-12-willison-llm-cli-reasoning",
+      "type": "video",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "Инструмент LLM CLI: рассуждения моделей и локальные OpenAI-совместимые эндпоинты",
+        "en": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette"
+      },
+      "url": "https://www.youtube.com/watch?v=Sseapp4W3yk",
+      "summary": {
+        "ru": "Демонстрация двух ключевых обновлений CLI-инструмента llm: видимые токены рассуждений модели в stderr и поддержка локальных OpenAI-совместимых серверов, включая Qwen без API-ключа. Оба бэкенда — облачный и локальный — работают через один и тот же интерфейс и интегрируются с Datasette Agent.",
+        "en": "A demo of two key updates to the llm CLI tool: visible model reasoning tokens on stderr, and support for local OpenAI-compatible servers, including Qwen with no API key required. Both cloud and local backends share the same interface and integrate with Datasette Agent."
+      },
+      "note_page": "notes/videos/the-llm-cli-tool-reasoning-and-openai-endpoints.html"
+    },
+    {
+      "id": "2026-12-12-willison-datasette-agent",
+      "type": "video",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "Datasette Agent: ИИ-ассистент для анализа данных в SQLite",
+        "en": "Datasette Agent — an AI assistant for analyzing data in SQLite"
+      },
+      "url": "https://www.youtube.com/watch?v=K3cf-0cBg9A",
+      "summary": {
+        "ru": "Агент сам решает, какие инструменты вызывать для ответа на вопрос о данных: пишет и выполняет SQL, строит графики и карты по результату, добавляет аннотации на уже готовый график и сохраняет всю историю чата как экспортируемые данные.",
+        "en": "The agent decides for itself which tools to call to answer a question about the data: writing and running SQL, building charts and maps from the result, annotating an existing chart, and keeping the full chat history as exportable data."
+      },
+      "note_page": "notes/videos/datasette-agent-an-ai-assistant-for-analyzing-data-in-sqlite.html"
+    },
+    {
+      "id": "2026-12-12-wittams-earshot",
+      "type": "article",
+      "author": "Robert Wittams",
+      "title": {
+        "ru": "Earshot: распознавание речи, которое не покидает устройство",
+        "en": "Earshot: speech to text that stays on your device"
+      },
+      "url": "https://robert.wittams.com/posts/earshot/",
+      "summary": {
+        "ru": "Cohere Transcribe 2 Nano (933 МБ) портирована в ONNX и квантована до 4 бит (~290 МБ) силами Claude Opus 5.5, после чего заработала в браузере через WebGPU — включая мобильный Safari на iPhone. Показательный паттерн: рутинное портирование/квантование модели поручено коддинг-агенту, а не инженеру вручную.",
+        "en": "Cohere Transcribe 2 Nano (933MB) was ported to ONNX and quantized to 4 bits (~290MB) with Claude Opus 5.5, then made to run in a browser via WebGPU — including mobile Safari on an iPhone. A telling pattern: routine model porting/quantization handed to a coding agent instead of an engineer working by hand."
+      },
+      "note_page": "notes/articles/earshot-speech-to-text-that-stays-on-your-device.html"
+    },
+    {
+      "id": "2026-12-12-willison-datasette-graphql-agent",
+      "type": "video",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "GraphQL в Datasette, и как Datasette Agent помогает собирать запросы",
+        "en": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent"
+      },
+      "url": "https://www.youtube.com/watch?v=3t8vW4eu6eM",
+      "summary": {
+        "ru": "Плагин datasette-graphql снимает проблему N+1 запросов для связанных данных, а новая интеграция с Datasette Agent (на базе GPT-6.3 Astra) переводит запросы на естественном языке в GraphQL-синтаксис и даёт готовую команду cURL для использования вне чата.",
+        "en": "The datasette-graphql plugin solves the N+1-query problem for related data, and a new Datasette Agent integration (running on GPT-6.3 Astra) translates natural-language requests into GraphQL syntax and hands back a ready-to-use cURL command."
+      },
+      "note_page": "notes/videos/datasette-graphql-queries-assembled-by-an-agent.html"
+    }
+  ]
+}

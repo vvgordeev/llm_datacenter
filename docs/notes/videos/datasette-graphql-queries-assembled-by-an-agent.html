@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: GraphQL в Datasette + Agent для сборки запросов — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект видео · Simon Willison · 2026-12-11 · 04:14</span>
+      <span data-lang="en">Video digest · Simon Willison · 2026-12-11 · 04:14</span>
+    </p>
+    <h1>
+      <span data-lang="ru">GraphQL в Datasette, и как Datasette Agent помогает собирать запросы</span>
+      <span data-lang="en">Adding GraphQL support to Datasette, and assembling queries with Datasette Agent</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.youtube.com/watch?v=3t8vW4eu6eM" target="_blank" rel="noopener">
+        <span data-lang="ru">Смотреть видео ↗</span><span data-lang="en">Watch the video ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Одиннадцатый день адвент-календаря Datasette посвящён плагину <code>datasette-graphql</code> <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=0">[00:00]</a>, который автоматически выставляет GraphQL-эндпоинт поверх любой базы SQLite, и его свежему релизу, добавляющему интеграцию с Datasette Agent для составления этих самых запросов на естественном языке.</span>
+      <span data-lang="en">Day eleven of the Datasette Advent calendar covers the <code>datasette-graphql</code> plugin <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=0">[00:00]</a>, which automatically exposes a GraphQL endpoint on top of any SQLite database, and its latest release, which adds Datasette Agent integration for assembling those same queries in natural language.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: GraphQL снимает проблему N+1 запросов для связанных данных</span><span data-lang="en">The method: GraphQL solves the N+1-query problem for related data</span></h2>
+    <p>
+      <span data-lang="ru">Демонстрация начинается с обычного GraphQL-запроса с вложенными полями <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=23">[00:23]</a>: одним вызовом можно получить и саму запись, и связанные с ней по внешнему ключу данные из другой таблицы — без отдельного запроса на каждую связь, как пришлось бы делать через обычный REST/JSON API Datasette. Это ключевое преимущество GraphQL именно для исследовательской работы с данными: структура ответа сразу отражает структуру связей между таблицами.</span>
+      <span data-lang="en">The demo opens with an ordinary GraphQL query with nested fields <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=23">[00:23]</a>: one call fetches both a record and its foreign-key-related data from another table — no separate call per relationship, the way you'd need with Datasette's plain REST/JSON API. That's GraphQL's core advantage specifically for exploratory data work: the shape of the response already mirrors the shape of the relationships between tables.</span>
+    </p>
+
+    <h2><span data-lang="ru">Агент как переводчик с естественного языка на GraphQL</span><span data-lang="en">The agent as a translator from natural language to GraphQL</span></h2>
+    <p>
+      <span data-lang="ru">Дальше в дело вступает Datasette Agent <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=108">[01:48]</a>: вместо того чтобы вручную писать GraphQL-синтаксис с вложенными полями и переменными, пользователь формулирует запрос обычными словами, а агент — на базе свежевышедшей модели GPT‑6.3 Astra — сам собирает корректный GraphQL-запрос <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=140">[02:20]</a>. В видео отдельно отмечается показательный момент: когда одна из таблиц оказалась случайно денормализована (структура не соответствовала ожиданиям агента), модель не просто завершилась ошибкой, а сама нашла рабочий обходной путь и всё равно собрала нужный запрос.</span>
+      <span data-lang="en">Datasette Agent then takes over <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=108">[01:48]</a>: instead of hand-writing GraphQL syntax with nested fields and variables, the user phrases the request in plain words, and the agent — running on the newly released GPT‑6.3 Astra — assembles a correct GraphQL query itself <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=140">[02:20]</a>. The video calls out a telling moment: when one of the tables turned out to be accidentally denormalized (its structure didn't match what the agent expected), the model didn't just fail — it found a working workaround on its own and still assembled the query it needed.</span>
+    </p>
+
+    <h2><span data-lang="ru">От чата — к команде для терминала</span><span data-lang="en">From a chat answer to a terminal command</span></h2>
+    <p>
+      <span data-lang="ru">Финальный штрих демонстрации — возможность скопировать и сам запрос, и результат в виде готовой команды cURL <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=227">[03:47]</a>, которую можно сразу вставить в терминал или встроить в скрипт. Это стирает разрыв между «поэкспериментировал в чате с агентом» и «получил рабочий вызов API для использования где угодно»: не нужно вручную переписывать то, что агент уже собрал, в формат для внешнего клиента.</span>
+      <span data-lang="en">The demo's final touch is the ability to copy both the query and the result as a ready-made cURL command <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=227">[03:47]</a>, which you can paste straight into a terminal or drop into a script. That closes the gap between "experimented with the agent in chat" and "got a working API call to use anywhere" — there's no need to manually rewrite what the agent already assembled into a shape some external client expects.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда это применимо</span><span data-lang="en">When this applies</span></h2>
+    <p>
+      <span data-lang="ru">Связка GraphQL плюс агент-переводчик полезна, когда нужна гибкая выборка связанных данных, но писать GraphQL-синтаксис вручную — не самая частая задача человека, который просто изучает данные. Это демо нового релиза плагина, а не нагрузочный тест: видео не показывает, как агент справляется с действительно сложными многоуровневыми схемами или с запросами, возвращающими очень большие объёмы данных.</span>
+      <span data-lang="en">GraphQL paired with a translating agent is useful when you need flexible access to related data, but hand-writing GraphQL syntax isn't the everyday task of someone who's simply exploring a dataset. This is a demo of the plugin's new release, not a stress test: the video doesn't show how the agent handles genuinely complex multi-level schemas, or queries that return very large result sets.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по анализу видео через Gemini API (тезисы и таймкоды); кадры извлечь не удалось — в текущем облачном окружении egress-прокси блокирует потоковый доступ yt-dlp к YouTube (403 на туннель), несмотря на установленные через pip yt-dlp/imageio-ffmpeg. Статус — в run_log дня.</span>
+      <span data-lang="en">Digest built from a Gemini API video analysis (theses and timestamps); frame extraction failed — in this cloud environment the egress proxy blocks yt-dlp's streaming access to YouTube (403 on the tunnel), despite yt-dlp/imageio-ffmpeg being installed via pip. Status is recorded in the day's run_log.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

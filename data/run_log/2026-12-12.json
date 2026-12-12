@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T05:20:00Z",
+  "sources": [
+    {"source": "anthropic blog (WebFetch)", "status": "ok", "candidates": 1, "note": "www.anthropic.com/news доступен напрямую; единственный пост за окно (risk-report-updates, 10 дек) уже опубликован 2026-12-11 — дубль, пропущен"},
+    {"source": "claude.com/blog changelog (WebFetch)", "status": "ok", "candidates": 1, "note": "claude.com доступен; Claude Duet waitlist lifted (10 дек) — тот же сюжет, что anthropic-claude-duet-ga, опубликованный 2026-12-11 — дубль"},
+    {"source": "code.claude.com changelog (WebFetch)", "status": "ok", "candidates": 2, "note": "code.claude.com доступен; 2.1.345 (10 дек) уже опубликован вчера; 2.1.346 (11 дек) — новый, опубликован"},
+    {"source": "openai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "openai.com — ENOTFOUND на уровне egress-прокси"},
+    {"source": "openai WebSearch (2 запроса)", "status": "ok", "candidates": 0, "note": "прямой поиск не нашёл GPT-6.3 Astra (слишком свежий релиз, индекс лагает)"},
+    {"source": "google/deepmind blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "blog.google — ENOTFOUND"},
+    {"source": "google WebSearch (2 запроса + доп.)", "status": "ok", "candidates": 1, "note": "Gemini agent business rollout (9 дек) через blog.google/cloud.google.com секондари (unite.ai, techcrunch, forklog, aibusiness, 9to5google)"},
+    {"source": "meta blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "ai.meta.com — ENOTFOUND"},
+    {"source": "meta WebSearch (2 запроса)", "status": "empty", "candidates": 0, "note": "нет анонсов за окно; Muse Spark 1.3 — сентябрь"},
+    {"source": "xai blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "x.ai — ENOTFOUND"},
+    {"source": "xai WebSearch (2 запроса)", "status": "empty", "candidates": 0, "note": "Grok 4.8 — только слухи/тизеры, OpenAI docs всё ещё 4.7 по состоянию на 7 дек; не включено (нет подтверждения)"},
+    {"source": "mistral blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "mistral.ai — ENOTFOUND"},
+    {"source": "mistral WebSearch (2 запроса)", "status": "empty", "candidates": 0, "note": "последнее — Large 4 preview (окт), ничего за окно"},
+    {"source": "deepseek blog (WebFetch)", "status": "blocked", "candidates": 0, "note": "api-docs.deepseek.com — ENOTFOUND"},
+    {"source": "deepseek WebSearch (2 запроса)", "status": "empty", "candidates": 0, "note": "слух о V5/V4.2 (6 дек) без официального подтверждения — не включено"},
+    {"source": "Hacker News API", "status": "blocked", "candidates": 0, "note": "hn.algolia.com — HTTP 403 на уровне прокси; WebSearch site:news.ycombinator.com не дал результатов за дату"},
+    {"source": "AI News (smol.ai) / TLDR AI (WebSearch)", "status": "empty", "candidates": 0, "note": "индекс не покрывает выпуски после 9 дек"},
+    {"source": "расширенный проход (AI news/model release/coding agent, 3 запроса)", "status": "ok", "candidates": 0, "note": "не нашёл ничего нового сверх уже найденного"},
+    {"source": "Simon Willison (simonwillisonblog-backup, git clone)", "status": "ok", "candidates": 5, "note": "ОСНОВНОЙ канал дня: blog_blogmark даёт точные даты до 11 дек включительно. GPT-6.3 Astra обнаружена именно через его блогмарк (openai.com не фетчится напрямую). 2 новых видео Datasette Advent (Day 5, Day 11) + LLM CLI (Day 7) в итоге опубликованы; LLM UI smells (Day 7 гист) и local LLMs (Day 9) — уже опубликованы 2026-12-08/10, дубли отсеяны по seen_urls"},
+    {"source": "Andrej Karpathy (YouTube RSS/WebSearch)", "status": "blocked", "candidates": 0, "note": "youtube.com RSS — CONNECT 403 на egress-прокси (как и yt-dlp); WebSearch не нашёл загрузок свежее июля"},
+    {"source": "AI Explained (YouTube/подкаст WebSearch)", "status": "empty", "candidates": 0, "note": "индекс не покрывает последнюю неделю"},
+    {"source": "Matt Wolfe (YouTube WebSearch)", "status": "empty", "candidates": 0, "note": "последняя подтверждённая дата — сентябрь"},
+    {"source": "Nate Herk (YouTube WebSearch)", "status": "empty", "candidates": 0, "note": "последняя подтверждённая дата — 11 ноября"},
+    {"source": "Matt Pocock (YouTube WebSearch)", "status": "empty", "candidates": 0, "note": "последняя подтверждённая дата — 12 ноября"},
+    {"source": "Latent Space (WebSearch)", "status": "ok", "candidates": 0, "note": "NeurIPS field report (7 дек) уже опубликован 2026-12-11; новых постов за 10-12 дек не нашёл"},
+    {"source": "Ethan Mollick / One Useful Thing (WebSearch)", "status": "empty", "candidates": 0, "note": "архив не отдаёт ничего свежее октября; интервью Fast Company (2 дек) — не материал самого Мольика"}
+  ],
+  "totals": {
+    "candidates": 10,
+    "published": 3,
+    "rejected": {
+      "уже опубликовано ранее / дубль": 5,
+      "неподтверждённый слух (Grok 4.8, DeepSeek V5)": 2
+    }
+  },
+  "video_pipeline": {
+    "gemini": "ok — все 4 попытки gemini_video.py успешны (Day 5, Day 7, Day 9 (дубль, не использован), Day 11)",
+    "frames": "skipped: youtube.com CONNECT 403 на уровне egress-прокси (yt-dlp не может получить поток), несмотря на pip-установку yt-dlp/imageio-ffmpeg в начале прогона — как и в предыдущих прогонах"
+  },
+  "note": "Экспертная секция вышла короче минимума (4 вместо 5: 3 видео + 1 статья) — из 5 изначально найденных кандидатов 2 (LLM UI smells, local LLMs в Datasette) оказались дублями уже опубликованного (2026-12-08 и 2026-12-10 соответственно), обнаружено только при сверке с seen_urls. Широкий проход по всем 8 экспертам + доп. поиск (Karpathy/AI Explained/Matt Wolfe/Nate Herk/Matt Pocock/Mollick/Latent Space) не дал больше валидных кандидатов — WebSearch-индекс систематически отстаёт на видео-каналы на недели (как и в прошлых прогонах). GPT-6.3 Astra — самая значимая новость дня, обнаружена только через git-бэкап блога Уиллисона: openai.com полностью недоступен для прямого fetch/WebSearch-индекс ещё не покрывает релиз день-в-день."
+}
