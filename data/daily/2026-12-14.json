@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T05:10:22Z",
+  "news": [
+    {
+      "id": "2026-12-14-interoperable-context",
+      "cluster_id": "openai-microsoft-nvidia-interoperable-context",
+      "models": ["openai"],
+      "title": {
+        "ru": "OpenAI, Microsoft, Nvidia и Notion запускают инициативу «Interoperable Context» для переносимости данных ИИ-агентов",
+        "en": "OpenAI, Microsoft, Nvidia and Notion launch an \"Interoperable Context\" initiative for portable AI agent data"
+      },
+      "summary": {
+        "ru": "Четыре компании опубликовали открытое письмо с предложением сделать инструкции, навыки, плагины и документы, созданные для одного ИИ-агента или платформы, переносимыми на любые другие — опираясь на существующие стандарты вроде Model Context Protocol от Anthropic, AGENTS.md и Agent Skills. Пока это декларация о намерениях без технической спецификации и сроков; ни Anthropic, ни Google к инициативе не присоединились.",
+        "en": "The four companies published an open letter proposing that instructions, skills, plugins and documents built for one AI agent or platform should be portable to any other — building on existing standards like Anthropic's Model Context Protocol, AGENTS.md and Agent Skills. For now it's a declaration of intent with no technical specification or timeline; neither Anthropic nor Google signed on."
+      },
+      "impact_score": 5,
+      "impact_reason": {
+        "ru": "Указывает на реальную проблему (привязку контекста агентов к вендору) и в случае реализации может повлиять на выбор инструментов энтерпрайзом — но сегодня это письмо о намерениях без спецификации, сроков и участия Anthropic/Google, так что для пользователей пока ничего не меняется.",
+        "en": "Names a real pain point (agent-context vendor lock-in) and could reshape enterprise tooling choices if it ships — but today it's an open letter with no spec, timeline, or Anthropic/Google backing, so nothing changes for users yet."
+      },
+      "source_url": "https://cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html",
+      "opinions": [
+        {
+          "author": "Constellation Research",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Деталей слишком мало, чтобы понять, на что вообще соглашаешься, — а то, сколько крупных вендоров не подписались, говорит само за себя.",
+            "en": "The details are sparse, so it's not even clear what exactly you'd be agreeing to — and how many major vendors didn't sign on is telling."
+          },
+          "url": "https://www.constellationr.com/insights/news/interoperable-context-sounds-great-vendors-will-balk"
+        },
+        {
+          "author": "CIO",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Письмо не называет сроков разработки новых стандартов, а различия в том, как платформы представляют и интерпретируют данные контекста, остаются реальным техническим препятствием.",
+            "en": "The letter sets no timeline for developing the new standards, and differences in how platforms represent and interpret context data remain a real technical obstacle."
+          },
+          "url": "https://cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html"
+        },
+        {
+          "author": "Towards AI",
+          "stance": "positive",
+          "quote": {
+            "ru": "Это убедительный сигнал от компаний, у которых достаточно веса, чтобы довести стандарт до реального внедрения, — но спецификации пока нет, так что смотреть нужно на неё, а не на пресс-релиз.",
+            "en": "It's a credible signal, coming from companies with enough weight to actually make a standard happen — but it isn't a specification yet, so watch the specs that follow, not the press release."
+          },
+          "url": "https://pub.towardsai.net/nvidia-microsoft-and-openai-want-your-ai-agents-to-talk-e6a2ef7b30c7"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Переход на нового ИИ-агента или вендора без необходимости заново собирать инструкции, навыки и документы",
+            "en": "Switching to a new AI agent or vendor without rebuilding your instructions, skills and documents from scratch"
+          },
+          "url": "https://cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html"
+        },
+        {
+          "text": {
+            "ru": "Одна общая база знаний, переиспользуемая сразу несколькими разными агентами вместо дублирования под каждый инструмент",
+            "en": "One shared knowledge base reused across multiple different agents instead of being duplicated per tool"
+          },
+          "url": "https://cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html"
+        },
+        {
+          "text": {
+            "ru": "Документ или артефакт, созданный одним агентом, напрямую используется другим агентом на другой платформе",
+            "en": "A document or artifact produced by one agent gets consumed directly by another agent on a different platform"
+          },
+          "url": "https://cio.com/article/4257901/openai-microsoft-nvidia-push-standards-to-let-enterprises-switch-ai-agents-more-easily.html"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14-astra-video-3d",
+      "cluster_id": "openai-gpt-6-3-astra",
+      "models": ["openai"],
+      "title": {
+        "ru": "GPT-6.3 Astra неожиданно оказался силён в создании видео и 3D-моделей через генерацию кода",
+        "en": "GPT-6.3 Astra turns out to be unexpectedly strong at code-driven video and 3D generation"
+      },
+      "summary": {
+        "ru": "Через пару дней после релиза выяснилось, что сильная сторона GPT-6.3 Astra — не видеогенерация через отдельную модель (Sora OpenAI уже свернула), а написание собственного кода анимации: сотни-тысячи строк на C++/Python/JS собирают сгенерированные статичные изображения, физику, синтез речи и музыку в готовое видео. Тот же приём работает и для 3D — из короткого промпта через Blender получаются рабочие (хотя не всегда корректно отригованные) сцены.",
+        "en": "Days after release, it turned out GPT-6.3 Astra's standout skill isn't video generation via a dedicated model (OpenAI retired Sora earlier this year) — it writes its own animation code instead: hundreds to thousands of lines of C++/Python/JS that compose generated still images, physics, speech synthesis and music into a finished video. The same trick extends to 3D: a short prompt into Blender produces working (though not always correctly rigged) scenes."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Не новая категория моделей, но по-настоящему другой подход к генерации видео/3D — код как движок анимации вместо отдельной диффузионной модели: дёшево, воспроизводимо и доступно любому пользователю кодового агента, а не только в демо лаборатории; при этом результаты визуально однородны и не решают полноценный 3D-риггинг.",
+        "en": "Not a new model category, but a genuinely different approach to AI video/3D generation — code as the animation engine instead of a dedicated diffusion model: cheap, reproducible and available to any coding-agent user, not just a lab demo; though outputs converge visually and don't solve full 3D rigging."
+      },
+      "source_url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "opinions": [
+        {
+          "author": "Simon Willison",
+          "stance": "positive",
+          "quote": {
+            "ru": "Я был впечатлён первым кадром — действительно отличные перья!",
+            "en": "I was impressed by the initial frame — really great feathers!"
+          },
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+        },
+        {
+          "author": "Simon Willison",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Когда я нажал play, голова птицы начала двигаться так, будто не связана с телом, — модель проработала только те части, которые попадали в исходный кадр.",
+            "en": "When I clicked play, the face started moving in a way that didn't seem to connect with the body — it had only bothered modeling the parts that would be in the original shot."
+          },
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+        },
+        {
+          "author": "David Cramer",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Сегодня я уже видел штук шесть игровых проектов, которые выглядят точно так же — об узнаваемом «фирменном» визуальном стиле, который Astra выдаёт по умолчанию.",
+            "en": "I've seen a half dozen [game projects] that look like this today — on the recognizable \"house style\" Astra defaults to."
+          },
+          "url": "https://x.com/zeeg/status/2131913871875281297"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Генерация готового 30-секундного анимированного видео из одного промпта: модель пишет собственный код анимации/физики/звука вместо обращения к видеомодели",
+            "en": "Generating a finished 30-second animated video from a single prompt, with the model writing its own animation/physics/audio code instead of calling a video model"
+          },
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+        },
+        {
+          "text": {
+            "ru": "Доработка графики и игровой механики существующего проекта через кодового агента (Codex) по открытому творческому промпту",
+            "en": "Upgrading an existing game's graphics and mechanics via a coding agent (Codex) given an open-ended creative prompt"
+          },
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+        },
+        {
+          "text": {
+            "ru": "Создание 3D-сцен и объектов прямо в Blender из короткого текстового промпта с предварительным поиском референсных изображений",
+            "en": "Creating 3D scenes and assets directly inside Blender from a short text prompt, after first researching reference images"
+          },
+          "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-14-willison-astra-video-3d",
+      "type": "article",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "GPT-6.3 Astra силён в создании видео и 3D-моделей",
+        "en": "GPT-6.3 Astra is a beast at video creation and 3D modeling"
+      },
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "summary": {
+        "ru": "Разбор того, как GPT-6.3 Astra на самом деле делает видео: не через видеомодель, а генерируя статичные кадры и затем сам пишет код (C++/Python/JS) для их анимации, озвучки и монтажа. Тот же приём переносится на 3D через Blender — с чёткими пределами, когда дело доходит до риггинга объекта, который должен двигаться свободно.",
+        "en": "A look at how GPT-6.3 Astra actually makes video: not via a video model, but by generating still frames and then writing its own code (C++/Python/JS) to animate, score and caption them. The same trick carries over to 3D via Blender — with clear limits once an object needs to move freely rather than stay framed for one camera angle."
+      },
+      "note_page": "notes/articles/gpt-6-3-astra-is-a-beast-at-video-creation-and-3d-modeling.html"
+    },
+    {
+      "id": "2026-12-14-willison-shot-scraper-video",
+      "type": "video",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "shot-scraper video: инструмент, чтобы агенты сами снимали видео своей работы (Datasette Advent, день 13)",
+        "en": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)"
+      },
+      "url": "https://www.youtube.com/watch?v=jvSoHC_Phfg",
+      "summary": {
+        "ru": "Новая команда в CLI-инструменте shot-scraper записывает видео работы браузера по YAML-сценарию, который достаточно прост, чтобы его мог написать сам кодовый агент (в демонстрации — Codex). Детерминированный скрипт остаётся надёжным способом документировать результат работы агента, даже когда агент уже умеет управлять браузером сам.",
+        "en": "A new command in the shot-scraper CLI tool records a video of a browser session from a YAML storyboard simple enough for a coding agent (Codex, in the demo) to write itself. A deterministic script stays a reliable way to document an agent's output, even once the agent can drive the browser on its own."
+      },
+      "note_page": "notes/videos/shot-scraper-video-to-help-agents-make-videos-of-their-work.html"
+    }
+  ]
+}

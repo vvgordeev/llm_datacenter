@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: shot-scraper video — видео для агентов (Datasette Advent, день 13) — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект видео · Simon Willison · 2026-12-13 · 06:37</span>
+      <span data-lang="en">Video digest · Simon Willison · 2026-12-13 · 06:37</span>
+    </p>
+    <h1>
+      <span data-lang="ru">shot-scraper video: инструмент, чтобы агенты сами снимали видео своей работы (Datasette Advent, день 13)</span>
+      <span data-lang="en">shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.youtube.com/watch?v=jvSoHC_Phfg" target="_blank" rel="noopener">
+        <span data-lang="ru">Смотреть видео ↗</span><span data-lang="en">Watch the video ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Тринадцатый день адвент-календаря Datasette посвящён команде <code>shot-scraper video</code> — новой возможности в инструменте Уиллисона <code>shot-scraper</code>, который он давно использует для скриншотов и взаимодействия с веб-страницами из терминала <a class="ts" href="https://www.youtube.com/watch?v=jvSoHC_Phfg&t=0">[00:00]</a>. Новая команда записывает полноценное видео того, как браузер выполняет последовательность действий на странице, по сценарию в формате YAML.</span>
+      <span data-lang="en">Day thirteen of the Datasette Advent calendar covers <code>shot-scraper video</code>, a new capability in Willison's long-running <code>shot-scraper</code> tool for taking screenshots and interacting with web pages from the terminal <a class="ts" href="https://www.youtube.com/watch?v=jvSoHC_Phfg&t=0">[00:00]</a>. The new command records an actual video of a browser carrying out a sequence of actions on a page, driven by a YAML storyboard.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: YAML-сценарий, который агент может написать сам</span><span data-lang="en">The method: a YAML storyboard an agent can write itself</span></h2>
+    <p>
+      <span data-lang="ru">Формат сценария <code>shot-scraper video</code> описывает последовательность действий над страницей (клики, ввод текста, ожидания и так далее), которые записываются в видео <a class="ts" href="https://www.youtube.com/watch?v=jvSoHC_Phfg&t=34">[00:34]</a>. Синтаксис намеренно сделан простым — настолько, что его осваивает языковая модель, если дать ей прочитать вывод <code>shot-scraper video --help</code>. В демонстрации Уиллисон поручает OpenAI Codex (на базе GPT) самому написать такой сценарий для показа Datasette Lite <a class="ts" href="https://www.youtube.com/watch?v=jvSoHC_Phfg&t=143">[02:23]</a>, затем разбирает получившийся код и сгенерированные агентом команды Playwright, которые фактически управляют браузером <a class="ts" href="https://www.youtube.com/watch?v=jvSoHC_Phfg&t=205">[03:25]</a>. Готовый сценарий запускается и воспроизводимо снимает видео работы Datasette Lite <a class="ts" href="https://www.youtube.com/watch?v=jvSoHC_Phfg&t=315">[05:15]</a>.</span>
+      <span data-lang="en">The <code>shot-scraper video</code> format describes a sequence of actions against a page (clicks, typed text, waits, and so on) that get recorded into a video <a class="ts" href="https://www.youtube.com/watch?v=jvSoHC_Phfg&t=34">[00:34]</a>. The syntax is deliberately simple — simple enough for a language model to pick up just by reading the output of <code>shot-scraper video --help</code>. In the demo, Willison has OpenAI Codex (on top of GPT) write such a storyboard itself to showcase Datasette Lite <a class="ts" href="https://www.youtube.com/watch?v=jvSoHC_Phfg&t=143">[02:23]</a>, then walks through the resulting Playwright commands the agent generated to actually drive the browser <a class="ts" href="https://www.youtube.com/watch?v=jvSoHC_Phfg&t=205">[03:25]</a>. The finished storyboard runs and reproducibly records a video of Datasette Lite in action <a class="ts" href="https://www.youtube.com/watch?v=jvSoHC_Phfg&t=315">[05:15]</a>.</span>
+    </p>
+
+    <h2><span data-lang="ru">Зачем это нужно: детерминизм рядом с агентами</span><span data-lang="en">Why it matters: determinism alongside agents</span></h2>
+    <p>
+      <span data-lang="ru">Главный довод инструмента — не в том, чтобы заменить агента, а в том, чтобы дать ему надёжный, воспроизводимый способ документировать результат своей работы <a class="ts" href="https://www.youtube.com/watch?v=jvSoHC_Phfg&t=372">[06:12]</a>. По мере роста возможностей агентных моделей в кодировании ценность детерминированного скрипта, который каждый раз снимает одно и то же демо-видео одинаково, не падает, а растёт: это способ получить предсказуемый артефакт (демо, скриншот-тест, запись регрессии) вместо того, чтобы каждый раз полагаться на импровизацию модели при управлении браузером напрямую.</span>
+      <span data-lang="en">The tool's main argument isn't to replace the agent but to give it a reliable, reproducible way to document the result of its own work <a class="ts" href="https://www.youtube.com/watch?v=jvSoHC_Phfg&t=372">[06:12]</a>. As agentic coding models get better, the value of a deterministic script that records the same demo video the same way every time doesn't shrink — it grows: it's a way to get a predictable artifact (a demo, a screenshot test, a regression recording) instead of relying on the model improvising browser control fresh each time.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по анализу видео через Gemini API (тезисы и таймкоды); кадры извлечь не удалось — в текущем облачном окружении egress-прокси блокирует потоковый доступ yt-dlp к YouTube (403 на туннель), несмотря на установленные через pip yt-dlp/imageio-ffmpeg. Статус — в run_log дня.</span>
+      <span data-lang="en">Digest built from a Gemini API video analysis (theses and timestamps); frame extraction failed — in this cloud environment the egress proxy blocks yt-dlp's streaming access to YouTube (403 on the tunnel), despite yt-dlp/imageio-ffmpeg being installed via pip. Status is recorded in the day's run_log.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

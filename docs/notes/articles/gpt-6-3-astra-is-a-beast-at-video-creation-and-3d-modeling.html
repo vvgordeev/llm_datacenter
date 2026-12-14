@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Саймон Уиллисон — «GPT-6.3 Astra силён в создании видео и 3D-моделей» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Simon Willison · 2026-12-13</span>
+      <span data-lang="en">Article digest · Simon Willison · 2026-12-13</span>
+    </p>
+    <h1>
+      <span data-lang="ru">GPT-6.3 Astra силён в создании видео и 3D-моделей — но не так, как кажется</span>
+      <span data-lang="en">GPT-6.3 Astra is a beast at video creation and 3D modeling</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Прошло всего около 48 часов с общего релиза GPT-6.3 Astra, но уже стало ясно: один из самых впечатляющих талантов модели — 2D- и 3D-анимация и моделирование. Уиллисон делится собственными экспериментами и разбирает, за счёт чего это работает — и выясняется, что дело не в отдельной видеомодели (OpenAI ещё раньше в этом году свернула Sora), а в том, что Astra предпочитает писать код.</span>
+      <span data-lang="en">It's only been about 48 hours since GPT-6.3 Astra went generally available, but it's already clear that one of its most impressive talents is 2D and 3D animation and modeling. Willison shares his own experiments and digs into how it pulls this off — and it turns out the trick isn't a dedicated video model (OpenAI retired Sora earlier this year) but Astra's preference for writing code.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: код как движок анимации вместо видеомодели</span><span data-lang="en">The method: code as the animation engine, not a video model</span></h2>
+    <p>
+      <span data-lang="ru">На запрос сделать «максимально AI-slop видео» Astra (в режиме Ultra, через приложение ChatGPT) сгенерировала шесть статичных референс-изображений штатным инструментом <code>image_gen</code> (вероятно, ChatGPT Images 2.6), а затем написала собственный движок анимации на C++ — 1635 строк C++, 660 строк Python и 158 строк JavaScript, всё опубликовано в отдельном GitHub-репозитории. Отдельные модули кода отвечают за конкретные эффекты: <code>tears.h</code> — симуляция жидкости для слёз, <code>money.h</code> — вращающиеся монеты и купюры, целиком сгенерированные кодом, <code>cycling.h</code> — деформация частей изображения пеликана, чтобы тот «крутил педали». Озвучку модель собрала через движок синтеза речи CMU Flite (вызванный из Python через ctypes), музыку — через FluidSynth с набором инструментов TimGM6mb.sf2, а субтитры отрендерила отдельным Node-скриптом поверх шрифтов OpenSans и NotoColorEmoji. То есть результат, который выглядит как цельное сгенерированное видео, на деле — заранее собранные кадры плюс написанная моделью программа для их анимации, озвучки и монтажа.</span>
+      <span data-lang="en">Asked to make "the most AI-slop video you possibly can," Astra (in Ultra mode, via the ChatGPT app) generated six static reference images with the built-in <code>image_gen</code> tool (likely ChatGPT Images 2.6), then wrote its own C++ animation engine — 1,635 lines of C++, 660 of Python, and 158 of JavaScript, all pushed to a dedicated GitHub repo. Individual code modules handle specific effects: <code>tears.h</code> is a fluid-simulation engine for tears, <code>money.h</code> generates rotating coins and banknotes entirely in code, and <code>cycling.h</code> deforms parts of a pelican image so its legs appear to pedal. Narration came from CMU's Flite speech-synthesis engine (called from Python via ctypes), the musical score from FluidSynth with the TimGM6mb.sf2 soundfont, and captions were rendered by a separate Node script over OpenSans and NotoColorEmoji fonts. So a result that looks like one seamless generated video is really a handful of pre-generated stills plus a program the model wrote to animate, score, and caption them.</span>
+    </p>
+
+    <h2><span data-lang="ru">От видео к игре: Codex с тем же подходом правит существующий репозиторий</span><span data-lang="en">From video to games: Codex applies the same approach to an existing repo</span></h2>
+    <p>
+      <span data-lang="ru">Уиллисон опробовал Astra через Codex на своём проекте Battle Drones RTS (изначально в основном собранном Claude Opus 5.5), дав открытый творческий промпт — «будь амбициозным и креативным в улучшении игры». В результате появился новый аркадный режим, визуальные апгрейды вроде следов от гусениц танков и переработанный экран запуска. Но у модели обнаружился узнаваемый «фирменный» визуальный стиль для игровых проектов: когда другой разработчик, Дэвид Крамер, опубликовал скриншот своей игры, тоже сделанной Astra, он <a href="https://x.com/zeeg/status/2131913871875281297" target="_blank" rel="noopener">заметил</a>, что за один день видел уже полдесятка похожих. Это стоит учитывать отдельно: модель отлично ускоряет итерацию, но результаты по умолчанию визуально сходятся в одну и ту же эстетику — если не задавать стиль явно.</span>
+      <span data-lang="en">Willison tried Astra via Codex on his Battle Drones RTS project (originally mostly built by Claude Opus 5.5), giving it an open-ended creative prompt — "be ambitious and creative in improving the game." The result was a new arcade mode, graphical upgrades like tank tire tracks, and a redesigned launch screen. But the model turned out to have an obvious signature visual style for game projects: when another developer, David Cramer, shared a screenshot of his own Astra-built game, he <a href="https://x.com/zeeg/status/2131913871875281297" target="_blank" rel="noopener">noted</a> he'd already seen half a dozen that looked just like it that same day. Worth keeping in mind separately: the model is great at speeding up iteration, but its defaults converge on the same look unless you explicitly steer the style.</span>
+    </p>
+
+    <h2><span data-lang="ru">Где метод ломается: Blender и настоящая 3D-анимация</span><span data-lang="en">Where the method breaks: Blender and real 3D animation</span></h2>
+    <p>
+      <span data-lang="ru">Для проверки «настоящего» 3D Уиллисон попросил Astra через Codex открыть Blender и создать реалистичное короткое видео с какапо, предварительно поискав референсные изображения в интернете. Первый кадр впечатлил детализацией перьев, но при воспроизведении голова птицы начала двигаться отдельно от тела: открыв файл Blender (130 МБ — в основном из-за перьев), Уиллисон обнаружил, что модель проработала только те части тела, которые попадали в кадр исходного ракурса. Это важная граница метода: подход отлично работает, когда можно схитрить кодом и статичными изображениями под один ракурс камеры, но не решает полноценный 3D-риггинг персонажа, который должен двигаться свободно.</span>
+      <span data-lang="en">To test "real" 3D, Willison asked Astra, via Codex, to open Blender and create a short realistic video of a kākāpō, researching reference images online first. The initial frame impressed him with its feather detail, but on playback the bird's head started moving disconnected from its body: opening the Blender file (130MB, mostly from the feathers) showed the model had only bothered modeling the body parts visible from the original camera angle. That's an important limit of the method: it works great when it can cheat with code and stills framed for a single camera angle, but it doesn't solve full 3D character rigging for something meant to move freely.</span>
+    </p>
+
+    <p>
+      <span data-lang="ru">Вывод, который делает сама статья: GPT-6.3 Astra предлагает по-настоящему другой подход к генерации видео и 3D — не через обученную под это диффузионную модель, а через связку «генерация картинок + написание кода», которая укладывается в обычную подписку (Уиллисон отмечает, что режим Ultra для 6.3 обходится всего в ~3x токенов относительно 6.2, а не кратно дороже) и полностью воспроизводима — весь код experiments опубликован открыто. Но у метода есть явные пределы: визуальная однородность результатов «по умолчанию» и неспособность по-настоящему смоделировать объект, который должен двигаться в 3D, а не просто анимироваться в рамках одного ракурса.</span>
+      <span data-lang="en">The article's own takeaway: GPT-6.3 Astra offers a genuinely different approach to video and 3D generation — not a diffusion model trained for the task, but an "image generation plus hand-written code" combo that fits inside an ordinary subscription (Willison notes Ultra mode for 6.3 costs only about 3x the tokens of 6.2, not a multiple more expensive) and is fully reproducible, since all the generated code is published openly. But the method has clear limits: results converge on a "default" visual sameness, and it doesn't actually model an object that needs to move freely in 3D rather than just animate within one camera framing.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по полному тексту статьи, полученному из ежедневного бэкапа блога Уиллисона (github.com/simonw/simonwillisonblog-backup) — прямой WebFetch на simonwillison.net из облачной песочницы не проходит (домен не резолвится через прокси в этом прогоне). Иллюстрации к статье — встроенные изображения и посты из X/Twitter в оригинале; в конспект не копируются.</span>
+      <span data-lang="en">Digest built from the article's full text, obtained from the daily backup of Willison's blog (github.com/simonw/simonwillisonblog-backup) — a direct WebFetch to simonwillison.net fails from this cloud sandbox (the domain doesn't resolve through the proxy during this run). The original article's images and embedded X/Twitter posts are not copied into this digest.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>
