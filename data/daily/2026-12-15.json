@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T05:12:55Z",
+  "news": [
+    {
+      "id": "2026-12-15-claude-auto-model-router",
+      "cluster_id": "anthropic-auto-model-router",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Anthropic тестирует «Auto» — автоматический роутер моделей и уровня усилий для Claude Enterprise",
+        "en": "Anthropic tests \"Auto\" — an automatic model-and-effort router for Claude Enterprise"
+      },
+      "summary": {
+        "ru": "Anthropic выкатила в приватную бету для избранных Enterprise-организаций функцию Auto: роутер сам выбирает модель линейки 5.5 и уровень усилий по первому сообщению нового чата в едином Claude. Админы включают её на всю организацию или на отдельные кастомные роли (кроме ролей с режимом Efficient) через Organization settings → Models; работает только в едином чате Claude, но не в Cowork и не в Claude Code. Тарификация — по цене выбранной моделью, без отдельной наценки за сам роутинг.",
+        "en": "Anthropic shipped Auto into a private beta for select Enterprise organizations: a router that picks a model from the 5.5 line and an effort level based on a new chat's first message in unified Claude. Admins turn it on org-wide or for specific custom roles (roles with Efficient mode are excluded) via Organization settings → Models; it works only in unified Claude chat, not in Cowork or Claude Code. Chats are billed at the chosen model's normal price, with no separate routing surcharge."
+      },
+      "impact_score": 5,
+      "impact_reason": {
+        "ru": "Меняет подход в рамках текущей парадигмы: пользователь перестаёт вручную выбирать модель/усилие для каждого чата — решение принимает система. Пока это приватная бета для части Enterprise-организаций и только для единого чата, поэтому на большинство пользователей LLM это сегодня не влияет.",
+        "en": "Shifts the current approach: the user stops manually picking a model/effort level per chat and the system decides instead. It is still a private beta for a subset of Enterprise orgs and only for unified chat, so it doesn't touch most LLM users yet."
+      },
+      "source_url": "https://claude.com/changelog",
+      "opinions": [
+        {
+          "author": "TestingCatalog",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Серверная маршрутизация запросов подтверждена, но то, что за ней стоит отдельная модель-«решатель», а не простая эвристика, — пока лишь гипотеза; реакции пользователей на сам Auto практически не видно, обсуждают в основном его ограничения (не работает в Cowork и Claude Code).",
+            "en": "Server-side request routing is confirmed, but a dedicated decision model behind it — rather than a simple heuristic — remains a hypothesis; there's barely any user reaction to Auto itself yet, mostly notes about its limits (it doesn't work in Cowork or Claude Code)."
+          },
+          "url": "https://www.testingcatalog.com/anthropic-tests-auto-router-for-claude-enterprise-in-private-beta"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Enterprise-админ включает Auto для ролей без режима Efficient, чтобы сотрудники, которые не разбираются в разнице между моделями Claude, получали подходящую модель и уровень усилий автоматически, без ручного выбора.",
+            "en": "An Enterprise admin enables Auto for non-Efficient roles so employees who don't know the difference between Claude models automatically get a suitable model and effort level without manual selection."
+          },
+          "url": "https://www.testingcatalog.com/anthropic-tests-auto-router-for-claude-enterprise-in-private-beta"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15-claude-code-vscode-terminal-output",
+      "cluster_id": "claude-code-vscode-terminal-output",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Claude Code в VS Code: можно спросить про вывод терминала, не вставляя его в промпт",
+        "en": "Claude Code in VS Code can be asked about terminal output without pasting it into the prompt"
+      },
+      "summary": {
+        "ru": "В changelog Claude (запись от 13 декабря 2026) расширение Claude Code для VS Code научилось отвечать на вопросы о содержимом интегрированного терминала напрямую — пользователю больше не нужно копировать вывод команды (например, упавший тест) и вставлять его в чат вручную.",
+        "en": "Claude's changelog (entry dated December 13, 2026) says the Claude Code VS Code extension can now answer questions about the integrated terminal's output directly — users no longer need to copy a command's output (e.g. a failing test) and paste it into the chat by hand."
+      },
+      "impact_score": 2,
+      "impact_reason": {
+        "ru": "Инкрементальное удобство для существующего рабочего процесса разработки с агентом в IDE — подходы к использованию LLM не меняет.",
+        "en": "An incremental convenience for the existing in-IDE agent workflow — it doesn't change approaches to using LLMs."
+      },
+      "source_url": "https://claude.com/changelog",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Разработчик видит упавший тест в терминале VS Code и сразу спрашивает Claude Code, почему он упал, — без копирования текста ошибки в чат.",
+            "en": "A developer sees a failing test in the VS Code terminal and immediately asks Claude Code why it failed — without copying the error text into the chat."
+          },
+          "url": "https://claude.com/changelog"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-15-claude-ms365-full-file-ga",
+      "cluster_id": "anthropic-connectors-file-transfer",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Claude может запрашивать полный файл Microsoft 365, а не только его текст (GA)",
+        "en": "Claude can request the full Microsoft 365 file, not just its text (GA)"
+      },
+      "summary": {
+        "ru": "Возможность вышла из беты (changelog от 11 декабря 2026): в приложениях, которые умеют сохранять файлы, Claude теперь может запросить полный файл Microsoft 365 (например, .xlsx или .pptx с форматированием и формулами), а не только извлечённый из него текст — развитие истории коннекторов для передачи файлов, начатой в бете 25 ноября.",
+        "en": "The capability left beta (changelog entry dated December 11, 2026): in apps that can save files, Claude can now request the full Microsoft 365 file (e.g. an .xlsx or .pptx with formatting and formulas intact), not just text extracted from it — building on the file-transfer connector story that started in beta on November 25."
+      },
+      "impact_score": 2,
+      "impact_reason": {
+        "ru": "Расширяет существующий коннектор, не меняя подход к использованию LLM; полезно для узкого круга сценариев с офисными файлами.",
+        "en": "Extends an existing connector without changing the approach to using LLMs; useful for a narrow set of office-file scenarios."
+      },
+      "source_url": "https://claude.com/changelog",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Claude получает полную Excel-таблицу с формулами из подключённого OneDrive, чтобы пересчитать и обновить её, а не просто прочитать значения ячеек как текст.",
+            "en": "Claude pulls the full Excel workbook with live formulas from a connected OneDrive to recalculate and update it, instead of just reading cell values as plain text."
+          },
+          "url": "https://claude.com/changelog"
+        }
+      ]
+    }
+  ],
+  "expert_content": []
+}

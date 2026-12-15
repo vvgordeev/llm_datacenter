@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T05:13:53Z",
+  "sources": [
+    {
+      "source": "anthropic blog (direct)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "доступен напрямую (единственный разрешённый в сети домен из моделей); на странице новостей новых пунктов нет с Dec 10"
+    },
+    {
+      "source": "claude.com/changelog (direct)",
+      "status": "ok",
+      "candidates": 3,
+      "note": "доступен напрямую; основной источник сегодняшних 3 новостей (Auto router, VS Code terminal output, MS365 full file GA)"
+    },
+    {
+      "source": "openai blog",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прокси 403 (host не в allowlist); WebSearch нашёл только уже известный GPT-6.3 Astra"
+    },
+    {
+      "source": "google/deepmind blog",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прокси 403; WebSearch — ничего нового в окне 36ч"
+    },
+    {
+      "source": "meta ai blog",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прокси 403; WebSearch нашёл кандидата (WhatsApp ban), но при проверке даты оказался пересказом политики января 2026 — отклонён как вводящий в заблуждение по дате"
+    },
+    {
+      "source": "xai news",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прокси 403; WebSearch — нет данных новее сентября 2026"
+    },
+    {
+      "source": "mistral news",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прокси 403; WebSearch — нет новостей за декабрь 2026"
+    },
+    {
+      "source": "deepseek news",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прокси 403; WebSearch подтверждает отсутствие релиза V4.2/V5 (только слухи — отклонены)"
+    },
+    {
+      "source": "HN algolia API",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прокси 403; WebSearch по site:news.ycombinator.com не дал результатов за декабрь 2026"
+    },
+    {
+      "source": "aggregators (smol.ai/TLDR/Willison linkblog)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прямой fetch прокси 403; WebSearch по архивам не нашёл выпуска за 13-15 декабря"
+    },
+    {
+      "source": "reddit/X/общий AI news поиск",
+      "status": "ok",
+      "candidates": 2,
+      "note": "широкий проход ('AI news December 15 2026' и др.) дал кандидатов OpenAI Skydive / Gemini Agent tab / ChatGPT Chat-Work merge — все 3 не подтвердились первоисточником при проверке (Skydive вообще не находится, остальные без точной даты/статуса) и были отклонены"
+    },
+    {
+      "source": "Simon Willison (simonwillisonblog-backup clone)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "клон репо доступен; записи с Dec 8 не дали новой LLM-тематики (dbshare.town не по теме; LLM-related blogmarks уже в seen_urls)"
+    },
+    {
+      "source": "Andrej Karpathy (YouTube RSS)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com прокси 403; WebSearch — свежее видео не нашлось (последнее индексируемое — июль 2026)"
+    },
+    {
+      "source": "Latent Space",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "latent.space прокси 403; WebSearch — индекс отстаёт, свежее найденное — 10 ноября"
+    },
+    {
+      "source": "AI Explained (YouTube RSS)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прокси 403; WebSearch — ничего новее апреля 2026"
+    },
+    {
+      "source": "Matt Wolfe (YouTube RSS)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прокси 403; WebSearch — ничего новее 9 октября"
+    },
+    {
+      "source": "Ethan Mollick / One Useful Thing",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прокси 403; WebSearch — последний подтверждённый пост 30 ноября, вне окна 7 дней"
+    },
+    {
+      "source": "Nate Herk (YouTube RSS)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прокси 403; WebSearch — ничего новее 11 ноября"
+    },
+    {
+      "source": "Matt Pocock (YouTube RSS)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прокси 403; WebSearch — ничего новее 20 ноября"
+    },
+    {
+      "source": "расширенный поиск экспертного контента (context engineering и т.п.)",
+      "status": "ok",
+      "candidates": 1,
+      "note": "codemyspec.com (11 дек, вне config/sources.yaml) выглядел подходящим, но хост заблокирован прокси — не удалось получить полный текст для нарративного конспекта, отклонён"
+    }
+  ],
+  "totals": {
+    "candidates": 11,
+    "published": 3,
+    "rejected": {
+      "неподтверждённая/неверная дата (Meta WhatsApp — на деле январь 2026)": 1,
+      "не найден первоисточник (OpenAI Skydive, Gemini Agent tab, ChatGPT merge)": 3,
+      "слухи без первоисточника (DeepSeek V4.2/V5)": 1,
+      "хост заблокирован — нет полного текста для конспекта (codemyspec.com context engineering)": 1,
+      "не по теме / давно известно (Simon Willison посты)": 2
+    }
+  },
+  "video_pipeline": {
+    "gemini": "not used — expert_content пуст, кандидатов видео нет",
+    "frames": "not used — yt-dlp/imageio-ffmpeg установлены через pip (ffmpeg уже был в PATH), но без видео-кандидата не применялось",
+    "youtube_access": "youtube.com (RSS и прямой доступ) заблокирован прокси сессии 403 для всех видео-экспертов; WebSearch как единственный канал discovery не нашёл материалов в окне 7 дней"
+  },
+  "degradation_note": "9 из 19 обойдённых источников (model-блоги кроме Anthropic, агрегаторы, HN API, все YouTube-каналы, Latent Space, oneusefulthing.org, codemyspec.com) вернули blocked (прокси 403, 'host не в allowlist сессии') — это ожидаемо для облачной песочницы (см. SKILL.md), не новая деградация: WebSearch как основной канал отработал и дал обсуждаемые кандидаты, но для сегодняшнего дня почти все найденные через WebSearch кандидаты не прошли проверку первоисточника (неверная дата, нет подтверждения, заблокирован хост для полного текста)."
+}
