@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: локальные LLM вроде Qwen прямо внутри Datasette (Datasette Advent, день 9) — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект видео · Simon Willison · 2026-12-09 · 07:32</span>
+      <span data-lang="en">Video digest · Simon Willison · 2026-12-09 · 07:32</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Локальные LLM вроде Qwen прямо внутри Datasette: анализ данных и приложения без интернета (Datasette Advent, день 9)</span>
+      <span data-lang="en">Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Datasette Advent Day 9)</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.youtube.com/watch?v=_cUd4W6HMXI" target="_blank" rel="noopener">
+        <span data-lang="ru">Смотреть видео ↗</span><span data-lang="en">Watch the video ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Девятый день адвент-календаря Datasette посвящён новому плагину <code>datasette-llama-server</code>, который запускает локальные модели на базе <code>llama.cpp</code> прямо внутри Datasette, без обращения к какому-либо облачному API <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=0">[00:00]</a>. Ролик — практичный разбор метода: как поднять локальный инференс одной командой и чем он реально полезен (и где у него есть границы) в связке с остальными инструментами серии — Datasette Agent и Datasette Apps.</span>
+      <span data-lang="en">Day nine of the Datasette Advent calendar covers a new <code>datasette-llama-server</code> plugin that runs local <code>llama.cpp</code>-based models directly inside Datasette, with no call out to any cloud API <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=0">[00:00]</a>. The video is a practical walkthrough of the method: how to spin up local inference with one command, and what it's actually good for — and where its limits are — alongside the series' other tools, Datasette Agent and Datasette Apps.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: один запуск через uvx, модель с Hugging Face</span><span data-lang="en">The method: one uvx run, a model pulled from Hugging Face</span></h2>
+    <p>
+      <span data-lang="ru">Уиллисон поднимает сервер одной командой через утилиту <code>uvx</code>, которая не требует предварительной установки всех зависимостей — она сама подтягивает нужное окружение на лету <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=20">[00:20]</a>. Дальше он устанавливает и квантует конкретную модель, загруженную с Hugging Face, прямо в процессе демонстрации <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=63">[01:03]</a>.</span>
+      <span data-lang="en">Willison brings the server up with one command via the <code>uvx</code> utility, which needs no prior install of all its dependencies — it pulls in the right environment on the fly <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=20">[00:20]</a>. He then installs and quantizes a specific model pulled from Hugging Face, live during the demo <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=63">[01:03]</a>.</span>
+    </p>
+
+    <h2><span data-lang="ru">Ограничения: маленькая модель против большой</span><span data-lang="en">Limits: a small model versus a large one</span></h2>
+    <p>
+      <span data-lang="ru">Ключевой тезис ролика — честное сравнение размеров. Небольшая модель (пример — Qwen 4B) способна выполнять простые SQL-запросы через Datasette Agent, но на объёмных данных начинает галлюцинировать <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=117">[01:57]</a>. Загрузив вместо неё крупную модель — Qwen 35B весом 58 ГБ — Уиллисон показывает, что она уже уверенно справляется со сложными аналитическими задачами: анализирует статистику скачиваний пакетов и даже генерирует готовое HTML/JS-приложение для визуализации данных через Datasette Apps <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=184">[03:04]</a> <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=235">[03:55]</a> <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=307">[05:07]</a>. Вывод, который он формулирует в конце: связка из локального сервера, Datasette Agent и Datasette Apps даёт возможность полноценно работать с чувствительными данными офлайн, не отправляя их ни в один облачный API — но только если хватает вычислительных ресурсов под большую модель <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=425">[07:05]</a>.</span>
+      <span data-lang="en">The video's core point is an honest comparison of model sizes. The small model (Qwen 4B in the example) can handle simple SQL queries through Datasette Agent, but starts hallucinating once the data gets large <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=117">[01:57]</a>. Switching to a large model instead — a 58GB Qwen 35B — Willison shows it confidently handling complex analytical tasks: analyzing package-download statistics and even generating a ready-to-use HTML/JS app for data visualization via Datasette Apps <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=184">[03:04]</a> <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=235">[03:55]</a> <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=307">[05:07]</a>. The conclusion he draws: the combination of a local server, Datasette Agent and Datasette Apps lets you work fully offline with sensitive data, without sending it to any cloud API — but only if you have the compute to run the large model <a class="ts" href="https://www.youtube.com/watch?v=_cUd4W6HMXI&t=425">[07:05]</a>.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по анализу видео через Gemini API (тезисы и таймкоды); кадры извлечь не удалось — в текущем облачном окружении egress-прокси блокирует потоковый доступ yt-dlp к YouTube (403 на туннель), несмотря на установленные через pip yt-dlp/imageio-ffmpeg. Статус — в run_log дня.</span>
+      <span data-lang="en">Digest built from a Gemini API video analysis (theses and timestamps); frame extraction failed — in this cloud environment the egress proxy blocks yt-dlp's streaming access to YouTube (403 on the tunnel), despite yt-dlp/imageio-ffmpeg being installed via pip. Status is recorded in the day's run_log.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

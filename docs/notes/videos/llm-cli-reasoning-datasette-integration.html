@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: LLM CLI — рассуждения модели, OpenAI-совместимые эндпоинты и интеграция с Datasette (Datasette Advent, день 7) — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект видео · Simon Willison · 2026-12-07 · 05:06</span>
+      <span data-lang="en">Video digest · Simon Willison · 2026-12-07 · 05:06</span>
+    </p>
+    <h1>
+      <span data-lang="ru">LLM CLI: рассуждения модели в терминале, свои OpenAI-совместимые эндпоинты и интеграция с Datasette (Datasette Advent, день 7)</span>
+      <span data-lang="en">The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.youtube.com/watch?v=Sseapp4W3yk" target="_blank" rel="noopener">
+        <span data-lang="ru">Смотреть видео ↗</span><span data-lang="en">Watch the video ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Седьмой день адвент-календаря Datasette посвящён собственному CLI-инструменту Уиллисона <code>llm</code> — командной утилите для работы с языковыми моделями из терминала, которая здесь показана со свежими возможностями <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=0">[00:00]</a>. Это не демонстрация одной новой фичи, а обзор того, как инструмент эволюционировал в сторону прозрачности рассуждений модели и гибкости в выборе, с каким именно API-эндпоинтом работать.</span>
+      <span data-lang="en">Day seven of the Datasette Advent calendar is about Willison's own <code>llm</code> command-line tool — a terminal utility for working with language models — shown here with its newest capabilities <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=0">[00:00]</a>. It isn't a demo of one single new feature so much as a tour of how the tool has evolved toward exposing the model's reasoning and toward flexibility about which API endpoint it actually talks to.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: видеть ход рассуждений, а не только финальный ответ</span><span data-lang="en">The method: seeing the reasoning trace, not just the final answer</span></h2>
+    <p>
+      <span data-lang="ru">Главное новшество — вывод трассы рассуждений (reasoning traces) прямо в терминале: Уиллисон устанавливает инструмент и показывает, как модель раскрывает промежуточные шаги размышления перед финальным ответом, а не только сам ответ <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=18">[00:18]</a>. Каждый такой запуск логируется, и лог вместе с результатом можно сохранить и опубликовать через GitHub Gist одной командой — удобно, когда нужно показать коллеге не просто ответ модели, а именно то, как она к нему пришла <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=70">[01:10]</a>.</span>
+      <span data-lang="en">The headline addition is printing reasoning traces right in the terminal: Willison installs the tool and shows how the model exposes its intermediate reasoning steps before the final answer, not just the answer itself <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=18">[00:18]</a>. Every such run gets logged, and the log together with the result can be saved and published via a GitHub Gist with one command — handy when you need to show a colleague not just the model's answer but exactly how it got there <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=70">[01:10]</a>.</span>
+    </p>
+
+    <h2><span data-lang="ru">Свои эндпоинты и связка с Datasette Agent</span><span data-lang="en">Custom endpoints and tying in with Datasette Agent</span></h2>
+    <p>
+      <span data-lang="ru">Дальше Уиллисон показывает, как направить <code>llm</code> на произвольный OpenAI-совместимый эндпоинт вместо официального API — например, на локально запущенный сервер или сервис стороннего провайдера <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=113">[01:53]</a>. Это делает инструмент узлом, через который можно единообразно обращаться к разным источникам моделей. В конце он связывает эту гибкость с Datasette Agent из более раннего ролика серии: тот же набор настроенных моделей, которые <code>llm</code> знает (в том числе локальные), становится доступен агенту внутри Datasette, а плагин для управления моделями в Datasette разворачивает тот же список прямо в интерфейсе браузера <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=232">[03:52]</a> <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=270">[04:30]</a>. Иными словами, <code>llm</code> выступает общим реестром моделей и для терминала, и для агента в браузере — настроил один раз, используешь в обоих местах.</span>
+      <span data-lang="en">Willison then shows how to point <code>llm</code> at an arbitrary OpenAI-compatible endpoint instead of the official API — for instance a locally running server or a third-party provider's service <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=113">[01:53]</a>. That turns the tool into a single point through which you can uniformly reach different model sources. At the end he ties this flexibility back to Datasette Agent from an earlier entry in the series: the same set of configured models that <code>llm</code> knows about (including local ones) becomes available to the agent inside Datasette, and a model-management plugin for Datasette surfaces that same list right in the browser UI <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=232">[03:52]</a> <a class="ts" href="https://www.youtube.com/watch?v=Sseapp4W3yk&t=270">[04:30]</a>. In other words, <code>llm</code> acts as a shared model registry for both the terminal and the in-browser agent — configure it once, use it in both places.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по анализу видео через Gemini API (тезисы и таймкоды); кадры извлечь не удалось — в текущем облачном окружении egress-прокси блокирует потоковый доступ yt-dlp к YouTube (403 на туннель), несмотря на установленные через pip yt-dlp/imageio-ffmpeg. Статус — в run_log дня.</span>
+      <span data-lang="en">Digest built from a Gemini API video analysis (theses and timestamps); frame extraction failed — in this cloud environment the egress proxy blocks yt-dlp's streaming access to YouTube (403 on the tunnel), despite yt-dlp/imageio-ffmpeg being installed via pip. Status is recorded in the day's run_log.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

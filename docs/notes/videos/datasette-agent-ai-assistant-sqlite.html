@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Datasette Agent — ИИ-ассистент для анализа данных в SQLite (Datasette Advent, день 5) — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект видео · Simon Willison · 2026-12-05 · 06:31</span>
+      <span data-lang="en">Video digest · Simon Willison · 2026-12-05 · 06:31</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Datasette Agent: ИИ-ассистент для анализа данных в SQLite прямо в интерфейсе (Datasette Advent, день 5)</span>
+      <span data-lang="en">Datasette Agent: an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.youtube.com/watch?v=K3cf-0cBg9A" target="_blank" rel="noopener">
+        <span data-lang="ru">Смотреть видео ↗</span><span data-lang="en">Watch the video ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Пятый день адвент-календаря Datasette представляет Datasette Agent — плагин, который добавляет в интерфейс SQLite-инструмента Уиллисона чат с ИИ-ассистентом поверх ваших собственных данных <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=0">[00:00]</a>. Идея простая: вместо того чтобы вручную писать SQL и собирать графики, человек описывает, что хочет увидеть, обычным языком, а агент сам формулирует запросы, строит диаграммы и карты и показывает результат тут же, в браузере.</span>
+      <span data-lang="en">Day five of the Datasette Advent calendar introduces Datasette Agent, a plugin that adds an AI-assistant chat on top of your own data directly in Willison's SQLite tool <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=0">[00:00]</a>. The idea is simple: instead of hand-writing SQL and assembling charts, you describe what you want to see in plain language, and the agent formulates the queries, builds the charts and maps, and shows the result right there in the browser.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: модель пишет SQL, человек видит результат</span><span data-lang="en">The method: the model writes SQL, the human sees the result</span></h2>
+    <p>
+      <span data-lang="ru">В демонстрации Уиллисон запускает агента на GPT-6-Luna и задаёт первый вопрос о составе таблиц в базе <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=21">[00:21]</a>. Агент не просто отвечает текстом — он показывает сами SQL-запросы, которые составил, и сразу же строит из результата график <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=86">[01:26]</a>. Дальше он берёт данные о солнечных и атомных электростанциях и строит по ним географическую карту <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=150">[02:30]</a>, а на датасете о скачиваниях пакетов не просто выводит цифры, а пытается объяснить словами аномалии и пробелы, которые видны в данных <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=228">[03:48]</a>. Инструмент работает не с одной моделью — поддерживаются разные провайдеры LLM, то есть агент — это слой поверх выбора конкретной модели, а не её замена.</span>
+      <span data-lang="en">In the demo, Willison runs the agent on GPT-6-Luna and asks it a first question about what tables the database contains <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=21">[00:21]</a>. The agent doesn't just answer in text — it shows the actual SQL queries it wrote and immediately turns the result into a chart <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=86">[01:26]</a>. Next it takes solar- and nuclear-power-plant data and plots it on a map <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=150">[02:30]</a>, and on a package-download dataset it doesn't just output numbers but tries to explain in words the anomalies and gaps visible in the data <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=228">[03:48]</a>. The tool isn't tied to one model — it supports several LLM providers, so the agent is a layer on top of whichever model you pick, not a replacement for picking one.</span>
+    </p>
+
+    <h2><span data-lang="ru">Аннотации и воспроизводимость разбора</span><span data-lang="en">Annotations and a reproducible trail of the analysis</span></h2>
+    <p>
+      <span data-lang="ru">Помимо генерации графиков, агент умеет добавлять и редактировать подписи-аннотации прямо на диаграмме через диалог — человек просто просит отметить конкретную точку или период <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=313">[05:13]</a>. А всю цепочку: историю чата, использованные SQL-запросы и построенные графики — можно экспортировать в Markdown и опубликовать через GitHub Gist одной командой <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=340">[05:40]</a>. Это превращает разовую сессию анализа в документ, который можно переслать коллеге или вернуться к нему позже и проверить, как именно агент пришёл к выводу.</span>
+      <span data-lang="en">Beyond generating charts, the agent can add and edit annotation labels directly on a chart through the conversation — you simply ask it to mark a specific point or period <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=313">[05:13]</a>. And the whole trail — the chat history, the SQL queries used, and the charts built — can be exported to Markdown and published via a GitHub Gist with one command <a class="ts" href="https://www.youtube.com/watch?v=K3cf-0cBg9A&t=340">[05:40]</a>. That turns a one-off analysis session into a document you can hand to a colleague or come back to later to check exactly how the agent reached its conclusion.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по анализу видео через Gemini API (тезисы и таймкоды); кадры извлечь не удалось — в текущем облачном окружении egress-прокси блокирует потоковый доступ yt-dlp к YouTube (403 на туннель), несмотря на установленные через pip yt-dlp/imageio-ffmpeg. Статус — в run_log дня.</span>
+      <span data-lang="en">Digest built from a Gemini API video analysis (theses and timestamps); frame extraction failed — in this cloud environment the egress proxy blocks yt-dlp's streaming access to YouTube (403 on the tunnel), despite yt-dlp/imageio-ffmpeg being installed via pip. Status is recorded in the day's run_log.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

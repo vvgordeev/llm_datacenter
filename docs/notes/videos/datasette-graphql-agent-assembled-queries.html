@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: GraphQL в Datasette и сборка запросов через Datasette Agent (Datasette Advent, день 11) — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект видео · Simon Willison · 2026-12-11 · 04:14</span>
+      <span data-lang="en">Video digest · Simon Willison · 2026-12-11 · 04:14</span>
+    </p>
+    <h1>
+      <span data-lang="ru">GraphQL-поддержка в Datasette и сборка запросов через Datasette Agent (Datasette Advent, день 11)</span>
+      <span data-lang="en">Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Datasette Advent Day 11)</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.youtube.com/watch?v=3t8vW4eu6eM" target="_blank" rel="noopener">
+        <span data-lang="ru">Смотреть видео ↗</span><span data-lang="en">Watch the video ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Одиннадцатый день адвент-календаря Datasette показывает плагин <code>datasette-graphql</code>, который автоматически разворачивает GraphQL-API поверх любой SQLite-базы, подключённой к Datasette <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=0">[00:00]</a>. Главная практическая выгода GraphQL здесь — не замена SQL, а возможность одним запросом эффективно собрать данные сразу из нескольких связанных таблиц, без нескольких отдельных обращений к REST-эндпоинтам.</span>
+      <span data-lang="en">Day eleven of the Datasette Advent calendar shows the <code>datasette-graphql</code> plugin, which automatically stands up a GraphQL API on top of any SQLite database connected to Datasette <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=0">[00:00]</a>. The practical payoff here isn't replacing SQL — it's being able to efficiently pull data from several related tables in a single query, instead of making several separate REST calls.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: агент как переводчик с естественного языка на GraphQL</span><span data-lang="en">The method: the agent as a translator from plain language to GraphQL</span></h2>
+    <p>
+      <span data-lang="ru">После демонстрации самого плагина в браузере <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=10">[00:10]</a> Уиллисон переходит к главному для этой серии сюжету: он подключает уже знакомый по предыдущим роликам Datasette Agent, на этот раз работающий на модели GPT-6.3-astra, и просит его сформулировать GraphQL-запрос на обычном языке — вместо того чтобы изучать схему и писать запрос руками <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=103">[01:43]</a>. Агент генерирует рабочий GraphQL-запрос по словесному описанию того, какие данные нужны <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=142">[02:22]</a>, и в конце Уиллисон проверяет получившийся запрос вручную — выполняет его через <code>curl</code> в терминале, чтобы убедиться, что сгенерированный агентом код действительно работает как обычный HTTP-вызов API, а не только внутри чат-интерфейса <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=227">[03:47]</a>.</span>
+      <span data-lang="en">After demonstrating the plugin itself in the browser <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=10">[00:10]</a>, Willison moves to the episode's main thread: he brings in the Datasette Agent familiar from earlier entries in the series, this time running on GPT-6.3-astra, and asks it to formulate a GraphQL query in plain language instead of studying the schema and writing the query by hand <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=103">[01:43]</a>. The agent generates a working GraphQL query from the verbal description of what data is needed <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=142">[02:22]</a>, and at the end Willison checks the resulting query by hand — running it via <code>curl</code> in the terminal to confirm the agent-generated query really works as a plain HTTP API call, not only inside the chat interface <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=227">[03:47]</a>.</span>
+    </p>
+
+    <p>
+      <span data-lang="ru">Подход показателен тем, что не требует слепого доверия к агенту: сгенерированный запрос — обычный текст GraphQL, который можно прочитать, проверить и выполнить независимо от чата, в котором он был создан <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=244">[04:04]</a>.</span>
+      <span data-lang="en">What's notable about the approach is that it doesn't require blind trust in the agent: the generated query is ordinary GraphQL text that can be read, checked, and run independently of the chat it was produced in <a class="ts" href="https://www.youtube.com/watch?v=3t8vW4eu6eM&t=244">[04:04]</a>.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по анализу видео через Gemini API (тезисы и таймкоды); кадры извлечь не удалось — в текущем облачном окружении egress-прокси блокирует потоковый доступ yt-dlp к YouTube (403 на туннель), несмотря на установленные через pip yt-dlp/imageio-ffmpeg. Статус — в run_log дня.</span>
+      <span data-lang="en">Digest built from a Gemini API video analysis (theses and timestamps); frame extraction failed — in this cloud environment the egress proxy blocks yt-dlp's streaming access to YouTube (403 on the tunnel), despite yt-dlp/imageio-ffmpeg being installed via pip. Status is recorded in the day's run_log.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

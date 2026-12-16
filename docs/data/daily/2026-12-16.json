@@ -1,0 +1,304 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T05:13:16Z",
+  "news": [
+    {
+      "id": "2026-12-16-claude-code-mcp-events",
+      "cluster_id": "anthropic-claude-code-mcp-events",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Claude Code научился реагировать на события от MCP-серверов (бета)",
+        "en": "Claude Code can now react to events from MCP servers (beta)"
+      },
+      "summary": {
+        "ru": "Anthropic выкатила в бету MCP events: Claude Code может подписаться на события от MCP-серверов, которые их поддерживают, и действовать по факту события (пример из changelog — завершение сборки), а не только по прямому запросу пользователя. Доступно на Pro/Max/Ultra (opt-in) в Claude Code v2.1.345+, нужна переменная окружения CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1; формат событий и деталей подписки — в документации.",
+        "en": "Anthropic shipped MCP events into beta: Claude Code can subscribe to events from MCP servers that support them and act when one arrives — the changelog's example is a build finishing — instead of only acting on a direct user request. Available opt-in on Pro/Max/Ultra in Claude Code v2.1.345+, requiring the CLAUDE_CODE_EXPERIMENTAL_MCP_EVENTS=1 environment variable; the event format and subscription details are in the docs."
+      },
+      "impact_score": 5,
+      "impact_reason": {
+        "ru": "Меняет модель взаимодействия агента с инструментами — от опроса по запросу к реакции на внешние события; это новый подход в рамках MCP, но пока узкий (опциональная бета, нужна ручная настройка окружения).",
+        "en": "Shifts the agent-tool interaction model from request-driven polling to reacting to external events — a new approach within MCP, though still narrow today (opt-in beta requiring manual environment setup)."
+      },
+      "source_url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "CI-пайплайн шлёт MCP-событие о завершении сборки — Claude Code реагирует сам, без того, чтобы разработчик спрашивал о статусе сборки вручную.",
+            "en": "A CI pipeline sends an MCP event when a build finishes — Claude Code reacts on its own, without the developer manually asking about the build's status."
+          },
+          "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-claude-desktop-ssh-sessions-ga",
+      "cluster_id": "anthropic-claude-desktop-ssh-ga",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "SSH-сессии в Claude Desktop вышли из беты — Claude Code можно запускать на удалённой машине из десктоп-интерфейса",
+        "en": "SSH sessions in Claude Desktop are now generally available — run Claude Code on a remote machine from the desktop UI"
+      },
+      "summary": {
+        "ru": "SSH-сессии во вкладке Code приложения Claude Desktop стали общедоступны: можно запустить Claude Code не на своём компьютере, а на удалённой машине (Linux, macOS или Windows), которой вы управляете — через селектор окружения и пункт «Add SSH connection». Доступно на Pro/Max/Ultra/Team/Enterprise. Вход и выполнение команд на удалённой машине идут от имени пользователя, поэтому Anthropic прямо предупреждает использовать функцию только с машинами, которым доверяете.",
+        "en": "SSH sessions in the Code tab of Claude Desktop have reached general availability: you can run Claude Code not on your own computer but on a remote machine you manage (Linux, macOS, or Windows), via the environment selector and an \"Add SSH connection\" option. Available on Pro/Max/Ultra/Team/Enterprise. Claude Code signs in to and runs commands on the remote machine using the user's own identity, so Anthropic explicitly warns the feature is meant only for machines you trust."
+      },
+      "impact_score": 4,
+      "impact_reason": {
+        "ru": "Удобная продуктовая обёртка над тем, что опытные пользователи и так делали вручную (CLI по SSH); расширяет аудиторию агентного кодинга на удалённых машинах, но пока с заметными проблемами стабильности по отзывам первых пользователей.",
+        "en": "A convenient productized wrapper around something power users already did by hand (CLI over SSH); it broadens the audience for agentic coding on remote machines, but early users report notable reliability issues."
+      },
+      "source_url": "https://claude.com/changelog/ssh-sessions-in-claude-desktop-are-generally-available",
+      "opinions": [
+        {
+          "author": "dev.classmethod.jp",
+          "stance": "positive",
+          "quote": {
+            "ru": "Протестировал функцию на EC2-инстансе: настройка оказалась проще, чем ожидалось, а инференс идёт в облаке Anthropic — на самой удалённой машине не нужно ставить CLI Claude Code, она только выполняет команды.",
+            "en": "Tested the feature on an EC2 instance: setup turned out easier than expected, and since inference runs in Anthropic's cloud, the remote machine itself doesn't need the Claude Code CLI installed — it only executes commands."
+          },
+          "url": "https://dev.classmethod.jp/articles/claude-code-ssh-sessions-instructions/"
+        },
+        {
+          "author": "GitHub Issues (anthropics/claude-code, через claudeissues.com)",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Несколько независимых баг-репортов описывают проблемы раннего бета-периода: сессии падают при простых запросах, клиент открывает десятки одновременных SSH-подключений и зависает на «Connecting…», а MCP-серверы, настроенные в десктоп-чате, не доступны в самой SSH-сессии.",
+            "en": "Several independent bug reports describe early-beta problems: sessions crash on simple prompts, the client opens dozens of simultaneous SSH connections and hangs on \"Connecting…\", and MCP servers configured in the desktop chat aren't available inside the SSH session itself."
+          },
+          "url": "https://claudeissues.com/issue/48530-bug-macos-desktop-client-ssh-remote-connection-floods-server-with-ssh-sessions-t"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Разработчик без сильного локального железа подключает Claude Desktop к арендованному EC2-инстансу и работает с Claude Code так же, как локально, не устанавливая на сервер ничего, кроме доступа по SSH.",
+            "en": "A developer without strong local hardware points Claude Desktop at a rented EC2 instance and works with Claude Code the same way as locally, without installing anything on the server beyond SSH access."
+          },
+          "url": "https://dev.classmethod.jp/articles/claude-code-ssh-sessions-instructions/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-claude-design-built-in",
+      "cluster_id": "anthropic-claude-design-integrated",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Claude Design стал частью самого Claude, отдельный сайт claude.ai/design закрыт",
+        "en": "Claude Design is now built into Claude itself, the standalone claude.ai/design site has closed"
+      },
+      "summary": {
+        "ru": "Инструмент дизайна Claude Design больше не отдельный продукт: дизайн можно начать из любого чата, из Claude Code или со страницы Artifacts — новый дизайн открывается на полноценном холсте, а работа над дизайном и обычный разговор происходят в одном месте. Отдельный сайт claude.ai/design закрыт с 14 декабря 2026 — переход на него теперь просто открывает Claude; старые проекты нужно перенести или скачать по инструкции в Help Center, иначе они будут удалены, а чаты и комментарии со старого сайта не переносятся вовсе. Доступно на Free/Pro/Max/Ultra/Team/Enterprise.",
+        "en": "Claude Design is no longer a separate product: you can start a design from any chat, from Claude Code, or from the Artifacts page — a new design opens on a full canvas, and design work and ordinary conversation happen in the same place. The standalone site at claude.ai/design closed as of December 14, 2026 — visiting it now just opens Claude; old projects must be moved or downloaded per the Help Center guide or they will be deleted, and chats and comments from the old site don't carry over at all. Available on Free/Pro/Max/Ultra/Team/Enterprise."
+      },
+      "impact_score": 4,
+      "impact_reason": {
+        "ru": "Консолидация существовавшего инструмента в основной продукт резко расширяет аудиторию (вплоть до бесплатного тарифа), меняя, как именно люди обращаются к дизайн-функции — но сама функция генерации дизайна не новая.",
+        "en": "Folding an existing tool into the main product sharply broadens its audience (down to the free tier) and changes how people reach the design feature — but the underlying design-generation capability itself isn't new."
+      },
+      "source_url": "https://claude.com/changelog/claude-design-built-into-claude",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Пользователь, который уже обсуждает продуктовую идею в обычном чате с Claude, без переключения на другой сайт просит сделать по ней дизайн-вайрфрейм — и получает его на холсте прямо в том же разговоре.",
+            "en": "A user already discussing a product idea in an ordinary Claude chat asks, without switching to another site, for a design wireframe of it — and gets one on a canvas right in the same conversation."
+          },
+          "url": "https://claude.com/changelog/claude-design-built-into-claude"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-claude-design-slides-desktop-3p-ga",
+      "cluster_id": "anthropic-claude-design-integrated",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Design и Slides стали общедоступны в Claude Desktop на сторонних (3P) развёртываниях",
+        "en": "Design and Slides reach general availability in Claude Desktop on third-party (3P) deployments"
+      },
+      "summary": {
+        "ru": "Продолжение истории интеграции Claude Design: функции Design и Slides вышли из беты для Claude Desktop на 3P-развёртываниях (сторонняя инфраструктура, настраиваемая организацией). Включает администратор через Organization settings → Desktop 3P → Capabilities в Enterprise Admin Console — отдельно Artifacts, затем Design и/или Slides. Claude может использовать «дизайн-систему» — папку с цветами, типографикой, логотипами и правилами бренда организации; админ распространяет такую систему как плагин на всю организацию, либо пользователь добавляет свою в Settings → Design systems.",
+        "en": "A continuation of the Claude Design integration story: the Design and Slides features left beta for Claude Desktop on 3P deployments (third-party infrastructure an organization configures). An admin enables it via Organization settings → Desktop 3P → Capabilities in the Enterprise Admin Console — Artifacts first, then Design and/or Slides. Claude can draw on a \"design system\" — a folder with the organization's brand colors, typography, logos, and rules; an admin can distribute such a system to the whole org as a plugin, or a user can add their own under Settings → Design systems."
+      },
+      "impact_score": 3,
+      "impact_reason": {
+        "ru": "Расширяет ту же консолидированную функцию на корпоративный 3P-контур с управлением брендом на уровне организации — заметно для enterprise-клиентов, но не меняет сам подход к использованию LLM.",
+        "en": "Extends the same consolidated feature to the enterprise 3P footprint with org-level brand control — notable for enterprise customers, but doesn't change the underlying approach to using LLMs."
+      },
+      "source_url": "https://claude.com/changelog/design-and-slides-desktop-3p-generally-available",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Admin распространяет на всю организацию плагин с официальной дизайн-системой бренда, чтобы любой сгенерированный Claude слайд или вайрфрейм автоматически выдерживал фирменный стиль.",
+            "en": "An admin distributes a plugin with the brand's official design system org-wide, so any slide or wireframe Claude generates automatically matches the house style."
+          },
+          "url": "https://claude.com/changelog/design-and-slides-desktop-3p-generally-available"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-claude-salesforce-plugin-ga",
+      "cluster_id": "anthropic-salesforce-claude-ga",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Salesforce в Claude стал общедоступен — плагин с навыками для продаж, маркетинга, Revenue Cloud и B2B Commerce",
+        "en": "Salesforce in Claude reaches general availability — a plugin with skills for sales, marketing, Revenue Cloud, and B2B Commerce"
+      },
+      "summary": {
+        "ru": "Плагин Salesforce в Claude вышел из пилота в GA: включает продажные навыки, созданные самой Salesforce, плюс новые навыки для Marketing, Revenue Cloud и B2B Commerce. Из Claude можно исследовать аккаунты, готовиться к звонкам, просматривать пайплайн и обновлять записи Salesforce. Администратор подключает Salesforce на уровне организации, затем каждый пользователь добавляет плагин через Customize → Plugins и входит своим аккаунтом Salesforce; доступ к данным идёт строго в рамках уже существующих прав пользователя в Salesforce. Доступно на Team и Enterprise.",
+        "en": "The Salesforce plugin for Claude has left pilot and reached GA: it includes the sales skills Salesforce built, plus new skills for Marketing, Revenue Cloud, and B2B Commerce. From Claude you can research accounts, prep for calls, review your pipeline, and update Salesforce records. An admin connects Salesforce at the org level, then each user adds the plugin via Customize → Plugins and signs in with their own Salesforce account; data access stays strictly within that user's existing Salesforce permissions. Available on Team and Enterprise."
+      },
+      "impact_score": 3,
+      "impact_reason": {
+        "ru": "Углубляет интеграцию с конкретной вертикалью (продажи/CRM) и расширяет её на новые отделы — полезно для соответствующих команд, но это развитие существующей экосистемы плагинов, а не новый подход к LLM в целом.",
+        "en": "Deepens integration with a specific vertical (sales/CRM) and extends it to new departments — useful for those teams, but it's growth of the existing plugin ecosystem rather than a new approach to LLM use in general."
+      },
+      "source_url": "https://claude.com/changelog/salesforce-in-claude-is-generally-available",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Продавец перед звонком клиенту просит Claude собрать сводку по аккаунту из Salesforce и сразу же обновить статус сделки в CRM по итогам разговора — не переключаясь в саму Salesforce.",
+            "en": "A salesperson, before a client call, asks Claude to pull an account summary from Salesforce and then update the deal's status in the CRM right after the call — without switching over to Salesforce itself."
+          },
+          "url": "https://claude.com/changelog/salesforce-in-claude-is-generally-available"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-claude-plugins-api-ga",
+      "cluster_id": "anthropic-plugins-api-ga",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Plugins API стал общедоступен — Enterprise-админы могут управлять плагинами из своих CI/CD-пайплайнов",
+        "en": "Plugins API reaches general availability — Enterprise admins can manage plugins from their own CI/CD pipelines"
+      },
+      "summary": {
+        "ru": "Plugins API вышел в GA: администраторы Claude Enterprise могут управлять плагинами своей организации из собственных инструментов и релизных пайплайнов, а не только через интерфейс Claude — смотреть список плагинов, публиковать новые версии, выбирать, какую версию получают участники, настраивать доступ и скачивать файлы версии для проверки. Чтобы начать, владелец организации создаёт Enterprise Admin API key в Organization settings → API с правами read:plugins и/или write:plugins.",
+        "en": "The Plugins API has reached GA: Claude Enterprise admins can manage their organization's plugins from their own tools and release pipelines instead of only through the Claude interface — listing plugins, publishing new versions, choosing which version members get, setting access, and downloading a version's files to review. To start, the organization's primary owner creates an Enterprise Admin API key under Organization settings → API with read:plugins and/or write:plugins scopes."
+      },
+      "impact_score": 3,
+      "impact_reason": {
+        "ru": "Инфраструктурная возможность для enterprise-разработчиков автоматизировать управление плагинами — полезно для встраивания в существующие DevOps-процессы, но затрагивает узкую аудиторию и не меняет сам подход к использованию модели.",
+        "en": "An infrastructure capability for enterprise developers to automate plugin management — useful for embedding into existing DevOps workflows, but it reaches a narrow audience and doesn't change the approach to using the model itself."
+      },
+      "source_url": "https://claude.com/changelog/plugins-api-is-generally-available",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Релизный пайплайн компании публикует новую версию внутреннего плагина через API, а при обнаружении проблем автоматически переключает сотрудников обратно на предыдущую версию.",
+            "en": "A company's release pipeline publishes a new version of an internal plugin through the API, and if problems turn up, automatically switches members back to the version they used before."
+          },
+          "url": "https://claude.com/changelog/plugins-api-is-generally-available"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-16-claude-code-voice-web-team",
+      "cluster_id": "anthropic-claude-code-voice",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Голосовые разговоры в Claude Code расширены на веб и тариф Team",
+        "en": "Voice conversations in Claude Code expand to web and the Team plan"
+      },
+      "summary": {
+        "ru": "Голосовой режим в Claude Code (бета, впервые запущенный весной 2026 как push-to-talk для части пользователей) теперь доступен в веб- и десктоп-версии Claude Code, в облачных и локальных сессиях, и распространён на тариф Team в дополнение к Pro/Max/Ultra. Запуск — через пункт «Talk to Claude» в сессии; Claude отвечает голосом, выполняя запросы и отчитываясь о результате.",
+        "en": "Voice mode in Claude Code (a beta that first launched in spring 2026 as push-to-talk for a subset of users) is now available in the web and desktop versions of Claude Code, in both cloud and local sessions, and has been extended to the Team plan alongside Pro/Max/Ultra. You start it via \"Talk to Claude\" in a session; Claude responds by voice while carrying out requests and reporting back."
+      },
+      "impact_score": 2,
+      "impact_reason": {
+        "ru": "Расширение поверхности и тарифов для уже существующей с весны 2026 функции, не новая возможность и не новый подход к использованию LLM.",
+        "en": "A surface- and plan-tier expansion of a feature that has existed since spring 2026, not a new capability or a new approach to using LLMs."
+      },
+      "source_url": "https://claude.com/changelog/voice-conversations-in-claude-code",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Разработчик на тарифе Team, читая код в веб-версии Claude Code, голосом формулирует правки вместо набора текста, оставляя руки свободными для просмотра диффа.",
+            "en": "A developer on a Team plan, reading code in the web version of Claude Code, voices their edit instructions instead of typing, leaving their hands free to scan the diff."
+          },
+          "url": "https://claude.com/changelog/voice-conversations-in-claude-code"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-16-video-datasette-agent-ai-assistant-sqlite",
+      "type": "video",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "Datasette Agent: ИИ-ассистент для анализа данных в SQLite (Datasette Advent, день 5)",
+        "en": "Datasette Agent: an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)"
+      },
+      "url": "https://www.youtube.com/watch?v=K3cf-0cBg9A",
+      "summary": {
+        "ru": "Плагин добавляет в Datasette чат с ИИ-ассистентом: агент сам пишет SQL по вопросам на естественном языке, строит графики и карты, умеет добавлять аннотации к диаграммам и экспортировать весь ход анализа (чат + запросы + графики) в Markdown через GitHub Gist. Работает с разными провайдерами моделей.",
+        "en": "The plugin adds an AI-assistant chat to Datasette: the agent writes SQL from natural-language questions, builds charts and maps, can add annotations to charts, and exports the whole analysis trail (chat + queries + charts) to Markdown via a GitHub Gist. Works with several model providers."
+      },
+      "note_page": "notes/videos/datasette-agent-ai-assistant-sqlite.html"
+    },
+    {
+      "id": "2026-12-16-video-llm-cli-reasoning-datasette-integration",
+      "type": "video",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "LLM CLI: рассуждения модели в терминале, свои OpenAI-совместимые эндпоинты и интеграция с Datasette (Datasette Advent, день 7)",
+        "en": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)"
+      },
+      "url": "https://www.youtube.com/watch?v=Sseapp4W3yk",
+      "summary": {
+        "ru": "Обзор нового в CLI-инструменте llm: вывод трассы рассуждений модели прямо в терминале, логирование и публикация сессий через GitHub Gist, подключение произвольных OpenAI-совместимых эндпоинтов (включая локальные) и общий реестр моделей с Datasette Agent.",
+        "en": "A tour of what's new in the llm CLI tool: printing the model's reasoning trace right in the terminal, logging and publishing sessions via GitHub Gist, pointing it at arbitrary OpenAI-compatible endpoints (including local ones), and a shared model registry with Datasette Agent."
+      },
+      "note_page": "notes/videos/llm-cli-reasoning-datasette-integration.html"
+    },
+    {
+      "id": "2026-12-16-video-local-llms-qwen-inside-datasette",
+      "type": "video",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "Локальные LLM вроде Qwen прямо внутри Datasette: анализ данных и приложения без интернета (Datasette Advent, день 9)",
+        "en": "Running local LLMs like Qwen inside Datasette to analyze data and build custom apps (Datasette Advent Day 9)"
+      },
+      "url": "https://www.youtube.com/watch?v=_cUd4W6HMXI",
+      "summary": {
+        "ru": "Новый плагин datasette-llama-server запускает локальные модели на llama.cpp прямо внутри Datasette. Маленькая модель (Qwen 4B) справляется с простыми SQL-запросами, но галлюцинирует на больших данных; крупная (Qwen 35B, 58 ГБ) уверенно анализирует данные и даже генерирует HTML/JS-приложение — но ценой требований к железу.",
+        "en": "A new datasette-llama-server plugin runs local llama.cpp-based models directly inside Datasette. A small model (Qwen 4B) handles simple SQL queries but hallucinates on large data; a large one (Qwen 35B, 58GB) confidently analyzes data and even generates an HTML/JS app — at the cost of hardware requirements."
+      },
+      "note_page": "notes/videos/local-llms-qwen-inside-datasette.html"
+    },
+    {
+      "id": "2026-12-16-video-datasette-graphql-agent-assembled-queries",
+      "type": "video",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "GraphQL-поддержка в Datasette и сборка запросов через Datasette Agent (Datasette Advent, день 11)",
+        "en": "Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Datasette Advent Day 11)"
+      },
+      "url": "https://www.youtube.com/watch?v=3t8vW4eu6eM",
+      "summary": {
+        "ru": "Плагин datasette-graphql разворачивает GraphQL-API поверх SQLite-базы. Datasette Agent на GPT-6.3-astra формулирует рабочий GraphQL-запрос по словесному описанию — и Уиллисон тут же проверяет его вручную через curl, не полагаясь на чат как единственное доказательство.",
+        "en": "The datasette-graphql plugin stands up a GraphQL API on top of a SQLite database. Datasette Agent, running on GPT-6.3-astra, formulates a working GraphQL query from a plain-language description — and Willison immediately verifies it by hand with curl, rather than trusting the chat as the only proof."
+      },
+      "note_page": "notes/videos/datasette-graphql-agent-assembled-queries.html"
+    }
+  ]
+}
