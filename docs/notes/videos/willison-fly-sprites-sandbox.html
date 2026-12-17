@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: песочница Fly Sprites для Datasette Agent — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект видео · Simon Willison · 2026-12-15 · 03:49</span>
+      <span data-lang="en">Video digest · Simon Willison · 2026-12-15 · 03:49</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Fly Sprites как песочница для выполнения кода в Datasette Agent (Advent, день 15)</span>
+      <span data-lang="en">Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.youtube.com/watch?v=qYDOK5alwy8" target="_blank" rel="noopener">
+        <span data-lang="ru">Смотреть видео ↗</span><span data-lang="en">Watch the video ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Пятнадцатый день адвент-календаря Datasette выходит в день релиза Fly Sprites 2.0 — обновлённой версии песочниц для выполнения кода от Fly.io <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=0">[00:00]</a>. Саймон Уиллисон показывает новый плагин <code>datasette-agent-sandbox-sprites</code> — первый бэкенд для задуманной им общей абстракции <code>datasette-agent-sandbox</code>, которая должна дать Datasette Agent возможность выполнять произвольный код, а не только SQL-запросы.</span>
+      <span data-lang="en">Day fifteen of the Datasette Advent calendar lands on the release day of Fly Sprites 2.0 — Fly.io's upgraded code-execution sandbox product <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=0">[00:00]</a>. Simon Willison demos the new <code>datasette-agent-sandbox-sprites</code> plugin — the first backend for his planned general <code>datasette-agent-sandbox</code> abstraction, meant to let Datasette Agent run arbitrary code instead of being limited to SQL queries.</span>
+    </p>
+
+    <h2><span data-lang="ru">Зачем песочница, если уже есть SQL</span><span data-lang="en">Why a sandbox when SQL already works</span></h2>
+    <p>
+      <span data-lang="ru">Повод для плагина — задачи, которые SQL-запросами не решить: импорт произвольных данных из интернета и их очистка перед загрузкой в SQLite. Агент внутри чата запускает Datasette вместе с плагином <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=16">[00:16]</a>, и как только пользователь просит что-то, выходящее за пределы базы данных — например, скачать внешний Atom-фид, — агент поднимает изолированную песочницу Fly Sprite, выполняет в ней код на Python, а результат превращает в новую таблицу SQLite <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=29">[00:29]</a>.</span>
+      <span data-lang="en">The plugin's reason to exist is tasks SQL can't do: importing arbitrary data from the internet and cleaning it up before loading it into SQLite. The agent inside the chat spins up Datasette together with the plugin <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=16">[00:16]</a>, and as soon as the user asks for something outside the database — say, fetching an external Atom feed — the agent boots an isolated Fly Sprite sandbox, runs Python code inside it, and turns the result into a new SQLite table <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=29">[00:29]</a>.</span>
+    </p>
+
+    <h2><span data-lang="ru">Безопасность через явное подтверждение сети</span><span data-lang="en">Safety through explicit network confirmation</span></h2>
+    <p>
+      <span data-lang="ru">Ключевой момент метода — сеть по умолчанию закрыта. Когда коду в песочнице нужен доступ в интернет, агент не делает это молча: он запрашивает у пользователя подтверждение на конкретный хост, и только после явного согласия код получает временный доступ к этому хосту и ни к какому другому <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=29">[00:29]</a>. Это тот же принцип наименьших привилегий, что и в MCP-коннекторах, но применённый не к вызову инструмента, а к сетевому доступу внутри среды выполнения произвольного кода.</span>
+      <span data-lang="en">The method's key safety point is that the network is closed by default. When code inside the sandbox needs internet access, the agent doesn't just do it silently: it asks the user to confirm access to that specific host, and only after explicit approval does the code get temporary access to that one host and no other <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=29">[00:29]</a>. It's the same least-privilege principle used for MCP tool connectors, but applied to network access inside an arbitrary-code execution environment rather than to a single tool call.</span>
+    </p>
+
+    <h2><span data-lang="ru">От импорта к очистке существующих данных</span><span data-lang="en">From importing data to cleaning data you already have</span></h2>
+    <p>
+      <span data-lang="ru">После того как новая база смонтирована обратно в Datasette <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=84">[01:24]</a>, Уиллисон показывает панель активных песочниц на стороне Fly.io — каждая сессия агента получает собственный изолированный инстанс, который можно увидеть и остановить напрямую в дашборде Fly <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=135">[02:15]</a>. Второй сценарий — не импорт, а очистка: существующая таблица с «грязными» данными наблюдений отправляется в песочницу, где Python-код агента приводит значения к единому формату и возвращает исправленную таблицу обратно <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=159">[02:39]</a>.</span>
+      <span data-lang="en">Once the new database is mounted back into Datasette <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=84">[01:24]</a>, Willison shows the active-sandboxes panel on Fly.io's side — each agent session gets its own isolated instance, visible and stoppable directly from the Fly dashboard <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=135">[02:15]</a>. The second scenario isn't an import but a cleanup: an existing table of messy observation data gets sent into the sandbox, where the agent's Python code normalizes the values and hands back a corrected table <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=159">[02:39]</a>.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда это применимо и чего в демо ещё нет</span><span data-lang="en">When this applies, and what the demo doesn't cover yet</span></h2>
+    <p>
+      <span data-lang="ru">Подход годится там, где данные нужно получить или почистить способом, не выражаемым SQL-запросом — произвольный парсинг, обращение к внешним API, нестандартные трансформации. Но это демонстрация свежего, первого бэкенда задуманной абстракции, а не завершённый продукт <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=212">[03:32]</a>: Уиллисон прямо говорит, что <code>datasette-agent-sandbox-sprites</code> — лишь первая реализация общего интерфейса песочниц, который должен в будущем поддерживать и другие бэкенды, помимо Fly Sprites. Видео не разбирает стоимость самих песочниц Fly при постоянном использовании и не показывает поведение при параллельных сессиях нескольких пользователей.</span>
+      <span data-lang="en">The approach fits cases where data needs to be fetched or cleaned in a way SQL can't express — arbitrary parsing, calls to external APIs, nonstandard transformations. But this is a demo of a brand-new, first-of-its-kind backend for a planned abstraction, not a finished product <a class="ts" href="https://www.youtube.com/watch?v=qYDOK5alwy8&t=212">[03:32]</a>: Willison says outright that <code>datasette-agent-sandbox-sprites</code> is just the first implementation of a general sandbox interface meant to eventually support backends beyond Fly Sprites too. The video doesn't go into the cost of running Fly sandboxes continuously, or how the setup behaves with multiple concurrent user sessions.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по анализу видео через Gemini API (тезисы и таймкоды); кадры извлечь не удалось — в текущем облачном окружении egress-прокси блокирует потоковый доступ yt-dlp к YouTube (403 на туннель), несмотря на установленные через pip yt-dlp/imageio-ffmpeg. Статус — в run_log дня.</span>
+      <span data-lang="en">Digest built from a Gemini API video analysis (theses and timestamps); frame extraction failed — in this cloud environment the egress proxy blocks yt-dlp's streaming access to YouTube (403 on the tunnel), despite yt-dlp/imageio-ffmpeg being installed via pip. Status is recorded in the day's run_log.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

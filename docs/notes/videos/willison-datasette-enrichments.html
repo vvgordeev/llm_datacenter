@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Datasette Enrichments и агент как генератор правил — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект видео · Simon Willison · 2026-12-16 · 03:47</span>
+      <span data-lang="en">Video digest · Simon Willison · 2026-12-16 · 03:47</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Datasette Enrichments: агент пишет регулярки, пока вы обогащаете таблицу (Advent, день 16)</span>
+      <span data-lang="en">Datasette Enrichments (Datasette Advent Day 16)</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.youtube.com/watch?v=WpLscCvXOCg" target="_blank" rel="noopener">
+        <span data-lang="ru">Смотреть видео ↗</span><span data-lang="en">Watch the video ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Шестнадцатый день адвент-календаря Datasette посвящён Enrichments — механизму обогащения существующих таблиц данными из плагинов: геокодирование адресов, разрешение внешних ключей, применение регулярных выражений к текстовым колонкам <a class="ts" href="https://www.youtube.com/watch?v=WpLscCvXOCg&t=0">[00:00]</a>. Это не новая для Datasette концепция, но в этом выпуске Саймон Уиллисон показывает, как Enrichments срастается с Datasette Agent — и часть ручной настройки, которая раньше требовала регулярных выражений или знания схемы, теперь делает сам агент по запросу на естественном языке.</span>
+      <span data-lang="en">Day sixteen of the Datasette Advent calendar covers Enrichments — a mechanism for augmenting existing tables with data from plugins: geocoding addresses, resolving foreign keys, applying regular expressions to text columns <a class="ts" href="https://www.youtube.com/watch?v=WpLscCvXOCg&t=0">[00:00]</a>. This isn't a new concept for Datasette, but in this episode Simon Willison shows how Enrichments now plugs into Datasette Agent — so part of the manual setup that used to require writing a regex or knowing the schema by hand is now done by the agent from a plain-language request.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: один стандартный интерфейс для любого плагина-обогащения</span><span data-lang="en">The method: one standard interface for any enrichment plugin</span></h2>
+    <p>
+      <span data-lang="ru">Все enrichment-плагины работают через общий интерфейс Datasette: пользователь выбирает колонку и тип обогащения, запуск идёт как фоновая задача с прогресс-баром и логом ошибок — так что долгое геокодирование тысяч строк не блокирует интерфейс и видно, какие строки не обработались и почему. Первый пример в видео — разрешение внешних ключей в таблице заказов: колонка с числовым ID товара превращается в колонку с читаемым названием из связанной таблицы одним действием из интерфейса, без написания SQL JOIN вручную <a class="ts" href="https://www.youtube.com/watch?v=WpLscCvXOCg&t=33">[00:33]</a>.</span>
+      <span data-lang="en">Every enrichment plugin runs through Datasette's shared interface: the user picks a column and an enrichment type, and the run happens as a background job with a progress bar and an error log — so geocoding thousands of rows doesn't block the UI, and you can see which rows failed and why. The first example in the video is resolving foreign keys in an orders table: a column holding a numeric product ID becomes a column with the readable name from the related table, done with one action in the UI instead of hand-writing a SQL JOIN <a class="ts" href="https://www.youtube.com/watch?v=WpLscCvXOCg&t=33">[00:33]</a>.</span>
+    </p>
+
+    <h2><span data-lang="ru">Агент как автор регулярного выражения</span><span data-lang="en">The agent as the author of the regular expression</span></h2>
+    <p>
+      <span data-lang="ru">Самая значимая демонстрация — обогащение регулярным выражением, где само выражение не пишет человек. Пользователь описывает в чате с Datasette Agent, что нужно извлечь из текстовой колонки (например, код региона из строки адреса), и агент формулирует рабочее регулярное выражение сам, проверяя его на образце строк из таблицы, прежде чем применить ко всей колонке <a class="ts" href="https://www.youtube.com/watch?v=WpLscCvXOCg&t=97">[01:37]</a>. Это смещает enrichment-плагин с «инструмента для тех, кто знает regex» на инструмент, которым можно пользоваться, просто описав результат.</span>
+      <span data-lang="en">The most significant demo is the regular-expression enrichment, where a human doesn't write the expression. The user describes in a chat with Datasette Agent what to extract from a text column (say, a region code from an address string), and the agent formulates a working regular expression itself, testing it against a sample of rows from the table before applying it to the whole column <a class="ts" href="https://www.youtube.com/watch?v=WpLscCvXOCg&t=97">[01:37]</a>. That shifts the enrichment plugin from "a tool for people who already know regex" to a tool you can use by just describing the desired outcome.</span>
+    </p>
+
+    <h2><span data-lang="ru">Геокодирование и наглядная проверка результата на карте</span><span data-lang="en">Geocoding, and checking the result visually on a map</span></h2>
+    <p>
+      <span data-lang="ru">Второй крупный пример — геокодирование адресов через сервис OpenCage: колонка с текстовым адресом превращается в колонки широты и долготы тем же единым механизмом enrichment <a class="ts" href="https://www.youtube.com/watch?v=WpLscCvXOCg&t=164">[02:44]</a>. Результат сразу проверяется не по сырым числам, а визуально — Уиллисон показывает полученные координаты на карте прямо в Datasette, что позволяет на глаз заметить выбросы или неверно распознанные адреса до того, как таблица уйдёт дальше по пайплайну <a class="ts" href="https://www.youtube.com/watch?v=WpLscCvXOCg&t=190">[03:10]</a>.</span>
+      <span data-lang="en">The second major example is geocoding addresses through the OpenCage service: a text address column turns into latitude and longitude columns through the same shared enrichment mechanism <a class="ts" href="https://www.youtube.com/watch?v=WpLscCvXOCg&t=164">[02:44]</a>. The result is checked visually rather than as raw numbers — Willison plots the resulting coordinates on a map right inside Datasette, which makes it easy to spot outliers or misparsed addresses before the table moves further down the pipeline <a class="ts" href="https://www.youtube.com/watch?v=WpLscCvXOCg&t=190">[03:10]</a>.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда это применимо и чего в демо не было</span><span data-lang="en">When this applies, and what the demo skipped</span></h2>
+    <p>
+      <span data-lang="ru">Подход годится там, где данные в целом структурированы, но нуждаются в точечном дополнении — связке по ключу, геопривязке, извлечении подстроки — и где правило обогащения проще описать словами, чем закодировать вручную. Ограничение, которое видео не разбирает: агент проверяет сгенерированное регулярное выражение лишь на образце строк, а не на всей колонке, так что перед массовым запуском на тысячах строк стоит явно просмотреть лог ошибок после первого прохода, а не доверять превью целиком <a class="ts" href="https://www.youtube.com/watch?v=WpLscCvXOCg&t=213">[03:33]</a>. Видео также не касается того, как enrichment ведёт себя с колонками на не-английском тексте или с адресами без строгой структуры.</span>
+      <span data-lang="en">The approach fits cases where data is already roughly structured but needs a targeted addition — a key lookup, a geolocation, a substring pull — and where the enrichment rule is easier to describe in words than to hand-code. One limitation the video doesn't dig into: the agent only validates its generated regular expression against a sample of rows, not the whole column, so before running it across thousands of rows it's worth explicitly checking the error log after the first pass rather than trusting the preview alone <a class="ts" href="https://www.youtube.com/watch?v=WpLscCvXOCg&t=213">[03:33]</a>. The video also doesn't cover how the enrichment behaves on non-English text columns or loosely structured addresses.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по анализу видео через Gemini API (тезисы и таймкоды); кадры извлечь не удалось — в текущем облачном окружении egress-прокси блокирует потоковый доступ yt-dlp к YouTube (403 на туннель), несмотря на установленные через pip yt-dlp/imageio-ffmpeg. Статус — в run_log дня.</span>
+      <span data-lang="en">Digest built from a Gemini API video analysis (theses and timestamps); frame extraction failed — in this cloud environment the egress proxy blocks yt-dlp's streaming access to YouTube (403 on the tunnel), despite yt-dlp/imageio-ffmpeg being installed via pip. Status is recorded in the day's run_log.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

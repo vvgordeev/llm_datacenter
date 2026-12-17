@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T05:40:00Z",
+  "sources": [
+    {
+      "source": "anthropic.com/news (direct)",
+      "status": "ok",
+      "candidates": 3,
+      "note": "доступен напрямую; 3 пункта за Dec 15-17 (модель-хардвер-стандарт с Arm — опубликован; разрушение вербовочной схемы РФ и policy-принципы независимых оценщиков — Security/Policy, не продуктовые, отклонены как и в прошлых прогонах)"
+    },
+    {
+      "source": "claude.com/changelog (direct)",
+      "status": "ok",
+      "candidates": 8,
+      "note": "доступен напрямую; 8 записей за Dec 16. Опубликована 1 (MCP tunnels GA) как наиболее значимая новая история. Отклонены как слишком узкие/косметические: Sign in to plugins (бета), Rust SDK для API (новый язык SDK, но узкое dev-only улучшение), OpenTelemetry GA (admin/observability), Claude for PowerPoint parallel slides, Security center for M365, Claude for Word redlines list, send/save files with managed MCP servers (продолжение уже покрытого 2026-12-15 сюжета про file transfer, но само по себе не тянет на отдельную историю сегодня)"
+    },
+    {
+      "source": "openai.com/news (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "DNS/прокси блок (getaddrinfo ENOTFOUND); WebSearch x2 — самое свежее подтверждённое из release notes от 4 декабря (Composer predictions GA), декабрьских событий после этого не нашлось"
+    },
+    {
+      "source": "blog.google/technology/google-deepmind (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "DNS/прокси блок; WebSearch — Gemini agent для бизнеса (9 дек) и Gemini for Home (15 дек) найдены, но это consumer-rollout расширения географии/аудитории, не новая функция/подход — отклонены по критерию значимости"
+    },
+    {
+      "source": "ai.meta.com/blog (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "DNS/прокси блок; WebSearch — ничего декабрьского, Llama давно вытеснена закрытой Muse Spark (апрель 2026), подтверждений новых релизов нет"
+    },
+    {
+      "source": "x.ai/news (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "DNS/прокси блок; WebSearch — последнее подтверждённое (Grok 4.7) от октября 2026, декабрьских анонсов не нашлось"
+    },
+    {
+      "source": "mistral.ai/news (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "DNS/прокси блок; WebSearch — декабрьских анонсов не нашлось, самое свежее подтверждённое — майское (Medium 3.5)"
+    },
+    {
+      "source": "api-docs.deepseek.com/news (direct)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "DNS/прокси блок на прямой fetch; WebSearch нашёл и подтвердил через несколько независимых источников (VentureBeat, OfficeChai, The New Stack, SCMP) релиз V4.1-Flash-1214 от 14 декабря — опубликован как продолжение известного сюжета deepseek-v4-1-flash-beta"
+    },
+    {
+      "source": "HN algolia API",
+      "status": "error",
+      "candidates": 0,
+      "note": "не пробовал напрямую в этом прогоне (прошлые прогоны стабильно получают DNS/прокси блок на этот хост); WebSearch с site:news.ycombinator.com по основным кандидатам дал только пустые/малопосещаемые треды (MHS — 2 points/0 comments, DeepSeek V4.1-Flash-1214 — без видимых комментариев)"
+    },
+    {
+      "source": "aggregators (smol.ai/TLDR/Willison linkblog) + общий AI-news поиск",
+      "status": "ok",
+      "candidates": 0,
+      "note": "прямой fetch заблокирован для smol.ai/tldr.tech; широкий WebSearch («AI news digest Dec 16», «LLM news Dec 17», «techmeme Dec 16 2026») не дал новых кандидатов сверх уже учтённых Anthropic/DeepSeek историй — только устаревшие индексные совпадения (Dec 2025) и уже отфильтрованные consumer-rollout новости Google"
+    },
+    {
+      "source": "reddit/X (через WebSearch)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "целевых находок по сегодняшним кандидатам нет (r/LocalLLaMA тред по V4.1-Flash-1214 не нашёлся отдельно от общих DeepSeek-тредов); реакции собраны из обзорных статей (OfficeChai, The New Stack, SCMP, VKTR, ModelWire, FourWeekMBA, dev.to)"
+    },
+    {
+      "source": "Simon Willison (simonwillisonblog-backup clone)",
+      "status": "ok",
+      "candidates": 2,
+      "note": "клон доступен (simonwillison.net блокируется напрямую); новых blog_entry (полноформатных статей) с 13 декабря нет. Blogmarks — ежедневная серия Datasette Advent; дни 5,7,9,11,13 уже опубликованы в прошлых прогонах, дни 12/14 не о подходах к LLM (разрешения/рефакторинг таблиц) — отклонены, дни 15 (песочница Fly Sprites для Datasette Agent) и 16 (Enrichments + агент как генератор regex) отобраны и опубликованы как видео-конспекты"
+    },
+    {
+      "source": "Andrej Karpathy (YouTube RSS → WebSearch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com DNS/прокси блок на RSS и yt-dlp; WebSearch — ничего декабрьского 2026, свежее найденное про Dwarkesh-интервью без точной даты"
+    },
+    {
+      "source": "Latent Space",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "latent.space DNS/прокси блок; WebSearch — список эпизодов без надёжных дат, декабрьского 2026 выпуска не подтвердить"
+    },
+    {
+      "source": "AI Explained (YouTube RSS → WebSearch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com блок; WebSearch — самое свежее подтверждённое от апреля 2026"
+    },
+    {
+      "source": "Matt Wolfe (YouTube RSS → WebSearch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com блок; WebSearch не дал декабрьских видео по теме подходов к LLM"
+    },
+    {
+      "source": "Ethan Mollick / One Useful Thing",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "oneusefulthing.org DNS/прокси блок; WebSearch — архив индексирован до 20 октября, декабрьского поста не нашлось (интервью Fast Company от 2 дек — не авторский пост на платформе)"
+    },
+    {
+      "source": "Nate Herk (YouTube RSS → WebSearch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com блок; WebSearch — самое свежее подтверждённое от 11 ноября"
+    },
+    {
+      "source": "Matt Pocock (YouTube RSS → WebSearch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com блок; WebSearch — самое свежее подтверждённое (NetworkChuck интервью) от 20 ноября"
+    },
+    {
+      "source": "расширенный поиск экспертных статей (context engineering, LangChain, Anthropic engineering, techmeme)",
+      "status": "ok",
+      "candidates": 1,
+      "note": "LangChain LangSmith Managed Agents (9 дек) — реальная новость о подходе к долгоживущим агентам, но на 8 дней раньше недельного окна свежести секции экспертного контента — отклонена по сроку, не по содержанию; остальные находки (Anthropic context engineering, towards data science, LangChain rise-of-context-engineering) — evergreen-статьи без декабрьской даты публикации"
+    }
+  ],
+  "totals": {
+    "candidates": 15,
+    "published": 3,
+    "rejected": {
+      "не продуктовые (Anthropic Security/Policy посты)": 2,
+      "слишком узкие/косметические changelog-пункты (Rust SDK, OpenTelemetry GA, Sign in to plugins, PowerPoint parallel slides, M365 security center, Word redlines, desktop 3P MCP file transfer)": 7,
+      "consumer-rollout расширения географии без новой функции (Gemini for Home early access, Gemini agent for business global rollout)": 2,
+      "нет подтверждённых декабрьских продуктовых событий у конкурентов (OpenAI/Google/Meta/xAI/Mistral) за пределами учтённого": 0
+    }
+  },
+  "video_pipeline": {
+    "gemini": "ok — 2/2 видео обработаны через gemini-2.5-flash (Day 16 — вторая попытка после временного HTTP 503; Day 15 — с первой попытки, понадобилось найти прямой youtube.com/watch URL вручную через клон simonwillisonblog-backup, т.к. datasette.io/videos/day-15-... — редирект-обёртка, не ссылка на YouTube)",
+    "frames": "skipped: youtube.com заблокирован прокси сессии для yt-dlp (403 на туннель CONNECT) несмотря на yt-dlp/imageio-ffmpeg, установленные через pip — оба конспекта опубликованы без кадров, с пометкой на странице"
+  },
+  "degradation_note": "Основная деградация ожидаема и задокументирована в SKILL.md: прямой fetch доступен только для anthropic.com/news и claude.com/changelog (первая сторона), все остальные блоги моделей, YouTube, большинство блогов экспертов — DNS/прокси блок на уровне CONNECT. WebSearch как фолбэк-канал в этом прогоне систематически отставал на 1-3+ недели для контента конкурентов и большинства экспертов (OpenAI/Google/Meta/xAI/Mistral блоги, Karpathy/AI Explained/Matt Wolfe/Mollick/Nate Herk/Matt Pocock/Latent Space) — не нашёл НИ ОДНОГО достоверно продуктового события этих источников внутри окна lookback/freshness, кроме уже учтённого DeepSeek V4.1-Flash-1214 (14 дек, подтверждён несколькими независимыми вторичными источниками). Экспертный контент: min_expert_total=5 НЕ достигнут — опубликовано только 2 видео (оба Simon Willison/Datasette Advent, единственный источник с рабочим обходом через клон его блога). Расширенный поиск (LangChain, Anthropic engineering blog, context engineering статьи, techmeme) дал один реальный, но просроченный на 8 дней кандидат (LangSmith Managed Agents) и несколько evergreen-статей без свежей даты — решил не выдумывать публикационные даты и не включать их. День объективно беден на свежий индексируемый контент экспертов за пределами Willison; это не новая деградация окружения, а продолжение паттерна, отмеченного в прошлых прогонах (поисковый индекс систематически отстаёт от публикаций на YouTube и в большинстве блогов на 1-6+ недель)."
+}

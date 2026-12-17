@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T05:40:00Z",
+  "news": [
+    {
+      "id": "2026-12-17-mhs-arm-fleets",
+      "cluster_id": "anthropic-model-hardware-standard",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "Anthropic и Arm расширяют Model Hardware Standard до флотов устройств и маломощного железа",
+        "en": "Anthropic and Arm expand the Model Hardware Standard to device fleets and low-power hardware"
+      },
+      "summary": {
+        "ru": "Model Hardware Standard (MHS) — протокол для управления физическим оборудованием агентами, открытый Anthropic в research preview в августе 2026, — расширяется вместе с Arm: теперь он охватывает не только одно устройство, а целые сети роботов и камер разных производителей, а также маломощное железо вроде датчиков, где MHS выполняется прямо на чипе без отдельного компьютера-посредника. К списку партнёров добавились Infineon и NXP (совместимость чипов), Universal Robots (программирование кобот-манипуляторов с сохранением лимитов безопасности каждого робота), AWS (поддержка MHS в Strands Agents) и Oracle (координация роботов в дата-центрах и лабораториях через облако).",
+        "en": "The Model Hardware Standard (MHS) — a protocol letting agents operate physical equipment, which Anthropic opened in research preview in August 2026 — is expanding together with Arm: it now covers not just single devices but entire networked fleets of robots and cameras from different manufacturers, plus low-power hardware like sensors, where MHS can run directly on the chip without a separate relay computer. New partners include Infineon and NXP (chip compatibility), Universal Robots (programming collaborative robot arms while keeping each robot's own safety limits), AWS (MHS support in Strands Agents) and Oracle (coordinating data-center and lab robots through its cloud)."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Расширяет новый класс сценариев (агенты, управляющие физическим оборудованием) с единичных устройств до масштаба флотов и маломощного железа — это меняет, что вообще возможно, а не просто улучшает существующий подход; но пока остаётся research preview с узким кругом индустриальных партнёров, а не массовым применением.",
+        "en": "Extends a genuinely new class of scenario — agents operating physical hardware — from single devices to fleet scale and constrained hardware, which changes what's possible rather than just improving an existing approach; but it's still a research preview with a narrow set of industrial partners, not something most LLM users touch yet."
+      },
+      "source_url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "opinions": [
+        {
+          "author": "VKTR",
+          "stance": "positive",
+          "quote": {
+            "ru": "Описывает MHS как последовательный шаг AI-агентов в физический мир; модель-агностичный дизайн — то, что отличает его от типичного подхода AI-лабораторий встраивать hardware-интеграции как способ привязать пользователя к своей модели.",
+            "en": "Frames MHS as a deliberate step of AI agents into the physical world; its model-agnostic design is what sets it apart from the more common pattern of AI labs building hardware integrations as a moat for their own model."
+          },
+          "url": "https://www.vktr.com/ai-technology/anthropic-pushes-ai-agents-into-the-physical-world-with-new-hardware-standard/"
+        },
+        {
+          "author": "ModelWire",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Хотя MHS следует паттерну MCP, hardware-интеграция материально отличается от софтверных коннекторов: человек-в-контуре остаётся обязательным требованием для safety-critical применений, и протокол сам по себе этого не решает.",
+            "en": "Argues that although MHS follows the MCP pattern, hardware integration is materially different from software connectors: human-in-the-loop oversight remains a non-negotiable requirement for safety-critical applications, and the protocol alone doesn't resolve that."
+          },
+          "url": "https://themodelwire.com/article/anthropic-launches-hardware-standard-to-accelerate-robotic-ai-integration-01M16D250DA8W0ZM2XXX1GW6X4"
+        },
+        {
+          "author": "FourWeekMBA",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Указывает, что заявленные показатели и примеры применения в объявлении — самозаявленные данные Anthropic и партнёров, а не независимые бенчмарки.",
+            "en": "Notes that the performance figures and use-case claims in the announcement are self-reported by Anthropic and its partners, not independently benchmarked."
+          },
+          "url": "https://fourweekmba.com/ai-anthropic-model-hardware-standard-protocol-strategy/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "AWS добавляет поддержку MHS в Strands Agents — свой open-source тулкит для построения AI-агентов.",
+            "en": "AWS is adding MHS support to Strands Agents, its open-source toolkit for building AI agents."
+          },
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+        },
+        {
+          "text": {
+            "ru": "Universal Robots использует MHS, чтобы агенты программировали кобот-манипуляторы, сохраняя индивидуальные лимиты безопасности каждого робота.",
+            "en": "Universal Robots uses MHS so agents can program its collaborative robot arms, with each robot's own safety limits kept in place."
+          },
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+        },
+        {
+          "text": {
+            "ru": "Oracle изучает, как MHS позволит агентам на её облачной платформе координировать роботов в дата-центрах и автоматизированных лабораториях.",
+            "en": "Oracle is exploring how MHS could let agents on its cloud platform coordinate robots in data centers and automated labs."
+          },
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-mcp-tunnels-ga",
+      "cluster_id": "anthropic-mcp-tunnels-ga",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "MCP tunnels вышли из беты и стали доступны на Claude Enterprise",
+        "en": "MCP tunnels reach general availability on Claude Enterprise"
+      },
+      "summary": {
+        "ru": "Anthropic перевела MCP tunnels из research preview (объявлен в мае 2026) в общую доступность для организаций на плане Claude Enterprise. Функция подключает Claude к MCP-серверам внутри частной сети клиента без открытия входящих портов и без публичной экспозиции сервиса: внутри сети разворачивается туннель-агент (cloudflared) рядом с MCP Gateway от Anthropic, устанавливающий только исходящее соединение. Сама по себе функция не аутентифицирует сервер — эта ответственность, как и прежде, остаётся на стороне клиента.",
+        "en": "Anthropic moved MCP tunnels from research preview (announced in May 2026) to general availability for organizations on the Claude Enterprise plan. The feature connects Claude to MCP servers inside a customer's private network without opening inbound ports or exposing the service publicly: a tunnel agent (cloudflared) runs inside the network alongside Anthropic's MCP Gateway, opening only an outbound connection. The feature itself doesn't authenticate the server — that responsibility, as before, stays with the customer."
+      },
+      "impact_score": 4,
+      "impact_reason": {
+        "ru": "Открывает практичный сценарий для предприятий — подключение Claude к внутренним системам за файрволом без публичной экспозиции, — но это зрелость уже известного паттерна (MCP) для одного сегмента клиентов (Claude Enterprise), а не новый подход к использованию LLM.",
+        "en": "Opens a practical enterprise scenario — connecting Claude to internal systems behind a firewall without public exposure — but it's the maturation of an already-known pattern (MCP) for one customer segment (Claude Enterprise), not a new approach to using LLMs."
+      },
+      "source_url": "https://claude.com/changelog/mcp-tunnels-is-generally-available",
+      "opinions": [
+        {
+          "author": "dev.to (jessyt)",
+          "stance": "positive",
+          "quote": {
+            "ru": "Ещё на этапе research preview описывал tunnels (вместе с self-hosted sandboxes) как устранение барьера внедрения для финтеха и крупных предприятий — по мнению автора, конкуренция в enterprise AI смещается от качества модели к тому, кто предлагает более удобную границу развёртывания.",
+            "en": "Writing at the research-preview stage, described tunnels (alongside self-hosted sandboxes) as removing an adoption barrier for fintech and large enterprises — arguing that enterprise AI competition is shifting from model quality toward who offers a more convenient deployment boundary."
+          },
+          "url": "https://dev.to/jessyt/claude-agents-move-into-company-infrastructure-two-london-reveals-34ai"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Claude подключается к MCP-серверам внутри частной сети предприятия без открытия входящих портов и без публичной экспозиции сервиса.",
+            "en": "Claude connects to MCP servers inside an enterprise's private network without opening inbound ports or exposing the service publicly."
+          },
+          "url": "https://claude.com/docs/connectors/mcp-tunnels/overview"
+        },
+        {
+          "text": {
+            "ru": "Разворачивается как cloudflared (Cloudflare Tunnel) рядом с MCP Gateway от Anthropic; доступ — по заявке для организаций на плане Claude Enterprise.",
+            "en": "Deployed as cloudflared (Cloudflare Tunnel) alongside Anthropic's MCP Gateway; access is by request for organizations on the Claude Enterprise plan."
+          },
+          "url": "https://support.claude.com/en/articles/14290952-mcp-tunnels"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-17-deepseek-v4-1-flash-1214",
+      "cluster_id": "deepseek-v4-1-flash-beta",
+      "models": ["deepseek"],
+      "title": {
+        "ru": "DeepSeek выпустила V4.1-Flash-1214 с открытыми весами и резким скачком в компьютерном управлении",
+        "en": "DeepSeek releases V4.1-Flash-1214 with open weights and a sharp jump in computer-use agent skills"
+      },
+      "summary": {
+        "ru": "DeepSeek обновила свою быструю модель V4.1-Flash до версии 1214 (14 декабря), заменив ею API-имя deepseek-flash. Веса выложены на Hugging Face и ModelScope под MIT-лицензией (~763B параметров). Модель получила параллельные вызовы инструментов, что заметно сокращает сквозное время многошаговых кодинг- и терминальных задач агента, и резкий прирост на бенчмарках компьютерного/агентного управления: Terminal-Bench 4.1 поднялся с 39.2 до 61.1, OSWorld V2.1 (компьютерное использование) — до 83.3, уступая по сравниваемым моделям только Claude Opus 5.5. На математике и науке модель по-прежнему заметно отстаёт от GPT-6.2 Sol. Цена — около $0.15 за million входных и $0.60 за million выходных токенов вне пиковых часов.",
+        "en": "DeepSeek updated its fast model, V4.1-Flash, to version 1214 (released December 14), replacing the deepseek-flash API name. Weights are posted on Hugging Face and ModelScope under the MIT license (~763B parameters). The model gained parallel tool calls, which noticeably cuts end-to-end time on multi-step coding and terminal agent tasks, plus a sharp jump on computer-use/agentic benchmarks: Terminal-Bench 4.1 rose from 39.2 to 61.1, and OSWorld V2.1 (computer use) reached 83.3, trailing only Claude Opus 5.5 among the compared models. On math and science the model still clearly lags GPT-6.2 Sol. Pricing is around $0.15 per million input tokens and $0.60 per million output tokens off-peak."
+      },
+      "impact_score": 5,
+      "impact_reason": {
+        "ru": "Крупный прирост в агентных/компьютерных бенчмарках у открытой модели по цене на порядок ниже закрытых аналогов расширяет круг тех, кто может строить дешёвых компьютер-управляющих агентов — заметное развитие в рамках существующего подхода (агент + компьютерное использование), но не новая парадигма, и разрыв в математике/науке остаётся.",
+        "en": "A large jump on agentic/computer-use benchmarks for an open-weight model priced an order of magnitude below closed rivals widens who can build cheap computer-use agents — a notable advance within the existing agent-plus-computer-use approach, not a new paradigm, and the math/science gap remains."
+      },
+      "source_url": "https://api-docs.deepseek.com/news/news261214/",
+      "opinions": [
+        {
+          "author": "OfficeChai",
+          "stance": "positive",
+          "quote": {
+            "ru": "Подаёт релиз как обгон GPT-6.2 Sol на части тестов — в частности, на SWE-sweep (агентные правки кода) и OSWorld V2.1 (компьютерное управление).",
+            "en": "Frames the release as beating GPT-6.2 Sol on a subset of tests — specifically SWE-sweep (agentic code editing) and OSWorld V2.1 (computer use)."
+          },
+          "url": "https://officechai.com/ai/deepseek-releases-deepseek-v4-1-flash-1214-beats-gpt-6-2-sol-on-some-benchmarks/"
+        },
+        {
+          "author": "The New Stack",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Отмечает, что DeepSeek автоматически обновила действующих клиентов API до новой модели, не опубликовав сравнения стоимости со старой версией — заявленную экономию не на чем проверить.",
+            "en": "Notes that DeepSeek automatically upgraded existing API customers to the new model without publishing a cost comparison against the previous version — so the claimed savings have nothing to verify them against."
+          },
+          "url": "https://thenewstack.io/deepseek-flash-parallel-calls/"
+        },
+        {
+          "author": "South China Morning Post",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Приводит цифры DeepSeek без независимой проверки: модель обходит Kimi K3 на кибербезопасных и кодинг-бенчмарках по данным самой компании, при этом заметно отстаёт от GPT-6.2 Sol и Claude Opus 5.5 в математике и науке.",
+            "en": "Reports DeepSeek's own numbers without independent verification: the model beats Kimi K3 on cybersecurity and coding benchmarks by the company's own account, while trailing GPT-6.2 Sol and Claude Opus 5.5 noticeably on math and science."
+          },
+          "url": "https://scmp.com/tech/big-tech/article/3367051/deepseek-says-new-flash-ai-model-beats-kimi-k3-cyber-coding-benchmarks"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Открытые веса на Hugging Face под MIT-лицензией — модель можно самостоятельно разворачивать и дообучать, а не только обращаться через API DeepSeek.",
+            "en": "Open weights on Hugging Face under the MIT license — the model can be self-hosted and fine-tuned, not just accessed through DeepSeek's API."
+          },
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        },
+        {
+          "text": {
+            "ru": "Параллельные вызовы инструментов сокращают сквозное время выполнения многошаговых кодинг- и терминальных задач агентами при сравнимой длине вывода.",
+            "en": "Parallel tool calls cut end-to-end completion time on multi-step coding and terminal agent tasks at comparable output length."
+          },
+          "url": "https://thenewstack.io/deepseek-flash-parallel-calls/"
+        },
+        {
+          "text": {
+            "ru": "Компьютерное управление (OSWorld V2.1): модель уступает по этому бенчмарку только Claude Opus 5.5 среди сравниваемых моделей — кандидат для недорогих агентов автоматизации рабочего стола.",
+            "en": "Computer use (OSWorld V2.1): the model trails only Claude Opus 5.5 on this benchmark among the compared models — a candidate for low-cost desktop-automation agents."
+          },
+          "url": "https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-17-video-willison-fly-sprites-sandbox",
+      "type": "video",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "Fly Sprites как песочница для выполнения кода в Datasette Agent (Advent, день 15)",
+        "en": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)"
+      },
+      "url": "https://www.youtube.com/watch?v=qYDOK5alwy8",
+      "summary": {
+        "ru": "Новый плагин datasette-agent-sandbox-sprites даёт Datasette Agent песочницу для выполнения произвольного Python-кода на базе Fly Sprites 2.0 — с доступом в сеть только по явному подтверждению конкретного хоста пользователем.",
+        "en": "A new datasette-agent-sandbox-sprites plugin gives Datasette Agent a sandbox for running arbitrary Python code on top of Fly Sprites 2.0 — with network access gated behind explicit, per-host user confirmation."
+      },
+      "note_page": "notes/videos/willison-fly-sprites-sandbox.html"
+    },
+    {
+      "id": "2026-12-17-video-willison-datasette-enrichments",
+      "type": "video",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "Datasette Enrichments: агент пишет регулярки, пока вы обогащаете таблицу (Advent, день 16)",
+        "en": "Datasette Enrichments (Datasette Advent Day 16)"
+      },
+      "url": "https://www.youtube.com/watch?v=WpLscCvXOCg",
+      "summary": {
+        "ru": "Enrichments (геокодирование, внешние ключи, регулярные выражения) теперь срастаются с Datasette Agent: часть ручной настройки, которая раньше требовала знания regex, агент выполняет сам по запросу на естественном языке, проверяя результат на образце строк.",
+        "en": "Enrichments (geocoding, foreign keys, regular expressions) now plug into Datasette Agent: part of the manual setup that used to require knowing regex is now done by the agent from a plain-language request, validated against a sample of rows first."
+      },
+      "note_page": "notes/videos/willison-datasette-enrichments.html"
+    }
+  ]
+}
