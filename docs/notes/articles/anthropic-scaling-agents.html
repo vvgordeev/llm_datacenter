@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Anthropic — «Свидетельства по масштабированию агентов» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Anthropic Institute · 2026-12-15</span>
+      <span data-lang="en">Article digest · Anthropic Institute · 2026-12-15</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Свидетельства по масштабированию агентов внутри Anthropic</span>
+      <span data-lang="en">Evidence from scaling agents at Anthropic</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.anthropic.com/institute/scaling-agents" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">К октябрю 2026 года на основной внутренней платформе Anthropic одновременно работало около 43 000 агентов — против примерно 5300 сотрудников компании, и доля агентских изменений в основном кодовой базе превысила 90%. Вопрос, который задаёт этот отчёт Anthropic Institute: если агентов становится больше, насколько быстрее команда решает задачу — и когда этот выигрыш вообще есть?</span>
+      <span data-lang="en">By October 2026, Anthropic's most-used internal platform had around 43,000 agents running at once against roughly 5,300 employees, and agents authored over 90% of merged changes to the main codebase. The question this Anthropic Institute report asks: as a team of agents grows, how much faster does it actually finish a task — and when does that speedup even exist?</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: коэффициент масштабирования команды</span><span data-lang="en">The method: the team scaling factor</span></h2>
+    <p>
+      <span data-lang="ru">Авторы подгоняют время достижения заданного уровня качества степенным законом T(N) = W / N^λ, где N — число агентов в команде, W — константа, зависящая от задачи, а λ — искомый «коэффициент масштабирования команды». При λ = 0 дополнительные агенты не дают ничего; при λ = 1 удвоение команды вдвое сокращает время (пример авторов: 20 агентов справляются вдвое быстрее 5 — это λ ≈ 0.5). Есть и «отложенный» вариант формулы с фиксированным временем на раскачку t₀, в течение которого лишние агенты почти не помогают, пока команда читает задачу и делит работу, — авторы говорят, что именно эта версия лучше предсказывает выигрыш на длинных задачах. λ для каждой из 14 внутренних задач подбирали по времени, за которое команда данного размера достигала 95% итогового качества команды из 10 агентов за фиксированное окно (18, 60 или 180 часов в зависимости от прогона); отдельно на задаче дизайна антител команда из 100 агентов дошла до качества команды из 10 примерно вдвое быстрее (λ ≈ 0.3).</span>
+      <span data-lang="en">The authors fit a power law T(N) = W / N^λ to the time it takes to reach a given quality bar, where N is team size, W is a task-specific constant, and λ — the "team scaling factor" — is what they're after. At λ = 0 extra agents add nothing; at λ = 1 doubling the team halves the time (their example: 20 agents finishing twice as fast as 5 gives λ ≈ 0.5). There's also a "delayed" variant with a fixed setup time t₀, during which extra agents barely help while the team reads the task and divides the work — the authors say this version better predicts gains on longer tasks. λ for each of 14 internal tasks was fit from how long a team of a given size took to reach 95% of a 10-agent team's final score within a fixed window (18, 60, or 180 hours depending on the run); separately, on an antibody-design task a 100-agent team matched a 10-agent team's quality in about half the time (λ ≈ 0.3).</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда масштабирование работает, а когда — нет</span><span data-lang="en">When scaling works, and when it doesn't</span></h2>
+    <p>
+      <span data-lang="ru">По 14 внутренним задачам (команды по 10/30/100 агентов на Claude Fable 5.2, охват — математические доказательства, визуальная и аудио-работа, ML, оптимизация, разработка ПО) коэффициент λ разошёлся от 0.38 до 0.91 — то есть задачи кардинально различаются по тому, насколько хорошо они делятся между агентами. Выигрыш минимален там, где работу нельзя аккуратно разбить на куски: агенты дублируют усилия, расходятся в решениях или тратят время на координацию. Выигрыш близок к 1, когда части работы независимы — например, параллельный поиск одного и того же класса бага в разных частях кодовой базы; в одном открытом научном проекте, где агенты почти не пересекались, λ оказался близок к единице. Интересная деталь о распределении выигрыша во времени: команда из 100 агентов достигала 50% итогового качества примерно в 4 раза быстрее команды из 10, но 95% качества — уже в 10 раз быстрее, то есть дополнительные агенты окупаются сильнее именно после завершения стартового периода раскачки, когда появляется много параллельных подзадач. Важен и выбор модели: на задаче шага обучения при четырёх агентах Opus 4.8 давал ускорение около ×1.08, Opus 5 — около ×1.4, а Opus 5.5 — около ×2.2.</span>
+      <span data-lang="en">Across the 14 internal tasks (teams of 10/30/100 agents on Claude Fable 5.2, spanning math proofs, visual and audio work, ML, optimization, and software construction), λ ranged from 0.38 to 0.91 — tasks differ sharply in how well they split across agents. Gains are weakest where work can't be cleanly divided: agents duplicate effort, pursue conflicting ideas, or spend time coordinating. Gains approach 1 when the pieces are independent — for instance, searching unrelated parts of a codebase for the same class of bug; in one open-ended science project where agents rarely overlapped, λ came out close to 1. A telling detail about how the gain is distributed over time: a 100-agent team reached 50% of its final quality about 4× faster than a 10-agent team, but reached 95% about 10× faster — extra agents pay off more once the setup period ends and many parallel subtasks open up. Model choice matters too: on a training-step task with four agents, Opus 4.8 gave roughly a ×1.08 speedup, Opus 5 about ×1.4, and Opus 5.5 about ×2.2.</span>
+    </p>
+
+    <h2><span data-lang="ru">Оговорки: объём работы — не то же самое, что продуктивность</span><span data-lang="en">The caveat: volume of work isn't the same as productivity</span></h2>
+    <p>
+      <span data-lang="ru">Авторы прямо предупреждают: объём переписки и кода «почти наверняка» завышает реальный выигрыш в продуктивности. Иллюстрация — одна команда агентов за один день отправила 61 435 запросов на разрешение действий и для разбора этого потока добавила в себя ещё 11 агентов, занятых исключительно бумажной работой. Код агентов живёт короче человеческого: через месяц на месте остаётся около 75% агентских правок против 85% человеческих — хотя авторы отмечают, что недолго живущий код не обязательно плохой код. Оценки трудозатрат получены не от людей, а от самого Claude Sonnet 5.5, анализирующего сэмпл сессий, и не учитывают время ожидания результатов экспериментов или решений человека, а многие задачи всё равно должны идти строго последовательно. Практический вывод для тех, кто проектирует агентные конвейеры: прежде чем добавлять агентов в команду, стоит спросить — делится ли конкретно эта задача на независимые куски, или команде придётся в основном согласовывать друг с другом пересекающиеся решения; в последнем случае масштабирование даст мало.</span>
+      <span data-lang="en">The authors warn directly that message and code volume "almost certainly" overstates the real productivity gain. One illustration: a single agent team requested permission 61,435 times in one day and added 11 more agents just to handle that paperwork. Agent code also churns faster than human code: about 75% of agent changes are still in place a month later versus 85% for people — though the authors note short-lived code isn't necessarily bad code. The work-volume estimates come not from people but from Claude Sonnet 5.5 itself, analyzing sampled sessions, and they omit time spent waiting on experiment results or human decisions, while many tasks still have to run strictly in sequence. The practical takeaway for anyone designing an agent pipeline: before adding more agents to a team, ask whether this specific task actually splits into independent pieces, or whether the team will mostly be reconciling overlapping decisions with each other — in the latter case, scaling buys little.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по полному тексту статьи на anthropic.com/institute — страница доступна напрямую (anthropic.com проходит через egress-прокси этого прогона).</span>
+      <span data-lang="en">Digest built from the article's full text on anthropic.com/institute — the page is directly reachable (anthropic.com passes through this run's egress proxy).</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Datasette Paper — совместные markdown-документы (Адвент, день 17) — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект видео · Simon Willison (гость — Alex Garcia) · 2026-12-17 · 07:01</span>
+      <span data-lang="en">Video digest · Simon Willison (guest: Alex Garcia) · 2026-12-17 · 07:01</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Datasette Paper: совместные markdown-документы внутри Datasette (Адвент, день 17)</span>
+      <span data-lang="en">Datasette Paper: collaborative markdown documents inside Datasette (Advent Day 17)</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.youtube.com/watch?v=tebWPfpDiNA" target="_blank" rel="noopener">
+        <span data-lang="ru">Смотреть видео ↗</span><span data-lang="en">Watch the video ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Семнадцатый день адвент-календаря Datasette — первый, который ведёт не сам Саймон Уиллисон, а постоянный соавтор проекта Алекс Гарсиа <a class="ts" href="https://www.youtube.com/watch?v=tebWPfpDiNA&t=0">[00:00]</a>. Тема — его плагин Datasette Paper: совместные markdown-документы, в которые можно вставлять живые таблицы и SQL-запросы прямо из базы Datasette, причём несколько авторов могут редактировать один документ одновременно.</span>
+      <span data-lang="en">Day seventeen of the Datasette Advent calendar is the first hosted not by Simon Willison himself but by frequent project collaborator Alex Garcia <a class="ts" href="https://www.youtube.com/watch?v=tebWPfpDiNA&t=0">[00:00]</a>. The topic is his Datasette Paper plugin: collaborative markdown documents that can embed live tables and SQL queries straight from a Datasette database, with several authors editing the same document at once.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: документ как обёртка вокруг живых данных</span><span data-lang="en">The method: a document as a wrapper around live data</span></h2>
+    <p>
+      <span data-lang="ru">Гарсиа запускает Datasette Paper из терминала как обычный плагин Datasette <a class="ts" href="https://www.youtube.com/watch?v=tebWPfpDiNA&t=6">[00:06]</a> и показывает на примере таблицы землетрясений, что документ — это не статичный markdown-файл, а живой слой поверх базы: можно вставить ссылку на отфильтрованную таблицу (например, землетрясения за определённый период и место), и в документе появится актуальная на момент просмотра таблица, а не её снимок на момент написания <a class="ts" href="https://www.youtube.com/watch?v=tebWPfpDiNA&t=84">[01:24]</a>. Второй способ — слэш-команды прямо в тексте документа, которыми можно вставить произвольный SQL-запрос к базе; результат рендерится тут же, рядом с остальным текстом, так что документ превращается в нечто среднее между заметками и ноутбуком с запросами <a class="ts" href="https://www.youtube.com/watch?v=tebWPfpDiNA&t=193">[03:13]</a>.</span>
+      <span data-lang="en">Garcia starts Datasette Paper from the terminal like any other Datasette plugin <a class="ts" href="https://www.youtube.com/watch?v=tebWPfpDiNA&t=6">[00:06]</a> and uses an earthquakes table to show that a document isn't a static markdown file but a live layer on top of the database: paste in a link to a filtered table (say, earthquakes in a given time window and location) and the document shows the table as it looks right now, not a snapshot from when it was written <a class="ts" href="https://www.youtube.com/watch?v=tebWPfpDiNA&t=84">[01:24]</a>. The second mechanism is slash commands typed directly into the document text, which insert an arbitrary SQL query against the database; the result renders inline next to the surrounding prose, turning the document into something between a notebook and a set of notes <a class="ts" href="https://www.youtube.com/watch?v=tebWPfpDiNA&t=193">[03:13]</a>.</span>
+    </p>
+
+    <h2><span data-lang="ru">Агент пишет собственный виджет для документа</span><span data-lang="en">An agent writes its own widget for the document</span></h2>
+    <p>
+      <span data-lang="ru">Самая значимая демонстрация в видео — не встроенная таблица или запрос, а кастомный embed-плагин, который Гарсиа строит прямо по ходу записи с помощью LLM-агента по кодированию <a class="ts" href="https://www.youtube.com/watch?v=tebWPfpDiNA&t=325">[05:25]</a>. Задача — показать строку из таблицы землетрясений не как текст с координатами, а как карту: агент пишет код виджета на базе Leaflet, который по идентификатору строки вытягивает данные из Datasette и рендерит интерактивную карту с маркером конкретного землетрясения прямо внутри документа <a class="ts" href="https://www.youtube.com/watch?v=tebWPfpDiNA&t=359">[05:59]</a>. Это и есть главный тезис эпизода: расширение формата документа под новый тип данных — больше не задача для разработчика плагина заранее, а то, что любой автор документа может запросить у агента по ходу работы.</span>
+      <span data-lang="en">The video's most significant demo isn't an embedded table or query but a custom embed plugin that Garcia builds live with an LLM coding agent <a class="ts" href="https://www.youtube.com/watch?v=tebWPfpDiNA&t=325">[05:25]</a>. The goal is to show one row from the earthquakes table not as text with coordinates but as a map: the agent writes the code for a Leaflet-based widget that pulls the row's data from Datasette by ID and renders an interactive map with a marker for that specific earthquake, right inside the document <a class="ts" href="https://www.youtube.com/watch?v=tebWPfpDiNA&t=359">[05:59]</a>. That's the episode's central point: extending the document format to a new kind of data is no longer something a plugin author has to anticipate in advance — it's something any document's author can ask an agent for on the spot.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда это применимо</span><span data-lang="en">When this applies</span></h2>
+    <p>
+      <span data-lang="ru">Подход рассчитан на команды, которые уже держат данные в Datasette и хотят писать отчёты или заметки вокруг них, не экспортируя таблицы в отдельные файлы и не теряя связь документа с первоисточником — обновление строки в базе сразу отражается во всех документах, которые на неё ссылаются. Ограничение, которое видео не разбирает: совместное редактирование показано на примере двух браузерных вкладок одного и того же автора, а не нескольких реальных пользователей одновременно, так что поведение при конфликтующих правках в кадр не попало.</span>
+      <span data-lang="en">The approach is built for teams that already keep their data in Datasette and want to write reports or notes around it without exporting tables to separate files and losing the document's link back to the source — updating a row in the database immediately shows up in every document that references it. One limitation the video doesn't cover: collaborative editing is demonstrated with two browser tabs belonging to the same author rather than several real users at once, so conflicting-edit behavior never makes it on screen.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по анализу видео через Gemini API (тезисы и таймкоды); кадры извлечь не удалось — в текущем облачном окружении egress-прокси блокирует потоковый доступ yt-dlp к YouTube (403 на туннель), несмотря на установленные через pip yt-dlp/imageio-ffmpeg. Статус — в run_log дня.</span>
+      <span data-lang="en">Digest built from a Gemini API video analysis (theses and timestamps); frame extraction failed — in this cloud environment the egress proxy blocks yt-dlp's streaming access to YouTube (403 on the tunnel), despite yt-dlp/imageio-ffmpeg being installed via pip. Status is recorded in the day's run_log.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

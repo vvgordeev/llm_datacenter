@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T05:55:00Z",
+  "sources": [
+    {
+      "source": "anthropic.com/news (direct)",
+      "status": "ok",
+      "candidates": 2,
+      "note": "доступен напрямую; за Dec 15-18 — Claude Conjectures (Dec 17, опубликован) и MHS Arm (Dec 16, уже опубликован вчерашним прогоном — дубль по seen_urls, пропущен)"
+    },
+    {
+      "source": "claude.com/changelog (direct)",
+      "status": "ok",
+      "candidates": 7,
+      "note": "доступен напрямую; записи Dec 17 проверены по отдельным permalink'ам (claude.com/changelog/<slug>) — Sheets/Whiteboards/Motion GA + Data certified queries/live sharing объединены в одну историю-продолжение (cluster anthropic-claude-workspace-expansion). Отклонены как слишком узкие: Smart Reports MCP (beta), Zero data retention with Enterprise Frontier Safeguards (beta, продолжение уже покрытого 27 ноября сюжета), Dictate with quick write (beta)"
+    },
+    {
+      "source": "openai.com/news (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "DNS/прокси блок (ENOTFOUND); WebSearch x3 — самое свежее подтверждённое: GPT-6.3 Astra (11 дек), уже опубликован 2026-12-14; декабрьских событий после этого не нашлось"
+    },
+    {
+      "source": "blog.google/technology/google-deepmind (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "DNS/прокси блок; WebSearch — Nano Banana 3 (8 дек, уже опубликован 2026-12-11), декабрьских событий после этого не нашлось"
+    },
+    {
+      "source": "ai.meta.com/blog (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "DNS/прокси блок; WebSearch — ничего декабрьского, Llama/Muse Spark без новых релизов"
+    },
+    {
+      "source": "x.ai/news (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "DNS/прокси блок; WebSearch — последнее подтверждённое (Grok 4.7) не декабрьское"
+    },
+    {
+      "source": "mistral.ai/news (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "DNS/прокси блок; WebSearch — декабрьских анонсов не нашлось"
+    },
+    {
+      "source": "api-docs.deepseek.com/news (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "DNS/прокси блок; WebSearch — V4.1-Flash-1214 (14 дек) уже опубликован вчерашним прогоном, новых релизов не нашлось"
+    },
+    {
+      "source": "HN algolia API",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "403 на CONNECT (agent proxy: no rule allows host), подтверждено прямым curl; WebSearch site:news.ycombinator.com по LLM/декабрь 2026 — ничего релевантного за целевую дату"
+    },
+    {
+      "source": "aggregators (smol.ai/TLDR/Willison linkblog) + общий AI-news поиск",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "прямой fetch заблокирован (news.smol.ai, tldr.tech не пробовал — паттерн стабилен с прошлых прогонов); широкий WebSearch («AI news digest Dec 17», «LLM news Dec 18», aiweekly.co) не дал кандидатов сверх учтённых Anthropic-историй; aiweekly.co/edition/2026-12-17 — ENOTFOUND"
+    },
+    {
+      "source": "reddit/X (через WebSearch)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "r/LocalLLaMA — только весенние/летние релизы в выдаче, декабрьских не нашлось; реакции на DeepSeek/конкурентов не искали отдельно, т.к. новых событий у них не было"
+    },
+    {
+      "source": "Simon Willison (simonwillisonblog-backup clone)",
+      "status": "ok",
+      "candidates": 1,
+      "note": "клон доступен (simonwillison.net блокируется напрямую); blog_entry (полноформатные статьи) с 13 декабря нет новых. Blogmarks: день 17 Datasette Advent («Datasette Paper», гость Alex Garcia) — новый, video_id tebWPfpDiNA найден через metadata lite-youtube embed в сыром commentary; дни 13-16 уже опубликованы в прошлых прогонах"
+    },
+    {
+      "source": "Andrej Karpathy (YouTube RSS → WebSearch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com DNS/прокси блок (CONNECT 403, подтверждено) на RSS; WebSearch — ничего декабрьского 2026"
+    },
+    {
+      "source": "Latent Space",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "latent.space DNS/прокси блок; WebSearch — эпизоды без надёжных дат"
+    },
+    {
+      "source": "AI Explained (YouTube RSS → WebSearch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com блок; WebSearch — свежее найденное не декабрьское 2026"
+    },
+    {
+      "source": "Matt Wolfe (YouTube RSS → WebSearch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com блок; WebSearch — конкретных декабрьских видео по подходам к LLM не нашлось"
+    },
+    {
+      "source": "Ethan Mollick / One Useful Thing",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "oneusefulthing.org DNS/прокси блок; WebSearch нашёл «Freeing the chatbot», но при проверке дата оказалась 2 мая 2024 — отклонено как устаревшее, не декабрь 2026"
+    },
+    {
+      "source": "Nate Herk (YouTube RSS → WebSearch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com блок; WebSearch не дал декабрьских результатов"
+    },
+    {
+      "source": "Matt Pocock (YouTube RSS → WebSearch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com блок; по трекерам последняя загрузка — Short от 12 ноября"
+    },
+    {
+      "source": "расширенный поиск: anthropic.com/research, anthropic.com/engineering (direct)",
+      "status": "ok",
+      "candidates": 2,
+      "note": "доступны напрямую; из непокрытых за 10-17 дек выбрана «Evidence from scaling agents at Anthropic» (15 дек, anthropic.com/institute/scaling-agents) — метод с конкретными шагами и числами, хорошо ложится в требование 'метод раскрыть'. Рассмотрены и отклонены как менее подходящие под формат 'подходы к использованию LLM': «Understanding the acceleration in AI capabilities» (10 дек, про темп прогресса моделей, не про метод использования) и Economic Index 'Undercurrents' (15 дек, макроэкономика труда, не методика использования LLM)"
+    }
+  ],
+  "totals": {
+    "candidates": 11,
+    "published": 2,
+    "rejected": {
+      "дубль с предыдущим прогоном (MHS Arm, DeepSeek V4.1-Flash-1214, GPT-6.3 Astra, Nano Banana 3)": 4,
+      "слишком узкие/косметические changelog-пункты (Smart Reports MCP beta, Zero data retention beta, Dictate with quick write beta)": 3,
+      "не декабрьское 2026 (Mollick 'Freeing the chatbot' — пост 2024 года)": 1,
+      "не формат 'подход к использованию LLM' (Anthropic: acceleration-in-ai-capabilities, Economic Index Undercurrents)": 2,
+      "нет подтверждённых новых декабрьских продуктовых событий у конкурентов (OpenAI/Google/Meta/xAI/Mistral/DeepSeek) за пределами уже учтённого": 0
+    }
+  },
+  "video_pipeline": {
+    "gemini": "ok — 1/1 видео обработано через gemini-2.5-flash (Willison Day 17, Datasette Paper; первая попытка — HTTP 503 temporary, вторая через 8с — успех)",
+    "frames": "skipped: youtube.com заблокирован прокси сессии для yt-dlp (403 на туннель CONNECT), подтверждено прямым запуском extract_frames.py — конспект опубликован без кадров, с пометкой на странице"
+  },
+  "degradation_note": "Паттерн деградации идентичен прошлым прогонам (см. 2026-12-17): прямой fetch работает только для anthropic.com/news, claude.com/changelog, anthropic.com/research, anthropic.com/engineering и anthropic.com/institute (первая сторона) — все остальные блоги моделей, YouTube, HN algolia API и большинство блогов экспертов дают DNS/прокси-блок на уровне CONNECT. WebSearch как фолбэк систематически отставал на 1-6+ недель для конкурентов и для всех видео-экспертов кроме Willison (обход через клон simonwillisonblog-backup). Экспертный контент: min_expert_total=5 не достигнут — опубликовано 2 материала (1 статья Anthropic Institute, 1 видео Willison/Datasette Advent). Расширенный поиск (Anthropic research/engineering, акселерация ИИ, Economic Index) дал дополнительные кандидаты, но два из них отклонены как не соответствующие формату секции (не 'метод использования LLM', а макро-исследования/прогнозы). Новостная часть: из 11 кандидатов 9 оказались либо дублями уже опубликованного вчера, либо слишком узкими косметическими пунктами changelog — после двух волн расширенного поиска (LLM news Dec 18, AI coding agent update, AI model release Dec 2026, reddit LocalLLaMA, site:news.ycombinator.com) не нашлось ни одного нового подтверждённого продуктового события конкурентов. Это не новая деградация окружения, а продолжение уже задокументированного паттерна."
+}
