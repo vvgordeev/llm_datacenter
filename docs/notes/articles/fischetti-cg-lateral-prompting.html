@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Fischetti — «Consensus-Gated Lateral Prompting» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Matteo Fischetti (Университет Падуи) · arXiv 2612.17067 · 2026-12-10/11</span>
+      <span data-lang="en">Article digest · Matteo Fischetti (University of Padova) · arXiv 2612.17067 · 2026-12-10/11</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Consensus-Gated Lateral Prompting: как «провокации» де Боно помогают LLM-агентам выбираться из тупика в математических доказательствах</span>
+      <span data-lang="en">Consensus-Gated Lateral Prompting: how de Bono's "provocations" help LLM agents escape stalls in mathematical discovery</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://arxiv.org/pdf/2612.17067" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи (PDF) ↗</span><span data-lang="en">Original paper (PDF) ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Мультиагентные LLM-пайплайны для математических открытий обычно устроены как «комитет проверки»: несколько агентов генерируют кандидатов решения, а отдельный слой строгой верификации (вплоть до формальной проверки в Lean 4) отбраковывает неверные. Проблема в том, что когда такой конвейер застревает — все агенты раз за разом предлагают вариации одной и той же неудачной идеи — чистая верификация сама по себе не выводит систему из тупика, она только отсеивает плохое. CG-Lateral (Consensus-Gated Lateral Prompting), препринт Маттео Фискетти (Университет Падуи), добавляет поверх такого верификационного конвейера второй, «латеральный» слой, который включается только тогда, когда прогресс останавливается.</span>
+      <span data-lang="en">Multi-agent LLM pipelines for mathematical discovery are usually built as a "verification committee": several agents generate candidate solutions, and a separate strict-verification layer (down to formal proof-checking in Lean 4) weeds out the wrong ones. The problem is that when such a pipeline stalls — every agent keeps proposing variations on the same failed idea — verification alone doesn't pull the system out of the rut, it only filters out the bad results. CG-Lateral (Consensus-Gated Lateral Prompting), a preprint by Matteo Fischetti (University of Padova), adds a second, "lateral" layer on top of such a verification pipeline, one that switches on only once progress has stalled.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: провокация как управляемая помеха, а не как случайность</span><span data-lang="en">The method: provocation as a controlled perturbation, not randomness</span></h2>
+    <p>
+      <span data-lang="ru">Идея опирается на приём «PO» (provocative operation) из латерального мышления Эдварда де Боно: вместо обычного утверждения агенту явно подсказывают, что следующая реплика — не claim, а провокация, которую нужно не оценивать на истинность, а довести до конца и посмотреть, куда она ведёт. В CG-Lateral этот приём запускается не постоянно, а только по сигналу «застревания» (stall-gated) — то есть ровно тогда, когда согласованная (consensus) группа агентов перестаёт продвигаться к решению. Автор прямо сравнивает роль такой провокации с «встряской» (shaking) в метаэвристике Variable Neighborhood Search и с диверсификационными ходами в Tabu Search: это управляемый, точечно применяемый скачок в сторону от текущей траектории поиска, а не свободный шум. Кандидаты, рождённые из таких провокаций, всё равно проходят через тот же верификационный слой с формальной проверкой — препринт сообщает о 28 итоговых результатах, выложенных на Zenodo с Lean 4-проверкой.</span>
+      <span data-lang="en">The idea borrows the "PO" (provocative operation) move from Edward de Bono's lateral thinking: instead of an ordinary claim, the agent is explicitly told the next statement is a provocation, not a claim to be judged true or false — it should be followed through to see where it leads. In CG-Lateral, this move doesn't fire all the time; it's stall-gated, triggered only when a consensus group of agents stops making progress toward a solution. The author explicitly likens the role of such a provocation to "shaking" in the Variable Neighborhood Search metaheuristic and to diversification moves in Tabu Search: a controlled, sparingly-applied jump away from the current search trajectory, not free-form noise. Candidates born from these provocations still pass through the same verification layer with formal checking — the preprint reports 28 resulting write-ups posted to Zenodo with Lean 4 verification.</span>
+    </p>
+
+    <h2><span data-lang="ru">Что показали испытания: не точность, а скорость</span><span data-lang="en">What the tests actually showed: not accuracy, but speed</span></h2>
+    <p>
+      <span data-lang="ru">Здесь у препринта — важная и редко афишируемая авторами деталь: в контролируемых абляциях на равном вычислительном бюджете разница в точности между CG-Lateral и baseline-подходами, по сообщению автора, оказалась статистически незначимой. Зато заметный эффект нашёлся в другом месте — «волновой» параллелизм (несколько провокаций и верификаций в полёте одновременно, а не строго по очереди) сократил задержку решателя. То есть, по доступным данным препринта, главный пока подтверждённый эффект метода — не «находит более верные доказательства», а «не теряет время, стоя на месте», если задача вообще решаема в разумный срок. Критики латерального мышления де Боно исторически указывают, что сама техника плохо поддаётся строгой проверке вне контекста LLM — это стоит иметь в виду при оценке общности результата: неясно, насколько «провокационный» слой окажется полезен за пределами математических задач с формальным верификатором, который может однозначно принять или отклонить кандидата.</span>
+      <span data-lang="en">Here's an important detail the preprint itself doesn't hide: in controlled ablations under a matched compute budget, the accuracy gap between CG-Lateral and baseline approaches was, per the author, not statistically significant. The clear effect showed up elsewhere instead — "wave" parallelism (several provocations and verifications in flight at once, rather than strictly one after another) cut the solver's latency. So based on what's available from the preprint, the method's main confirmed benefit so far is not "finds more correct proofs" but "doesn't waste time stuck in place," provided the problem is solvable at all in reasonable time. Critics of de Bono's lateral thinking have long argued the technique itself resists rigorous testing outside the LLM context — worth keeping in mind when judging how general this result is: it's unclear how useful the "provocation" layer would be outside math problems with a formal verifier that can cleanly accept or reject a candidate.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Прямой доступ к arxiv.org в этом прогоне заблокирован egress-прокси; конспект построен по нескольким независимым пересказам содержимого PDF (chatpaper.com, opentrain.ai), сверенным друг с другом. Детали точного порога срабатывания stall-gate в источниках не раскрыты — в конспект они не включены, чтобы не додумывать за автора.</span>
+      <span data-lang="en">Direct access to arxiv.org was blocked by this run's egress proxy; the digest is built from several independent summaries of the PDF's content (chatpaper.com, opentrain.ai), cross-checked against each other. The exact stall-gate trigger threshold isn't disclosed in those sources, so it's left out of this digest rather than guessed at.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

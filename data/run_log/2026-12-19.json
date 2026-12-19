@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T05:20:00Z",
+  "sources": [
+    {
+      "source": "anthropic.com/news (direct)",
+      "status": "ok",
+      "candidates": 5,
+      "note": "доступен напрямую; за 15-18 дек — Claude Conjectures (17 дек, уже опубликован), Expanding our safeguards on AI research (18 дек, новый), Advancing MHS with Arm (16 дек, уже опубликован), Disrupting deceptive recruitment Russia (15 дек), Policy principles embedded evaluators (15 дек). Последние два отклонены как политика/безопасность, не формат 'подход к использованию LLM' (тот же критерий, что и в прошлых прогонах)"
+    },
+    {
+      "source": "claude.com/changelog (direct)",
+      "status": "ok",
+      "candidates": 6,
+      "note": "доступен напрямую; записи 18 дек: self-hosted Agent Proxy beta, saved logins for browser tasks, auto mode changes Feb 2027, secure form PINs/API keys, claude finds verification codes, project tags GA. Saved logins + verification codes объединены в одну историю (общий сценарий — автономный браузинг за логином/2FA). Self-hosted Agent Proxy отклонён как слишком узкий инкремент поверх уже существующих self-hosted environments (авг 2026), без заметной реакции разработчиков. Auto mode changes (на 2027 год), secure form PINs, project tags GA — отклонены как косметические/не относящиеся к подходам использования LLM"
+    },
+    {
+      "source": "anthropic.com/research, anthropic.com/engineering, anthropic.com/institute (direct)",
+      "status": "ok",
+      "candidates": 8,
+      "note": "доступны напрямую; из непокрытых за 9-17 дек выбран FlashProve (17 дек, метод с конкретными шагами и числами — конспект-статья). The political economy of multi-agent governance (9 дек) рассмотрена, но отклонена по давности (10 дней > 7-дневное окно экспертной секции). Economic Index report/data release, acceleration-in-ai-capabilities, scaling-agents, new-dwarf-planet — уже опубликованы в прошлых прогонах или не формат (макроэкономика)"
+    },
+    {
+      "source": "openai.com/news (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND (DNS/прокси блок); WebSearch x2 — самое свежее подтверждённое: GPT-6.3 Astra (11 дек), уже опубликован 2026-12-14; декабрьских событий после этого не нашлось"
+    },
+    {
+      "source": "blog.google/technology/google-deepmind (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND; WebSearch x2 — Gemini agent для личного использования (14 дек, не опубликован ранее) и неподтверждённый единственным источником 'Gemini Decision 2' (15 дек, отклонён как слух без первоисточника). Agent для личного использования — включён как продолжение кластера google-gemini-agent-business-rollout"
+    },
+    {
+      "source": "ai.meta.com/blog (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND; WebSearch — декабрьских релизов Llama/Muse не найдено"
+    },
+    {
+      "source": "x.ai/news (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND; WebSearch — единственное упоминание декабрьского 'Grok 1.6T' не подтверждено даже собственной документацией xAI (проверено 14 дек) — отклонено как слух"
+    },
+    {
+      "source": "mistral.ai/news (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND; WebSearch x2 — декабрьских анонсов не нашлось"
+    },
+    {
+      "source": "api-docs.deepseek.com/news (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND; WebSearch — V4.1-Flash-1214 (14 дек) уже опубликован, новых релизов не нашлось"
+    },
+    {
+      "source": "HN algolia API",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "403 на CONNECT (agent proxy), подтверждено прямым curl; WebSearch site:news.ycombinator.com — ничего за целевую дату, только более ранние обсуждения GPT-6.3 Astra"
+    },
+    {
+      "source": "aggregators (smol.ai/TLDR/Willison linkblog)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND на все три; покрыто через WebSearch по содержимому и через simonwillisonblog-backup (см. ниже)"
+    },
+    {
+      "source": "reddit/X (через WebSearch)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "поисковый индекс не даёт постов за конкретную дату (18-19 дек) ни по r/LocalLLaMA, ни по r/ClaudeAI — только более старые дайджесты"
+    },
+    {
+      "source": "Simon Willison (simonwillisonblog-backup clone)",
+      "status": "ok",
+      "candidates": 1,
+      "note": "клон доступен (git clone https://github.com/... отработал, хотя simonwillison.net напрямую — ENOTFOUND); blog_entry (статьи) — новых нет с 13 дек; blogmark Day 18 'Search open data portals' (18 дек) — проверен по полю commentary, это два новых Datasette-плагина для импорта CSV/JSON и поиска по порталам открытых данных, без LLM-составляющей — отклонён как не по теме"
+    },
+    {
+      "source": "Andrej Karpathy / AI Explained / Matt Wolfe / Nate Herk / Matt Pocock (YouTube RSS → WebSearch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com и www.youtube.com — CONNECT 403 (подтверждено curl на RSS); WebSearch по каждому каналу не дал ни одного видео с подтверждённой датой 13-19 дек 2026 — только датированные неделями/месяцами ранее материалы (Karpathy — Dwarkesh интервью авг 2026; Pocock — интервью NetworkChuck 20 ноя; Herk — последняя загрузка 11 ноя по vidIQ)"
+    },
+    {
+      "source": "Latent Space",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "latent.space и www.latent.space — ENOTFOUND; WebSearch не дал эпизода с надёжной декабрьской датой"
+    },
+    {
+      "source": "Ethan Mollick / One Useful Thing",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "oneusefulthing.org — ENOTFOUND; WebSearch — архив показывает посты по октябрь, пост 'Freeing the chatbot' без даты (не подтверждён как декабрьский)"
+    },
+    {
+      "source": "расширенный поиск: arXiv / популярные статьи недели о подходах к LLM",
+      "status": "ok",
+      "candidates": 3,
+      "note": "CG-Lateral (Fischetti, arXiv 2612.17067, 10-11 дек) — многоагентный метод с формальной верификацией и 'латеральными провокациями' де Боно при застревании поиска; включён. arxiv.org сам заблокирован (ENOTFOUND) — конспект по независимым пересказам PDF (chatpaper.com, opentrain.ai), с явной пометкой неполноты деталей на странице конспекта. 'Context engineering' / 'subagents' обзорные посты — без подтверждённой декабрьской даты, отклонены"
+    }
+  ],
+  "totals": {
+    "candidates": 23,
+    "published": 3,
+    "rejected": {
+      "дубль с предыдущими прогонами (Claude Conjectures, MHS Arm, GPT-6.3 Astra, DeepSeek V4.1-Flash-1214, astra-is-a-beast)": 5,
+      "политика/безопасность, не формат 'подход к использованию LLM' (Disrupting deceptive recruitment Russia, Policy principles embedded evaluators)": 2,
+      "слишком узкие/косметические changelog-пункты (self-hosted Agent Proxy, auto mode changes 2027, secure form PINs, project tags GA)": 4,
+      "макроэкономика/не метод использования LLM (Economic Index report+data release, acceleration-in-ai-capabilities)": 3,
+      "слух без первоисточника или одного источника (Gemini Decision 2, Grok 1.6T)": 2,
+      "не по теме LLM (Datasette Advent Day 18 — только плагины импорта данных)": 1,
+      "вне 7-дневного окна экспертной секции (multi-agent-governance, 10 дней)": 1,
+      "нет подтверждённых новых декабрьских продуктовых событий у конкурентов сверх уже учтённого (OpenAI/Meta/xAI/Mistral/DeepSeek)": 0
+    }
+  },
+  "video_pipeline": {
+    "gemini": "не вызывался — ни один видео-кандидат не прошёл отбор (youtube.com полностью заблокирован на уровне CONNECT для RSS-discovery, WebSearch не дал ни одного видео с подтверждённой датой 13-19 дек у отслеживаемых экспертов)",
+    "frames": "skipped: видео-контента не было"
+  },
+  "degradation_note": "Сегодняшний прогон показал более полную блокировку, чем обычно: прямой WebFetch сработал ТОЛЬКО для доменов anthropic.com и claude.com — все остальные проверенные домены (openai.com, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, simonwillison.net, latent.space, oneusefulthing.org, datasette.io, arxiv.org, unite.ai, chatpaper.com, opentrain.ai, research.draconitic.com, youtube.com) вернули ENOTFOUND на уровне DNS/прокси, а не просто 403 отдельной страницы. HN algolia API — 403 на CONNECT, как и в прошлых прогонах. При этом `git clone` по https к github.com отработал штатно (через него получен simonwillisonblog-backup) — т.е. блокировка не тотальная, а специфична для HTTPS-прокси инструмента WebFetch/curl на произвольные домены. WebSearch как основной канал обнаружения отработал штатно и дал почти весь материал дня, включая опинионы с конкретными URL. Итог: 3 новости (2 из Anthropic, 1 продолжение сюжета Google) и 2 экспертных материала (обе статьи — Anthropic FlashProve и внешний arXiv-препринт), оба видео-направления сегодня пусты — это не единичный сбой, а продолжение многонедельного паттерна недоступности YouTube и большинства блогов экспертов из песочницы, сегодня дошедшее до полной недоступности почти всех доменов, кроме anthropic.com/claude.com/github.com. min_expert_total=5 не достигнут (2 из 5) — честно зафиксировано, а не натянуто дополнительными материалами."
+}

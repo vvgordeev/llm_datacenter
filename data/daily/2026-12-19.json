@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T05:20:00Z",
+  "news": [
+    {
+      "id": "2026-12-19-anthropic-safeguards-ai-research",
+      "cluster_id": "anthropic-safeguards-ai-research-block",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "Anthropic заблокирует в следующей модели Opus работы над предобучением LLM, чтобы замедлить ИИ-ускорение ИИ-исследований",
+        "en": "Anthropic will block its next Opus model from LLM pretraining research to slow AI-accelerated AI research"
+      },
+      "summary": {
+        "ru": "18 декабря сооснователь и ответственный за масштабирование Anthropic Сэм Маккэндлиш объявил, что следующая модель Opus будет отказываться от работы над данными предобучения, токенизаторами, архитектурами, оптимизаторами и масштабированием LLM любого размера; заблокированные задачи переключаются на более старую модель, а API-разработчики могут подключить этот fallback сами. Отдельно, начиная с Claude Fable 5.2, Anthropic меняет само обучение публичных моделей, чтобы замедлить их прогресс именно в LLM-исследованиях — это встроено в модель, а не фильтр поверх неё; RL и работа с кернелами пока не заблокированы. Непродуктовая ML-работа (фрод-детекция, рекомендательные системы) не затронута, а внутренние исследовательские модели Anthropic под эти ограничения не подпадают.",
+        "en": "On December 18, Anthropic co-founder and Responsible Scaling Officer Sam McCandlish announced that the next Opus model will refuse to work on LLM pretraining data, tokenizers, architectures, optimizers, and scaling at any model size; blocked requests fall back to an older model, and API developers can opt into that fallback themselves. Separately, since Claude Fable 5.2, Anthropic has been changing how it trains its public models to slow their progress specifically at LLM research — a change built into the model itself rather than a filter on top of it; reinforcement learning and kernel work aren't blocked yet. Non-LLM ML work (fraud detection, recommender systems) is unaffected, and Anthropic's internal research models aren't subject to these limits."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Меняет не продукт, а то, что компания разрешает с его помощью делать — первое публичное самоограничение такого рода у фронтир-лаборатории; затрагивает узкую, но влиятельную аудиторию (ИИ-исследователей и регуляторов), а не массового пользователя.",
+        "en": "Changes not the product but what the company allows it to be used for — the first public self-restriction of this kind at a frontier lab; it reaches a narrow but influential audience (AI researchers and regulators), not the mass user base."
+      },
+      "source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "opinions": [
+        {
+          "author": "Andrew Yoon (CivAI)",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "И 14-дневное ожидание Anthropic перед использованием новой модели для ИИ-исследований, и предложенный ею же законодательный интервал он считает «слишком быстрыми».",
+            "en": "Both Anthropic's own 14-day wait before using a new model for AI research, and the statutory interval it has proposed, are in his view \"too fast.\""
+          },
+          "url": "https://www.vktr.com/ai-market/anthropic-delays-its-next-model-asks-congress-for-ai-speed-limit/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Компания, использующая Claude API для непрофильного ML (например, обучения модели фрод-детекции или рекомендательной системы), ограничений не почувствует — блокируется только работа, напрямую продвигающая предобучение/архитектуры/оптимизаторы LLM; разработчик, которому Opus отказал в такой задаче, может через API явно включить fallback на более старую модель.",
+            "en": "A company using the Claude API for non-LLM ML work (say, training a fraud-detection or recommendation model) won't notice any restriction — only work that directly advances LLM pretraining, architectures, or optimizers is blocked; a developer whose Opus request gets refused on such a task can explicitly opt into the older-model fallback via the API."
+          },
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19-claude-browser-saved-logins",
+      "cluster_id": "anthropic-browser-agent-saved-logins",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "Claude научился сохранять логины для браузерных задач и сам находить коды двухфакторной аутентификации",
+        "en": "Claude can now save logins for browser tasks and find two-factor codes on its own"
+      },
+      "summary": {
+        "ru": "18 декабря Anthropic выкатила в бету сохранение входа на сайт прямо во время браузерной задачи Claude: облачный браузер сам вводит пароль при повторных визитах, а сам агент пароль не видит; по умолчанию каждый вход требует подтверждения passkey, опция «Always allow» разрешает входить без лишних вопросов. В тот же день для тарифов Team стал доступен (Pro/Max/Ultra уже имели) поиск кодов двухфакторной аутентификации: если сайт посреди задачи запрашивает код, Claude достаёт его из подключённого почтового ящика и подставляет сам, с подтверждением пользователя.",
+        "en": "On December 18, Anthropic shipped a beta letting users save a site login during a Claude browser task: the cloud browser then enters the password on later visits itself, while the agent never sees the password; by default every sign-in needs passkey approval, and an \"Always allow\" option lets it sign in without asking each time. The same day, two-factor code lookup reached Team plans (Pro/Max/Ultra already had it): when a site asks for a code mid-task, Claude pulls it from a connected mailbox and fills it in, with user approval."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Закрывает практический пробел автономного браузинга — раньше агент застревал на любом сайте с логином или 2FA; расширяет применимость на массу повседневных задач (бронирования, подписки, покупки) в рамках уже существующего подхода к браузерным агентам.",
+        "en": "Closes a practical gap in autonomous browsing — previously the agent got stuck on any site requiring login or 2FA; it broadens applicability to a mass of everyday tasks (bookings, subscriptions, purchases) within the existing approach to browser agents."
+      },
+      "source_url": "https://claude.com/changelog/saved-logins-for-browser-tasks",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Пользователь просит Claude регулярно проверять статус заказа на сайте доставки или управлять платной подпиской — раньше агенту пришлось бы запрашивать логин при каждом визите, теперь он входит сам после однократного сохранения входа с подтверждением passkey.",
+            "en": "A user asks Claude to regularly check an order's delivery status or manage a paid subscription — previously the agent would have to ask for the login on every visit; now it signs in on its own after the login is saved once with passkey approval."
+          },
+          "url": "https://claude.com/changelog/saved-logins-for-browser-tasks"
+        },
+        {
+          "text": {
+            "ru": "Во время оформления покупки или входа в сервис с обязательной двухфакторной аутентификацией Claude сам находит присланный на почту код, не прерывая задачу и не прося пользователя переключаться в почтовый клиент.",
+            "en": "While completing a purchase or signing in to a service that requires two-factor authentication, Claude finds the code sent to the user's mailbox on its own, without interrupting the task or asking the user to switch to their email client."
+          },
+          "url": "https://claude.com/changelog/claude-finds-verification-codes"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-19-google-gemini-agent-personal",
+      "cluster_id": "google-gemini-agent-business-rollout",
+      "models": ["google"],
+      "title": {
+        "ru": "Google бесплатно запускает Gemini-агента для личного использования в четырёх странах",
+        "en": "Google launches a free personal-use Gemini agent in four countries"
+      },
+      "summary": {
+        "ru": "14 декабря, через несколько дней после бизнес-версии, Google выкатил бесплатного «агента» в приложении Gemini для обычных пользователей — это не разовый чат, а непрерывный, проактивный ассистент в отдельной вкладке Agent, работающий поверх Gmail, Calendar, Drive и веба через функцию Personal Intelligence. Старт — в США, Канаде, Австралии и Южной Корее на Android, iOS, вебе, macOS и Windows; по заявлению Google, агент запрашивает подтверждение перед отправкой сообщения, правкой календаря, бронированием или оплатой.",
+        "en": "On December 14, days after the business version, Google rolled out a free 'agent' in the Gemini app for regular consumers — not a one-off chat but a continuous, proactive assistant in a dedicated Agent tab that works across Gmail, Calendar, Drive, and the web via a Personal Intelligence feature. It launched in the US, Canada, Australia, and South Korea on Android, iOS, web, macOS, and Windows; per Google, the agent asks for confirmation before sending a message, editing a calendar, booking, or paying."
+      },
+      "impact_score": 7,
+      "impact_reason": {
+        "ru": "Крупнейшая по охвату на сегодня бесплатная поставка проактивного личного ИИ-агента массовому потребителю — опирается на уже имеющийся у Google доступ к почте, календарю, паролям и платёжным картам миллиардов пользователей, что аналитики называют решающим дистрибуционным преимуществом перед стартапами.",
+        "en": "The largest-reach free shipment yet of a proactive personal AI agent to mass consumers — it leans on Google's existing access to the email, calendar, saved passwords, and payment cards of billions of users, which analysts call a decisive distribution advantage over startups."
+      },
+      "source_url": "https://www.androidauthority.com/google-gemini-agent-launch-3746276/",
+      "opinions": [
+        {
+          "author": "Android Headlines",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Отдать агенту доступ к почте, паролям и Google Pay «довольно страшно», даже если оплата каждый раз требует отдельного подтверждения.",
+            "en": "Handing an agent access to your inbox, passwords and Google Pay is \"pretty scary,\" even though Google Pay still needs approval every time."
+          },
+          "url": "https://www.androidheadlines.com/2026/12/googles-free-gemini-agent-wants-my-inbox-my-passwords-and-google-pay.html"
+        },
+        {
+          "author": "Remio",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Это «агент, которому нужен менеджер»: пользователь всё равно обязан следить за решениями, которые дорого стоят или трудно отменить.",
+            "en": "It's \"the agent that needs a manager\": the user still has to supervise decisions that are costly or hard to reverse."
+          },
+          "url": "https://www.remio.ai/articles/google-begins-its-personal-gemini-agent-launch"
+        },
+        {
+          "author": "9to5Google",
+          "stance": "positive",
+          "quote": {
+            "ru": "У Google уже есть почта, календарь, сохранённые пароли и карты пользователей, так что агент «выиграет просто потому, что он уже everywhere» — новому игроку такой доступ пришлось бы собирать по одному коннектору.",
+            "en": "Google already has users' email, calendar, saved passwords and cards, so the agent \"will win because it's already everywhere\" — a new entrant would have to win that same access one connector at a time."
+          },
+          "url": "https://9to5google.com/2026/12/15/googles-gemini-agent-will-win-because-its-already-everywhere/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "В Австралии на старте доступны проактивные утренние брифинги и звонки в организации (например, уточнить время работы) прямо во время оформления покупки, тогда как функция автоматических покупок пока ограничена США.",
+            "en": "At launch in Australia, the agent can send proactive morning briefings and call businesses (say, to confirm opening hours) while a shopping task is in progress, though the automated-shopping feature itself is still US-only."
+          },
+          "url": "https://itwire.com/business-it-news/data/googles-free-gemini-agent-arrives-in-australia-with-morning-briefs-and-phone-calls-while-shopping-stays-in-the-us-for-now"
+        },
+        {
+          "text": {
+            "ru": "Подключив Personal Intelligence к Gmail, Calendar и Drive, пользователь может поручить агенту самому составить ответ на письмо или перенести встречу, не формулируя задачу заново при каждом обращении.",
+            "en": "With Personal Intelligence connected to Gmail, Calendar and Drive, a user can have the agent draft a reply to an email or reschedule a meeting on its own, without restating the task from scratch each time."
+          },
+          "url": "https://www.datacamp.com/blog/gemini-agent"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-19-anthropic-flashprove-progress",
+      "type": "article",
+      "author": "Anthropic Research",
+      "title": {
+        "ru": "Прогресс FlashProve: как доказать, что сервер отвечает именно той моделью, которую обещал",
+        "en": "Progress on FlashProve: proving the server is really running the model it promised"
+      },
+      "url": "https://www.anthropic.com/research/progress-on-flashprove",
+      "summary": {
+        "ru": "Исследовательский прототип с открытым кодом строит криптографическое доказательство (zkSNARK), что ответ LLM соответствует заранее зафиксированным весам, не раскрывая сами веса; во втором раунде разработки появились сокрытие архитектуры, доказуемое применение safeguard-правил и контекст до 256k токенов, а пропускная способность прувера выросла в десятки раз — ценой 3–7-кратных накладных расходов и статистической, а не абсолютной гарантии совпадения модели.",
+        "en": "An open-source research prototype produces a cryptographic proof (zkSNARK) that an LLM's reply matches pre-committed weights without revealing them; this second round adds architecture hiding, provable safeguard enforcement, and context up to 256k tokens, with prover throughput up tens of times over — at the cost of 3–7x overhead and a statistical rather than absolute guarantee of model identity."
+      },
+      "note_page": "notes/articles/anthropic-flashprove-progress.html"
+    },
+    {
+      "id": "2026-12-19-fischetti-cg-lateral-prompting",
+      "type": "article",
+      "author": "Matteo Fischetti",
+      "title": {
+        "ru": "Consensus-Gated Lateral Prompting: «провокации» де Боно против тупиков в математических доказательствах",
+        "en": "Consensus-Gated Lateral Prompting: de Bono's \"provocations\" against stalls in mathematical discovery"
+      },
+      "url": "https://arxiv.org/pdf/2612.17067",
+      "summary": {
+        "ru": "Поверх обычного мультиагентного конвейера с формальной верификацией (Lean 4) добавлен слой, который включается только при застревании поиска и вбрасывает управляемую «провокацию» в духе латерального мышления де Боно — по аналогии со встряской в Variable Neighborhood Search. В контролируемых испытаниях выигрыш в точности доказательств статистически не подтверждён, зато параллельная обработка провокаций заметно сократила задержку решателя.",
+        "en": "A layer is added on top of an ordinary multi-agent pipeline with formal verification (Lean 4) that switches on only when the search stalls and injects a controlled de Bono-style lateral \"provocation\" — analogous to shaking in Variable Neighborhood Search. In controlled tests, the gain in proof accuracy wasn't statistically confirmed, but running provocations in parallel notably cut the solver's latency."
+      },
+      "note_page": "notes/articles/fischetti-cg-lateral-prompting.html"
+    }
+  ]
+}

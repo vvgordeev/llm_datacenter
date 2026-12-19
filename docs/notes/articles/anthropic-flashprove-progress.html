@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Anthropic — «Прогресс FlashProve» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Anthropic Research · 2026-12-17</span>
+      <span data-lang="en">Article digest · Anthropic Research · 2026-12-17</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Прогресс FlashProve: как доказать, что сервер отвечает именно той моделью, которую обещал</span>
+      <span data-lang="en">Progress on FlashProve: proving the server is really running the model it promised</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.anthropic.com/research/progress-on-flashprove" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Когда вы отправляете запрос через API, у вас нет способа проверить, что ответ действительно сгенерирован заявленной моделью: провайдер мог незаметно подменить веса на более дешёвую модель, исказить токены или вмешаться в вывод. Криптографические доказательства решают эту проблему в принципе, но классические zkSNARK-схемы слишком медленны для вывода LLM в продакшене. FlashProve — исследовательский прототип Anthropic с открытым кодом, который производит доказательство, что ответ модели соответствует заранее зафиксированным весам, не раскрывая сами веса; этот пост — отчёт о втором раунде разработки поверх ноябрьской версии.</span>
+      <span data-lang="en">When you send an API request, you have no way to check that the reply actually came from the model you were promised — a provider could quietly swap in a cheaper model, alter tokens, or tamper with the output. Cryptographic proofs solve this in principle, but classic zkSNARK schemes are far too slow for production LLM inference. FlashProve is Anthropic's open-source research prototype that produces a proof that a reply matches a pre-committed set of weights without revealing the weights themselves; this post reports a second round of work on top of the November release.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: пять шагов от обязательства до проверки</span><span data-lang="en">The method: five steps from commitment to verification</span></h2>
+    <p>
+      <span data-lang="ru">Протокол построен на commit-and-prove zkSNARK (sumcheck-протокол, тест близости и единственное криптографическое допущение — хеш-функция BLAKE2b как случайный оракул) и работает в пять шагов. (1) Провайдер один раз публикует криптографическое обязательство на секретные веса модели. (2) Сервер вывода отвечает пользователям как обычно, не дожидаясь никаких доказательств — задержка ответа не растёт. (3) Отдельный сервер пересчёта прогоняет зафиксированную модель по тем же промптам и ответам за один параллельный проход (prefill), что на порядки быстрее, чем генерация токен за токеном. (4) Этот же сервер строит доказательство с нулевым разглашением, что ответы лежат в пределах допустимого отклонения от вывода зафиксированной модели. (5) Клиент быстро проверяет доказательство — на 1000 токенов проверка занимает 0.3–0.6 секунды на одном ядре CPU. Ключевая инженерная идея, давшая основной прирост скорости: вычислительный след записывается побитно, для большинства битов в доказательство попадают только короткие контрольные суммы, а предвычисления (holography) ускоряют саму проверку.</span>
+      <span data-lang="en">The protocol is built on a commit-and-prove zkSNARK (a sumcheck protocol, a proximity test, and a single cryptographic assumption — the BLAKE2b hash function modeled as a random oracle) and runs in five steps. (1) The provider publishes a one-time cryptographic commitment to the secret model weights. (2) The inference server answers users as usual, without waiting for any proof — reply latency doesn't grow. (3) A separate recomputation server reruns the committed model over the same prompts and replies in one parallel pass (prefill), which is orders of magnitude faster than token-by-token generation. (4) That same server builds a zero-knowledge proof that the replies stay within an allowed bound of the committed model's output. (5) The client quickly checks the proof — at 1,000 tokens, verification takes about 0.3–0.6 seconds on a single CPU core. The key engineering idea behind most of the speedup: the computation trace is written bit by bit, only short checksums for most bits go into the proof, and precomputation ("holography") speeds up verification itself.</span>
+    </p>
+
+    <h2><span data-lang="ru">Что нового: скрытая архитектура, доказуемые safeguard'ы, длинный контекст</span><span data-lang="en">What's new: hidden architecture, provable safeguards, long context</span></h2>
+    <p>
+      <span data-lang="ru">Провайдер теперь может опубликовать не точную архитектуру, а класс допустимых архитектур, описанный на специальном DSL FlashCard, — доказательство не раскрывает, какая именно архитектура из класса использовалась (в демонстрации команда спрятала таким образом Llama 4 Maverick и NVIDIA Nemotron 3 Super). Отдельно появилась возможность доказать, что к запросу и ответу применялась конкретная спецификация safeguard'ов, не раскрывая её содержимое — то есть провайдер может подтвердить факт модерации, не обнажая правила фильтрации. Длина запроса, которую можно доказать, выросла с ~1000 токенов до 8000 (короткий режим) и 256 000 токенов (длинный режим). Пропускная способность прувера выросла с 110 до 3680 токенов/сек на одном H100 для запросов на 1000 токенов (2900 ток/сек с сокрытием архитектуры) — это достигнуто даже с моделями повышенной точности (10–12 бит). Накладные расходы сейчас составляют примерно 3–5× от стоимости prefill в vLLM (4–7× с сокрытием архитектуры).</span>
+      <span data-lang="en">A provider can now publish not an exact architecture but a class of allowed architectures, described in a dedicated DSL called FlashCard — the proof doesn't reveal which specific architecture in that class was used (as a demo, the team hid Llama 4 Maverick and NVIDIA's Nemotron 3 Super this way). Separately, a provider can now prove that a specific safeguard specification was applied to a request and reply without revealing its contents — confirming that moderation happened without exposing the filtering rules. The provable request length grew from about 1,000 tokens to 8,000 (short mode) and 256,000 tokens (long mode). Prover throughput rose from 110 to 3,680 tokens/sec on a single H100 for 1,000-token requests (2,900 tokens/sec with architecture hiding) — achieved even with higher-precision (10–12 bit) models. Overhead now runs roughly 3–5× vLLM's prefill cost (4–7× with architecture hiding).</span>
+    </p>
+
+    <h2><span data-lang="ru">Ограничения: близость — не тождество, а цена всё ещё велика</span><span data-lang="en">Limitations: closeness isn't identity, and the cost is still steep</span></h2>
+    <p>
+      <span data-lang="ru">Авторы честно перечисляют, где метод пока не работает как хотелось бы. Доказательство показывает, что ответ близок к тому, что выдала бы зафиксированная модель, а не то, что он идентичен ей, — это оставляет пространство для тонких манипуляций; например, близкий вариант той же модели в 4-битном квантовании может пройти проверку на обычном английском тексте, а много доказательств по разным промптам дают лишь статистическую, а не абсолютную уверенность. GPU-пруver протестирован, но не доказан формально, и zero-knowledge-тестирование не может исключить очень небольшие утечки — сами ответы, их тайминг и вывод safeguard-проверки всё ещё способны что-то выдать о модели. FlashCard поддерживает только те строительные блоки, которые реализованы в пруvere, а на синтетических нагрузках быстрый вариант занимает в 6–16 раз больше времени, чем обычное обслуживание в vLLM, для чатов — и в 160–190 раз больше для длинных агентных сессий. Протокол и код не проходили независимый аудит безопасности. Авторы прямо называют это исследовательским прототипом и перечисляют открытые задачи: сократить разрыв с нативным выводом, доказательства качества (evaluation), инструменты для аудиторов, доказуемое обучение и доказательства того, что именно не выполнялось.</span>
+      <span data-lang="en">The authors are candid about where the method still falls short. A proof shows a reply is close to what the committed model would produce, not that it's identical — leaving room for subtle manipulation; for instance, a close variant of the same model at 4-bit quantization can still pass the check on plain English text, and many proofs across prompts give statistical confidence rather than certainty. The GPU prover has been tested but not formally proven, and zero-knowledge testing can't rule out very small leaks — the replies themselves, their timing, and the safeguard-check output can still reveal something about the model. FlashCard only supports the building blocks the prover implements, and on synthetic workloads the fast variant takes 6–16× vLLM's normal serving time for chats and 160–190× for long agent sessions. The protocol and code haven't had an independent security audit. The authors call it a research prototype outright and list open problems: closing the gap to native inference, proofs of evaluation, auditor tooling, provable training, and proving what did not run.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по полному тексту статьи на anthropic.com/research — страница доступна напрямую (anthropic.com проходит через egress-прокси этого прогона).</span>
+      <span data-lang="en">Digest built from the article's full text on anthropic.com/research — the page is directly reachable (anthropic.com passes through this run's egress proxy).</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>
