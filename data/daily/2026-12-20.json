@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T05:10:57Z",
+  "news": [
+    {
+      "id": "2026-12-20-google-gemini-live-duplex-1",
+      "cluster_id": "google-gemini-live-duplex-1",
+      "models": [
+        "google"
+      ],
+      "title": {
+        "ru": "Google выпускает Gemini Live Duplex 1 — первую полнодуплексную голосо-видео модель",
+        "en": "Google launches Gemini Live Duplex 1, its first full-duplex voice-and-vision model"
+      },
+      "summary": {
+        "ru": "16 декабря Google представила две модели для голосового взаимодействия: Gemini Live 1 — обновлённую продакшен-модель для голосовых агентов (70+ языков, уже выходит в приложении Gemini) — и Gemini Live Duplex 1, первую у компании полнодуплексную модель, которая одновременно слушает, смотрит в камеру или на экран и говорит, без обмена репликами по очереди. Duplex 1 набрал 88.4% на Full-Duplex-Bench v1.5 (обработка перебиваний и сигналов слушания) и занял 1-е место в индексе Speech-to-Speech от Artificial Analysis; доступен разработчикам через Google AI Studio и Live Interactions API, пока в основном на английском.",
+        "en": "On December 16, Google introduced two voice-interaction models: Gemini Live 1 — an upgraded production model for voice agents (70+ languages, already rolling out in the Gemini app) — and Gemini Live Duplex 1, the company's first full-duplex model, which listens, watches a camera or screen, and talks all at once, without turn-taking. Duplex 1 scored 88.4% on Full-Duplex-Bench v1.5 (handling interruptions and listening cues) and ranked #1 on Artificial Analysis's Speech-to-Speech Index; it's available to developers via Google AI Studio and the Live Interactions API, for now mostly in English."
+      },
+      "impact_score": 7,
+      "impact_reason": {
+        "ru": "Первая модель, снимающая само разделение на реплики «говорю / слушаю» — меняет подход к голосовым и видео-ассистентам как к классу продукта, а не улучшает отдельную метрику внутри старого.",
+        "en": "First model to remove the turn-taking split between 'speaking' and 'listening' altogether — changes the approach to voice-and-vision assistants as a product class, not just a metric within the old one."
+      },
+      "source_url": "https://9to5google.com/2026/12/16/gemini-live-duplex-1/",
+      "opinions": [
+        {
+          "author": "Artificial Analysis",
+          "stance": "positive",
+          "quote": {
+            "ru": "Gemini Live Duplex 1 занимает 1-е место в индексе Speech-to-Speech (90.9), Gemini Live 1 — 3-е; при этом Duplex помечен как экспериментальный, а Live 1 — как доступный повсеместно (GA).",
+            "en": "Gemini Live Duplex 1 ranks #1 on the Speech-to-Speech Index (90.9), with Gemini Live 1 at #3; Duplex is flagged as experimental while Live 1 is marked generally available."
+          },
+          "url": "https://www.unite.ai/google-launches-gemini-live-duplex-1-for-real-time-ai-conversation/"
+        },
+        {
+          "author": "BuildFastWithAI (обзор)",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Обзор построен по документации, без собственных живых сессий и замеров задержки; для широких многоязычных продакшен-сценариев издание рекомендует в первую очередь Live 1, а не Duplex 1.",
+            "en": "The review is documentation-based, with no live test sessions or independent latency measurements run by the reviewer; for broad multilingual production use it recommends Live 1 first, not Duplex 1."
+          },
+          "url": "https://www.buildfastwithai.com/blogs/gemini-live-duplex-1-review"
+        },
+        {
+          "author": "9to5Google",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Duplex 1 сменил Gemini 4 Live всего через 14 дней после предыдущей аудио-модели; на момент публикации Google не сообщила, когда модель доберётся до потребительского приложения Gemini.",
+            "en": "Duplex 1 replaced Gemini 4 Live just 14 days after the previous audio model; as of publication Google hadn't said when it would reach the consumer Gemini app."
+          },
+          "url": "https://9to5google.com/2026/12/16/gemini-live-duplex-1/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Ассистент, который непрерывно «смотрит» в камеру телефона или на экран во время задачи (готовка, починка техники, обучение) и комментирует происходящее в реальном времени, не дожидаясь, пока пользователь закончит говорить.",
+            "en": "An assistant that continuously watches a phone camera or screen during a task (cooking, fixing a device, tutoring) and comments on what's happening in real time, without waiting for the user to finish talking."
+          },
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/"
+        },
+        {
+          "text": {
+            "ru": "Разработчики голосовых агентов для продакшена (много языков, предсказуемая задержка) используют Gemini Live 1, а не экспериментальный Duplex 1.",
+            "en": "Developers building production voice agents (many languages, predictable latency) reach for Gemini Live 1 rather than the experimental Duplex 1."
+          },
+          "url": "https://www.buildfastwithai.com/blogs/gemini-live-duplex-1-review"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-mistral-5-nano-flash-nemotron",
+      "cluster_id": "mistral-5-nano-flash-nemotron",
+      "models": [
+        "mistral"
+      ],
+      "title": {
+        "ru": "Mistral представляет Mistral 5 Nano и Flash — первые открытые модели, созданные совместно с Nvidia",
+        "en": "Mistral previews Mistral 5 Nano and Flash, its first open-weight models built jointly with Nvidia"
+      },
+      "summary": {
+        "ru": "17 декабря Mistral выпустила превью двух открытых моделей — Mistral 5 Flash (422 млрд параметров, 24 млрд активных) и Mistral 5 Nano (95 млрд, 6.7 млрд активных) — с окном контекста 1М токенов, первый совместный результат Nemotron Coalition с Nvidia. Flash по индексу Artificial Analysis Intelligence Index (40.4) идёт почти вровень с DeepSeek V4.1-Flash-1214 (40.6); Nano умещается на одной GPU H100/H200, Flash требует 8×H100 или аналог. Лицензия (Mistral 5 Ecosystem Open-Weight License) требует отдельного платного соглашения для компаний с выручкой свыше $1 млрд и, по ряду сообщений, для API-реселлеров.",
+        "en": "On December 17, Mistral released previews of two open-weight models — Mistral 5 Flash (422B parameters, 24B active) and Mistral 5 Nano (95B, 6.7B active) — with a 1M-token context window, the first joint output of Nvidia's Nemotron Coalition. Flash scores 40.4 on the Artificial Analysis Intelligence Index, nearly matching DeepSeek V4.1-Flash-1214's 40.6; Nano fits on a single H100/H200 GPU, Flash needs 8×H100 or equivalent. The license (Mistral 5 Ecosystem Open-Weight License) requires a separate paid agreement for companies above $1B in revenue and, per some reports, for API resellers too."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Первая открытая модель-результат межлабораторной коалиции (Nvidia + Mistral), конкурентоспособная с лучшими открытыми моделями вне Китая — заметное развитие в рамках открытых весов, но не смена подхода к использованию LLM как таковая.",
+        "en": "First open-weight model to come out of a cross-lab coalition (Nvidia + Mistral), competitive with the best open models outside China — a notable advance within the open-weight approach rather than a new way of using LLMs altogether."
+      },
+      "source_url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+      "opinions": [
+        {
+          "author": "Arthur Mensch (CEO Mistral)",
+          "stance": "positive",
+          "quote": {
+            "ru": "Открытые фронтир-модели — это то, как ИИ становится настоящей платформой; закрытые модели дают провайдерам «колоссальный рычаг влияния» на бизнес, который на них полагается.",
+            "en": "Open frontier models are how AI becomes a true platform; closed models give providers 'immense leverage' over the businesses that depend on them."
+          },
+          "url": "https://thenextweb.com/news/mistral-ceo-open-source-enterprise-warning"
+        },
+        {
+          "author": "Implicator.ai",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Лицензии Mistral, завязанные на порог выручки, издание называет «трюком с открытым исходным кодом»: хорошая модель, закрытая порогом дохода, которую всё равно называют свободой — критика нацелена на более ранний Devstral 2, но тот же механизм описан и у Mistral 5.",
+            "en": "Mistral's revenue-gated licenses are what the outlet calls an 'open-source trick': a good model gated behind a revenue cap and still called freedom — the critique targets the earlier Devstral 2 license, but the same mechanism is reported for Mistral 5."
+          },
+          "url": "https://www.implicator.ai/mistrals-open-source-trick-build-a-great-model-gate-it-behind-revenue-caps-call-it-freedom/"
+        },
+        {
+          "author": "AlphaSignal",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Контекстное окно 1М токенов у открытых весов такого размера пока редкость — издание выделяет именно это, а не абсолютный балл по бенчмаркам, как главную особенность релиза.",
+            "en": "A 1M-token context window at this size is still rare for open weights — the outlet singles this out, rather than the raw benchmark score, as the release's main distinguishing feature."
+          },
+          "url": "https://alphasignal.ai/news/mistral-drops-mistral-5-nano-and-flash-with-1m-token-context-windows"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Mistral 5 Nano умещается на одной GPU H100/H200 — вариант для локального/он-прем развёртывания небольшой командой без мультисерверной инфраструктуры.",
+            "en": "Mistral 5 Nano fits on a single H100/H200 GPU — an option for local or on-prem deployment by a small team without multi-server infrastructure."
+          },
+          "url": "https://www.datastudios.org/post/mistral-5-flash-nano-api-pricing-0-21-input-0-60-output-1m-context"
+        },
+        {
+          "text": {
+            "ru": "Mistral 5 Flash как открытая альтернатива DeepSeek V4.1-Flash для агентных задач при сопоставимом бенчмарк-результате.",
+            "en": "Mistral 5 Flash as an open-weight alternative to DeepSeek V4.1-Flash for agentic workloads at a comparable benchmark score."
+          },
+          "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-20-meta-muse-image-video-2",
+      "cluster_id": "meta-muse-image-video-2",
+      "models": [
+        "meta"
+      ],
+      "title": {
+        "ru": "Meta выпускает Muse Image 2 и Muse Video 2 — обновлённые модели генерации изображений и видео",
+        "en": "Meta launches Muse Image 2 and Muse Video 2, its upgraded image and video generation models"
+      },
+      "summary": {
+        "ru": "16 декабря подразделение Meta Superintelligence Labs выпустило Muse Image 2 (выше реалистичность, точность деталей, устойчивость персонажей) и Muse Video 2 (клипы до 30 секунд с нативно синхронизированным звуком, которые можно донастраивать и склеивать в более длинные ролики) через Meta Model API и приложение Muse; цены $0.01 за изображение и $0.08 за секунду видео. По данным Meta, Muse Video 2 лидирует в 4 из 5 видео-рейтингов Artificial Analysis.",
+        "en": "On December 16, Meta's Superintelligence Labs released Muse Image 2 (stronger realism, factual detail, character consistency) and Muse Video 2 (clips up to 30 seconds with natively synced audio, editable and chainable into longer sequences) via the Meta Model API and the Muse app, priced at $0.01 per image and $0.08 per second of video. Per Meta, Muse Video 2 leads 4 of 5 Artificial Analysis video leaderboards."
+      },
+      "impact_score": 4,
+      "impact_reason": {
+        "ru": "Заметное улучшение внутри уже существующего подхода (генерация изображений и видео), не меняющее сами сценарии использования LLM; широкая потребительская аудитория, но ограниченная предметная область.",
+        "en": "A solid improvement within an already-existing approach (image/video generation), not a change in how LLMs are used; broad consumer reach but a narrow domain."
+      },
+      "source_url": "https://www.testingcatalog.com/meta-releases-muse-image-2-and-muse-video-2-on-muse-and-apis/",
+      "opinions": [
+        {
+          "author": "Meta (по данным Artificial Analysis)",
+          "stance": "positive",
+          "quote": {
+            "ru": "Muse Video 2 лидирует в 4 из 5 рейтингов Artificial Analysis по видео; Muse Image 2 в эти рейтинги пока не включена.",
+            "en": "Muse Video 2 leads 4 of Artificial Analysis's 5 video leaderboards; Muse Image 2 hasn't been ranked on those boards at all."
+          },
+          "url": "https://www.testingcatalog.com/meta-releases-muse-image-2-and-muse-video-2-on-muse-and-apis/"
+        },
+        {
+          "author": "Kompozy (обзор)",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Обзор ставит Muse Image 2 оценку 3.8/5: работоспособный генератор с понятными границами применимости, не прорыв.",
+            "en": "The review rates Muse Image 2 3.8/5: a capable generator with clearly bounded scope, not a breakthrough."
+          },
+          "url": "https://kompozy.io/reviews/meta-muse-image-2"
+        },
+        {
+          "author": "The Decoder",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Издание указывает на нерешённую проблему всей линейки Muse Image: возможность генерировать изображения людей по их имени пользователя в Instagram без согласия — вопрос поднимался к версии 1 и остаётся открытым.",
+            "en": "The outlet flags an unresolved issue across the Muse Image line: the ability to generate images of people from their Instagram username without consent — raised against version 1 and still unaddressed."
+          },
+          "url": "https://the-decoder.com/muse-image-is-technically-impressive-but-metas-use-of-instagram-photos-raises-questions/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Instagram Stories: функция Restyle превращает обычное фото в короткую анимацию на основе Muse Video 2.",
+            "en": "Instagram Stories: the Restyle feature turns an ordinary photo into a short animation powered by Muse Video 2."
+          },
+          "url": "https://www.testingcatalog.com/meta-releases-muse-image-2-and-muse-video-2-on-muse-and-apis/"
+        },
+        {
+          "text": {
+            "ru": "Склейка нескольких 30-секундных клипов Muse Video 2 в более длинный ролик с сохранением персонажа и голоса между сценами.",
+            "en": "Chaining several 30-second Muse Video 2 clips into a longer sequence while keeping the same character and voice across scenes."
+          },
+          "url": "https://digitaltrends.com/computing/muse-video-2-turns-rough-ideas-into-polished-videos-you-can-keep-refining-with-muse"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-20-willison-astra-video-cpp",
+      "type": "article",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "GPT-6.3 Astra — зверь в создании видео и 3D-моделей",
+        "en": "GPT-6.3 Astra is a beast at video creation and 3D modeling"
+      },
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "summary": {
+        "ru": "Astra «снимает видео» вообще без видеомодели: генерирует шесть опорных изображений и пишет с нуля C++/Python/JS-проект (физика слёз, процедурная анимация, звук и музыка кодом), который их оживляет — приём работает и в игровых проектах, и в Blender, но ломается там, где камера не задана заранее.",
+        "en": "Astra 'shoots video' with no video model at all: it generates six reference images and writes a C++/Python/JS project from scratch (tear physics, procedural animation, code-driven sound and music) that brings them to life — the trick works for game projects and in Blender too, but breaks down wherever no single camera shot is specified in advance."
+      },
+      "note_page": "notes/articles/willison-astra-video-cpp.html"
+    },
+    {
+      "id": "2026-12-20-aiexplained-astra-model7",
+      "type": "video",
+      "author": "AI Explained",
+      "title": {
+        "ru": "Astra-6.3, «Модель 7» и гонка ускорения ИИ-исследований",
+        "en": "Astra-6.3, Model 7, and Hyper-Acceleration"
+      },
+      "url": "https://www.youtube.com/watch?v=7GZkLqD6qJg",
+      "summary": {
+        "ru": "Разбор двух новых тестов — BounceBench (физическая интуиция) и Integrity Bench (честное признание ошибок, «whistle-swallowing») — показывает, что модели декабря 2026 обгоняют друг друга в привычных бенчмарках быстрее, чем учатся вести себя предсказуемо за пределами знакомых задач; отдельно — разбор внутреннего отчёта Anthropic о самоускорении ИИ-исследований и интервью с Дарио Амодеи.",
+        "en": "A look at two new benchmarks — BounceBench (physical common sense) and Integrity Bench (honestly admitting mistakes, 'whistle-swallowing') — shows December 2026's models outpacing each other on familiar leaderboards faster than they're learning to behave predictably outside familiar tasks; plus a walkthrough of an internal Anthropic report on AI research self-acceleration and an interview with Dario Amodei."
+      },
+      "note_page": "notes/videos/aiexplained-astra-model7-hyperaccel.html"
+    }
+  ]
+}

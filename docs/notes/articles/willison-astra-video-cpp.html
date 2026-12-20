@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: как GPT-6.3 Astra «снимает видео» без видеомодели — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Simon Willison · 2026-12-13</span>
+      <span data-lang="en">Article digest · Simon Willison · 2026-12-13</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Как GPT-6.3 Astra «снимает видео» без видеомодели: шесть кадров, C++-движок анимации и физика слёз</span>
+      <span data-lang="en">How GPT-6.3 Astra "shoots video" without a video model: six stills, a C++ animation engine, and tear physics</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://simonwillison.net/2026/Dec/13/astra-is-a-beast/" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Спустя 48 часов после выхода GPT-6.3 Astra от OpenAI Саймон Уиллисон заметил, что модель неожиданно сильна в 2D/3D-анимации и моделировании — притом что OpenAI ранее в этом году свернула отдельную видеомодель Sora. Разгадка не в новой видеомодели, а в том, как Astra решает задачу «сними видео» вообще без неё: комбинируя обычную генерацию статичных изображений с написанием рабочего кода.</span>
+      <span data-lang="en">Forty-eight hours after OpenAI's GPT-6.3 Astra went live, Simon Willison noticed it was unexpectedly good at 2D/3D animation and modeling — even though OpenAI retired its dedicated video model, Sora, earlier this year. The trick isn't a new video model at all: it's how Astra solves "make me a video" without one, by combining ordinary still-image generation with writing actual code.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: шесть картинок плюс самодельный движок анимации</span><span data-lang="en">The method: six stills plus a homemade animation engine</span></h2>
+    <p>
+      <span data-lang="ru">На тестовый запрос «сделай максимально AI-слоп видео» Astra сначала сгенерировала шесть опорных изображений через инструмент <code>image_gen</code> — каждое представляет собой «триптих» из трёх панелей сюжета — а затем написала с нуля полноценный проект: 1635 строк C++, 660 строк Python и 158 строк JavaScript, который и оживляет эти статичные картинки. Внутри — специализированные модули под конкретные эффекты: отдельный файл с симуляцией жидкости для слёз персонажа, процедурная генерация вращающихся монет и банкнот, код, который вырезает и деформирует ноги пеликана на изображении, чтобы создать иллюзию кручения педалей. Озвучка идёт через движок синтеза речи Flite (вызванный из Python через ctypes), музыка — через FluidSynth с готовым саундфонтом, субтитры прожигаются отдельным Node-скриптом.</span>
+      <span data-lang="en">Given the test prompt "make the most AI-slop video you possibly can," Astra first generated six reference images through the <code>image_gen</code> tool — each a three-panel "triptych" of the story beats — and then wrote a complete project from scratch: 1,635 lines of C++, 660 of Python, and 158 of JavaScript, which is what actually brings those stills to life. Inside are effect-specific modules: a dedicated fluid-simulation file for the character's tears, procedural generation of spinning coins and fluttering banknotes, code that cuts out and deforms a pelican's legs in an image to fake a pedaling motion. Narration runs through the Flite speech-synthesis engine (called from Python via ctypes), music through FluidSynth with a bundled soundfont, and captions are burned in by a separate Node script.</span>
+    </p>
+
+    <h2><span data-lang="ru">Тот же приём — в играх и в Blender</span><span data-lang="en">The same trick, applied to games and Blender</span></h2>
+    <p>
+      <span data-lang="ru">Уиллисон прогнал Astra (через Codex) на своём уже существующем RTS-проекте Battle Drones и попросил «улучшить графику и добавить веселья» — модель добавила аркадный режим, новые визуальные эффекты (следы от гусениц танков) и переработала экран запуска. Похожий эксперимент с Blender — «сделай реалистичное 3D-видео кากапо, сначала найди референсы в интернете» — показал и предел подхода: модель уделила внимание только тем частям 3D-модели птицы, которые видны в кадре итогового ролика (ноги и часть тела отсутствуют вовсе), то есть оптимизировала не полноценный переиспользуемый ассет, а именно конкретный снятый ракурс.</span>
+      <span data-lang="en">Willison ran Astra (via Codex) on his existing Battle Drones RTS project and asked it to "improve the graphics and add fun" — it added an arcade mode, new visual effects (tank tread marks), and redesigned the launch screen. A parallel Blender experiment — "make a realistic 3D video of a kākāpō, research reference images online first" — exposed the approach's limit: the model only bothered modeling the parts of the bird's 3D mesh visible in the final shot (legs and part of the body are simply missing), meaning it optimized for the one camera angle it was asked to render rather than a complete, reusable asset.</span>
+    </p>
+
+    <h2><span data-lang="ru">Один и тот же почерк у десятков независимых пользователей</span><span data-lang="en">The same fingerprint across dozens of independent users</span></h2>
+    <p>
+      <span data-lang="ru">В статье собраны примеры других людей, получивших тем же способом: трёхмерный сад на Three.js с 38 219 деревьями, реконструкция реальных бань Sutro в Blender, заброшенный бассейн, который можно «обойти» прямо в браузере, голосовое управление музыкальным видеоклипом. Уиллисон отмечает, что у игровых проектов, сделанных Astra, за несколько дней успел сложиться узнаваемый визуальный почерк экранов запуска — настолько, что разные авторы независимо друг от друга получали почти одинаковый стиль меню.</span>
+      <span data-lang="en">The post collects examples from other people who got the same result: a Three.js garden scene with 38,219 trees, a Blender recreation of San Francisco's real Sutro Baths, an abandoned swimming pool you can walk through in the browser, a voice-controlled music video. Willison notes that within days of release, Astra's game-menu outputs had already developed a recognizable visual fingerprint — distinct enough that different people, working independently, ended up with near-identical menu styling.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда это применимо и в чём ограничение</span><span data-lang="en">When this applies, and where it falls short</span></h2>
+    <p>
+      <span data-lang="ru">Это существенно для любой оценки заявлений про «генерацию видео» у моделей без выделенной видео-архитектуры: результат собирается не из обученного видео-приора, а из пары «генерация картинок + написание программного кода», что даёт почти неограниченную гибкость (точная физика, произвольные эффекты, любая длительность) ценой того, что каждый ролик — это заново написанный и скомпилированный проект, а не вызов готовой модели. Ограничение, которое статья фиксирует явно: там, где модели не дан конкретный кадр для ориентира (полноценный 3D-ассет, а не одна отрендеренная сцена), результат остаётся неполным.</span>
+      <span data-lang="en">That matters for evaluating any claim that a model "generates video" without a dedicated video architecture: the output is assembled not from a trained video prior but from a pairing of image generation and code-writing, which buys near-unlimited flexibility (exact physics, arbitrary effects, any duration) at the cost of each clip being a freshly written and compiled project rather than one call to a ready-made model. The limit the article spells out directly: wherever the model isn't given one specific shot to target — a full reusable 3D asset rather than a single rendered scene — the result stays incomplete.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T05:10:57Z",
+  "sources": [
+    {
+      "source": "anthropic.com/news (direct WebFetch)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "доступен напрямую (единственный вендорский блог, который открылся без ENOTFOUND сегодня). Самая свежая запись — 18 дек ('Expanding our safeguards on AI research'), уже опубликована в прогоне 2026-12-19. Заголовок 'December 20, 2026' присутствует на странице, но без статьи под ним — новых событий от Anthropic на момент сбора нет"
+    },
+    {
+      "source": "openai.com/news (direct)",
+      "status": "blocked",
+      "candidates": 2,
+      "note": "ENOTFOUND; WebSearch x2 — GPT-6.3 Astra (11 дек, дубль, опубликован 2026-12-14) и таргетированная дата retirement GPT-5.6 Sol/Terra (23 дек) — отклонена как анонс вывода модели из эксплуатации, не новая функция/подход"
+    },
+    {
+      "source": "blog.google/technology/google-deepmind (direct)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "ENOTFOUND; WebSearch x2 — Gemini Live 1 / Gemini Live Duplex 1 (16 дек, первая полнодуплексная модель) — новый кандидат, включён"
+    },
+    {
+      "source": "ai.meta.com/blog (direct)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "ENOTFOUND; WebSearch x2 — Muse Image 2 / Muse Video 2 (16 дек) — новый кандидат, включён"
+    },
+    {
+      "source": "x.ai/news (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND; WebSearch x2 — единственное упоминание 'Grok 1.6T' опирается на один источник (EU-реестр) и не подтверждено собственной документацией xAI; отклонено как неподтверждённый слух, как и в прошлых прогонах"
+    },
+    {
+      "source": "mistral.ai/news (direct)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "ENOTFOUND; WebSearch x2 — Mistral 5 Nano/Flash (17 дек, первый результат Nemotron Coalition с Nvidia) — новый кандидат, включён. Сама официальная страница анонса недостижима (ENOTFOUND на mistral.ai), источник в данных — TechCrunch"
+    },
+    {
+      "source": "api-docs.deepseek.com/news (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND; WebSearch x2 — V4.1-Flash-1214 (14 дек) уже опубликован 2026-12-17, новых релизов не нашлось; IPO-новости отклонены как не продуктовые"
+    },
+    {
+      "source": "Qwen / Alibaba",
+      "status": "skipped",
+      "candidates": 0,
+      "note": "enabled: false в config/sources.yaml — не обходился по контуру основного прохода (проверен попутно через расширенный поиск: Qwen3.8-Max/Qwen4-Max, не корроборировано одним надёжным источником и всё равно вне скоупа конфига)"
+    },
+    {
+      "source": "HN algolia API",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "403 на CONNECT (agent proxy), подтверждено прямым curl: 'connect_rejected, HTTP 403'. WebSearch site:news.ycombinator.com LLM — ни одного результата с датой декабря 2026, только старые треды"
+    },
+    {
+      "source": "aggregators (smol.ai / TLDR AI / Simon Willison linkblog)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND на все три напрямую; WebSearch по содержимому за 19-20 дек не дал профильного выпуска (индекс отстаёт, свежие выпуски не проиндексированы)"
+    },
+    {
+      "source": "reddit/X (через WebSearch)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "по r/LocalLLaMA нашёлся только пост-зеркало анонса Nemotron Coalition (контент уже учтён через Mistral); отдельных новых кандидатов не дал"
+    },
+    {
+      "source": "Simon Willison (прямой WebFetch + simonwillisonblog-backup)",
+      "status": "ok",
+      "candidates": 1,
+      "note": "simonwillison.net напрямую — ENOTFOUND; git clone simonwillisonblog-backup отработал штатно. blog_entry (полноценные статьи): самая свежая — 'GPT-6.3 Astra is a beast at video creation and 3D modeling' (13 дек, ровно на границе 7-дневного окна) — включена в экспертный раздел. blog_blogmark за 14-19 дек — все про Datasette Advent (без LLM-составляющей существенной для метода), отклонены как не по теме"
+    },
+    {
+      "source": "Andrej Karpathy / AI Explained / Matt Wolfe / Nate Herk / Matt Pocock (YouTube RSS → WebSearch)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "youtube.com и www.youtube.com — CONNECT 403 на RSS-ленты (подтверждено WebFetch) и на yt-dlp (подтверждено curl/yt-dlp, 8 попыток). WebSearch нашёл по AI Explained видео 'Astra-6.3, Model 7, and Hyper-Acceleration' (17 дек, подтверждено через ai-tldr.dev и перекрёстный поиск по названию) — единственный видео-кандидат с надёжной датой; для Karpathy/Wolfe/Herk/Pocock не нашлось ни одной загрузки с подтверждённой датой 13-20 дек"
+    },
+    {
+      "source": "Latent Space",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "latent.space/www.latent.space — ENOTFOUND; WebSearch — архив/sitemap показывает выпуски не позже ноября 2026, декабрьского issue не нашлось"
+    },
+    {
+      "source": "Ethan Mollick / One Useful Thing",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "oneusefulthing.org — ENOTFOUND; WebSearch — архив показывает посты по начало декабря без точных дат для последних записей ('Freeing the chatbot' без подтверждённой даты); не включено без подтверждения"
+    },
+    {
+      "source": "расширенный поиск (широкая сеть: thorstenball.com, seangoedecke.com, 'лучшая статья/видео недели')",
+      "status": "ok",
+      "candidates": 0,
+      "note": "найдены содержательные кандидаты (Thorsten Ball 'Joy & Curiosity', Sean Goedecke 'Don't build tools for AI agents'), но ни для одного не подтверждена дата публикации в пределах 7-дневного окна — отклонены, чтобы не гадать с датами"
+    }
+  ],
+  "totals": {
+    "candidates": 7,
+    "published": 3,
+    "rejected": {
+      "дубль с предыдущими прогонами (GPT-6.3 Astra, DeepSeek V4.1-Flash-1214)": 2,
+      "анонс вывода модели из эксплуатации, не новая функция (GPT-5.6 Sol/Terra retirement)": 1,
+      "неподтверждённый слух/один источник (Grok 1.6T, 'Gemini Decision 2')": 2,
+      "вне 7-дневного окна экспертной секции или дата не подтверждена (Ethan Mollick, Latent Space, Thorsten Ball, Sean Goedecke, Karpathy/Wolfe/Herk/Pocock видео)": 1
+    }
+  },
+  "video_pipeline": {
+    "gemini": "ok — gemini_video.py успешно проанализировал видео AI Explained по URL (generativelanguage.googleapis.com достижим и сам скачивает видео на стороне Google, в обход egress-прокси этой песочницы)",
+    "frames": "skipped: youtube.com полностью заблокирован на уровне CONNECT (403) для yt-dlp/extract_frames.py, несмотря на установленные через pip yt-dlp 2026-свежей версии и imageio-ffmpeg; конспект видео опубликован без кадров с пометкой на странице"
+  },
+  "degradation_note": "Сетевая деградация сегодня даже шире, чем в прошлых прогонах: прямой WebFetch сработал ТОЛЬКО для anthropic.com — все остальные проверенные домены (openai.com, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, simonwillison.net, www.oneusefulthing.org, www.latent.space, ai-tldr.dev, hn.algolia.com через WebFetch, www.youtube.com) вернули ENOTFOUND/403 на уровне DNS или CONNECT прокси, не просто 403 отдельной страницы. YouTube заблокирован тотально — и для RSS-discovery, и для yt-dlp (стриминг и даже листинг каналов), что впервые за несколько прогонов не позволило получить ни одного кандидата через RSS по 5 видео-экспертам конфига; весь видео-контент дня (1 позиция) найден через WebSearch по конкретным темам дня. При этом git clone к github.com и вызовы Gemini API (generativelanguage.googleapis.com) отработали штатно — блокировка специфична для произвольных внешних доменов через HTTPS-прокси инструментов WebFetch/curl/yt-dlp, а не тотальна. Итог: 3 новости (все — новые сюжеты, ни одного продолжения) и 2 экспертных материала (1 статья + 1 видео) против целевых min_expert_total=5 — зафиксировано честно, экспертный раздел сегодня недобран, а не натянут дополнительными материалами с неподтверждёнными датами."
+}
