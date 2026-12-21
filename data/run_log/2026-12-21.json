@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T06:40:00Z",
+  "sources": [
+    {
+      "source": "anthropic.com/news (direct WebFetch)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "Доступен напрямую. Самая свежая запись — 18 дек ('Expanding our safeguards on AI research'), уже опубликована в прогоне 2026-12-19. Заголовок 'December 21, 2026 — Science' присутствует, но без статьи под ним на момент сбора"
+    },
+    {
+      "source": "openai.com/news (direct)",
+      "status": "blocked",
+      "candidates": 2,
+      "note": "ENOTFOUND; WebSearch x3 — GPT-Live-1.2 (18 дек, полнодуплексное видео+голос) — новый кандидат, включён; GPT-6.3 Astra — дубль, опубликован ранее (2026-12-14); retirement GPT-5.6 Sol/Terra (23 дек) — отклонён как вывод модели из эксплуатации, не новая функция"
+    },
+    {
+      "source": "blog.google/technology/google-deepmind + deepmind.google (direct)",
+      "status": "blocked",
+      "candidates": 2,
+      "note": "ENOTFOUND на оба домена; WebSearch x3 — Gemini Decision 2 (15 дек, модель-классификатор с вероятностями вместо текста) — новый кандидат, включён (ранее в прогоне 2026-12-20 отклонён как неподтверждённый слух с одним источником; сегодня подтверждён множественными независимыми источниками + реальный тред HN id=50911482 через зеркало); Gemini Live Duplex 1 — дубль, опубликован 2026-12-20"
+    },
+    {
+      "source": "ai.meta.com/blog (direct)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "ENOTFOUND; WebSearch x2 — Muse Image 2/Video 2 — дубль, опубликован 2026-12-20; 'Meta One' упоминается в годовом обзоре, но сам сервис запущен ещё в сентябре 2026 — не новость дня, отклонён"
+    },
+    {
+      "source": "x.ai/news + docs.x.ai (direct)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND; WebSearch x2 — единственное упоминание 'Grok 1.6T' по-прежнему опирается на один источник (EU-реестр) и не подтверждено собственной документацией xAI; отклонено как неподтверждённый слух, как и в прошлых прогонах. Новых точечных релизов (Grok Build 2.0.x) без продуктовой сути не найдено"
+    },
+    {
+      "source": "mistral.ai/news + docs.mistral.ai (direct)",
+      "status": "blocked",
+      "candidates": 2,
+      "note": "ENOTFOUND на оба домена; WebSearch x3 — Mistral Workflows переходят из Public Preview в General Availability (17 дек, оркестрация на Temporal, именованные клиенты ASML/ABANCA/CMA-CGM/France Travail/La Banque Postale/Moeve) — новый кандидат, включён с невысоким impact_score (продукт тот же, что в превью с апреля); Mistral 5 Nano/Flash — дубль, опубликован 2026-12-20"
+    },
+    {
+      "source": "api-docs.deepseek.com/news (direct)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "ENOTFOUND; WebSearch x2 — V4.1-Flash-1214 дубль (опубликован 2026-12-17); слух о 'DeepSeek 4.2 Flash в канареечном тестировании' (14 дек) — один источник, без официального подтверждения, отклонён"
+    },
+    {
+      "source": "Qwen / Alibaba",
+      "status": "skipped",
+      "candidates": 0,
+      "note": "enabled: false в config/sources.yaml — не обходился по контуру основного прохода"
+    },
+    {
+      "source": "HN algolia API",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "403 на CONNECT (agent proxy). Прямой curl и WebFetch news.ycombinator.com тоже ENOTFOUND. Нужный тред (Gemini Decision 2, id=50911482) найден через стороннее зеркало zeli.app (тоже ENOTFOUND напрямую, но контент получен через WebSearch по самому зеркалу)"
+    },
+    {
+      "source": "aggregators (smol.ai / TLDR AI / Simon Willison linkblog)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND на все три напрямую; WebSearch — индекс smol.ai отстаёт (последние найденные выпуски — январь 2026), TLDR AI по датам конца декабря не проиндексирован, выпусков за 19-20 дек не нашлось"
+    },
+    {
+      "source": "reddit/X (через WebSearch)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "Отдельных новых кандидатов не дал; реакции на GPT-Live-1.2 найдены через агрегацию Digg (использованы как opinions), отдельного треда r/OpenAI не найдено"
+    },
+    {
+      "source": "Simon Willison (git clone simonwillisonblog-backup)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "Клон отработал штатно (simonwillison.net напрямую — ENOTFOUND). Последняя полноценная статья (blog_entry) — 13 дек, уже опубликована в прогоне 2026-12-20. Блогмарки 14-20 дек — весь контент про Datasette Advent calendar, без LLM-содержания; новых кандидатов не дал"
+    },
+    {
+      "source": "Latent Space",
+      "status": "ok",
+      "candidates": 1,
+      "note": "latent.space — ENOTFOUND напрямую; через WebSearch найден эпизод 'The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain' (17 дек) — про подходы к инженерии агентов (буквальное следование цели, always-on агенты, governance); включён в экспертный раздел"
+    },
+    {
+      "source": "Andrej Karpathy / AI Explained / Matt Wolfe / Nate Herk / Matt Pocock (YouTube RSS → WebSearch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "www.youtube.com — CONNECT 403 на RSS и curl (подтверждено явной проверкой кода). WebSearch по каждому из 5 каналов не нашёл ни одной загрузки с подтверждённой датой 14-21 дек (ближайшие найденные — Matt Wolfe 9 и 11 дек, вне 7-дневного окна; AI Explained/Karpathy/Herk/Pocock — последние найденные видео старше недели)"
+    },
+    {
+      "source": "Ethan Mollick / One Useful Thing",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "oneusefulthing.org — ENOTFOUND; WebSearch — архив индексирован до октября, декабрьский пост не найден (есть только интервью о нём в Fast Company и Wharton-подкасте, без собственного текста с датой в окне)"
+    },
+    {
+      "source": "расширенный поиск (Thorsten Ball, Sean Goedecke, 'AI news digest <дата>', 'best LLM article this week')",
+      "status": "ok",
+      "candidates": 0,
+      "note": "Найдены авторы и темы (Thorsten Ball 'Joy & Curiosity', Sean Goedecke теги по ИИ), но ни для одного материала не подтверждена дата публикации в пределах 7-дневного окна — отклонены, чтобы не гадать с датами"
+    }
+  ],
+  "totals": {
+    "candidates": 11,
+    "published": 3,
+    "rejected": {
+      "дубль с предыдущими прогонами (GPT-6.3 Astra, Gemini Live Duplex 1, Muse Image/Video 2, Mistral 5 Nano/Flash, DeepSeek V4.1-Flash-1214)": 5,
+      "анонс вывода модели из эксплуатации, не новая функция (GPT-5.6 Sol/Terra retirement)": 1,
+      "неподтверждённый слух/один источник (Grok 1.6T, DeepSeek 4.2 Flash canary)": 2,
+      "не новость дня / запущено ранее (Meta One — сентябрь 2026)": 1
+    }
+  },
+  "video_pipeline": {
+    "gemini": "not run — для видео-экспертов конфига не нашлось ни одного кандидата с подтверждённой датой в 7-дневном окне (YouTube полностью заблокирован на уровне CONNECT для RSS-discovery, WebSearch не дал результатов по датам)",
+    "frames": "skipped: видео-кандидатов за день нет"
+  },
+  "degradation_note": "Сетевая деградация аналогична прогонам последних дней: прямой WebFetch сработал только для anthropic.com — все остальные проверенные домены (openai.com, blog.google, deepmind.google, ai.meta.com, x.ai, docs.x.ai, mistral.ai, docs.mistral.ai, api-docs.deepseek.com, simonwillison.net, zeli.app, news.ycombinator.com, latent.space, oneusefulthing.org, www.youtube.com) вернули ENOTFOUND/403 на уровне DNS или CONNECT прокси. HN Algolia API — 403 на CONNECT, как и в предыдущих прогонах. При этом git clone к github.com отработал штатно (simonwillisonblog-backup). Основной канал обнаружения — WebSearch, которым удалось закрыть окно: 2 из 3 опубликованных новостей (GPT-Live-1.2 от 18 дек, Gemini Decision 2 от 15 дек) и единственный экспертный материал (Latent Space от 17 дек) лежат за пределами формального lookback_hours=36, но внутри них не публиковались ранее — WebSearch находит такие события с задержкой в несколько дней из-за блокировки прямых источников, и это компенсируется дедупом по seen_urls, а не повторным лимитом окна. Видео-секция сегодня пуста не из-за отказа Gemini API, а из-за отсутствия самих кандидатов: все 5 видео-экспертов конфига проверены по WebSearch, подтверждённых загрузок за 14-21 дек не нашлось ни для одного. Итог дня: 3 новости (все — новые сюжеты) и 1 экспертный материал против целевых min_expert_total=5 — зафиксировано честно, не натянуто дополнительными материалами с неподтверждёнными датами."
+}

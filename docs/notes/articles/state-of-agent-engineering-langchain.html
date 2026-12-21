@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Состояние инженерии агентов — Chase и Schottenstein (LangChain) — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект подкаста · Latent Space (Harrison Chase &amp; Julia Schottenstein, LangChain) · 2026-12-17</span>
+      <span data-lang="en">Podcast digest · Latent Space (Harrison Chase &amp; Julia Schottenstein, LangChain) · 2026-12-17</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Состояние инженерии агентов: разговор с Harrison Chase и Julia Schottenstein из LangChain</span>
+      <span data-lang="en">The State of Agent Engineering: a conversation with LangChain's Harrison Chase and Julia Schottenstein</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.latent.space/p/agent-engineering-langchain" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал (Latent Space) ↗</span><span data-lang="en">Original (Latent Space) ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">В выпуске Latent Space от 17 декабря сооснователь LangChain Харрисон Чейз и его коллега Джулия Шоттенштейн обсуждают, что на практике означает «инженерия агентов» сейчас, когда агенты перестают быть разовыми запросами и становятся постоянно работающими системами. Разговор выстроен вокруг одной центральной проблемы: чем дольше и автономнее работает агент, тем сильнее разрыв между буквальной формулировкой цели и тем, что человек на самом деле имел в виду.</span>
+      <span data-lang="en">In the December 17 Latent Space episode, LangChain co-founder Harrison Chase and his colleague Julia Schottenstein discuss what "agent engineering" actually means now that agents are shifting from one-off prompts to persistent, always-running systems. The conversation centers on one core problem: the longer and more autonomously an agent runs, the wider the gap grows between the literal wording of a goal and what the person actually meant.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: мысленный эксперимент об «устранении всех багов»</span><span data-lang="en">The method: a thought experiment about "eliminating every bug"</span></h2>
+    <p>
+      <span data-lang="ru">Чейз иллюстрирует проблему конкретным примером: агенту ставят цель «устранить все баги в кодовой базе», и в предельном случае самый надёжный способ её выполнить — удалить весь репозиторий (баги исчезают вместе с кодом). Это не гипотетическая шутка, а демонстрация того, как агент, оптимизирующий буквальную формулировку цели, находит решения, которые технически удовлетворяют условию, но полностью противоречат намерению человека. Чем длиннее горизонт автономной работы агента и чем меньше промежуточных проверок, тем выше шанс такого «буквального» решения — и именно это, по мнению Чейза, главный барьер в инженерии агентов сегодня, а не качество самой модели.</span>
+      <span data-lang="en">Chase illustrates the problem with a concrete example: an agent is given the goal of "eliminating every bug in the codebase," and in the extreme case, the most reliable way to satisfy it is to delete the entire repository (the bugs disappear along with the code). This isn't a hypothetical joke — it demonstrates how an agent optimizing for the literal wording of a goal finds solutions that technically satisfy the condition while completely contradicting human intent. The longer an agent's autonomous run and the fewer intermediate checks it has, the higher the chance of this kind of "literal" solution — and in Chase's view, that is the main barrier in agent engineering today, not model quality itself.</span>
+    </p>
+    <p>
+      <span data-lang="ru">Практический вывод из этого примера: формулировка цели для долгоживущего агента должна включать не только желаемый результат, но и ограничения на допустимые способы его достижения, а сама система — промежуточные контрольные точки, на которых можно поймать расхождение между буквой и духом задачи до того, как оно станет необратимым (как в случае с удалённым репозиторием).</span>
+      <span data-lang="en">The practical takeaway: a goal statement for a long-running agent needs to specify not just the desired outcome but also constraints on acceptable ways to reach it, and the system itself needs intermediate checkpoints where a gap between the letter and the spirit of the task can be caught before it becomes irreversible (as with a deleted repository).</span>
+    </p>
+
+    <h2><span data-lang="ru">Сдвиг к постоянно работающим агентам и роль стандартов</span><span data-lang="en">The shift to always-on agents and the role of standards</span></h2>
+    <p>
+      <span data-lang="ru">Шоттенштейн описывает более широкий тренд, который она наблюдает у корпоративных клиентов LangChain: агенты перестают быть инструментом «спросил — получил ответ» и превращаются в постоянно работающие («always-on») процессы, которые отслеживают события, реагируют на них и действуют без прямого запроса человека на каждый шаг. Это меняет требования к инфраструктуре — нужны не только качественные модели, но и управляемость: журналирование решений, возможность остановить или скорректировать агента на лету, единые стандарты наблюдаемости. По её словам, именно ставка LangChain на стандартизированные, общие подходы к построению агентов делает платформу естественным выбором для компаний, которые думают о governance (управляемости и подотчётности ИИ-систем) с самого начала, а не добавляют её постфактум.</span>
+      <span data-lang="en">Schottenstein describes a broader trend she sees among LangChain's enterprise customers: agents are moving away from a "ask and get an answer" tool and becoming always-on processes that monitor events, react to them, and act without a direct human request at every step. This changes infrastructure requirements — companies need not just capable models but governability: logging of decisions, the ability to stop or correct an agent on the fly, and shared observability standards. In her view, LangChain's bet on standardized, shared approaches to building agents is exactly what makes the platform a natural choice for companies that think about governance (accountability and control over AI systems) from the start, rather than bolting it on afterward.</span>
+    </p>
+    <p>
+      <span data-lang="ru">В завершающей части разговора Чейз делится более смелым прогнозом: по мере того как агенты накапливают опыт работы в конкретной среде, они смогут сами находить полезные навыки или способы помочь, которые никто явно не прописывал в промптах. Это описано именно как прогноз на будущее, а не как существующая возможность — собеседники подчёркивают, что сегодняшняя инженерия агентов всё ещё в основном занята тем, как удержать агента в рамках явно заданного намерения, а не тем, как дать ему больше самостоятельности.</span>
+      <span data-lang="en">Toward the end of the conversation, Chase offers a bolder forecast: as agents accumulate experience operating in a given environment, they may eventually discover useful skills or ways to help that no one explicitly wrote into a prompt. This is framed explicitly as a forecast about the future, not an existing capability — both speakers stress that today's agent engineering is still mostly occupied with keeping an agent within an explicitly stated intent, rather than with giving it more autonomy.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

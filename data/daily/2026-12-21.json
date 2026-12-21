@@ -1,0 +1,178 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T06:40:00Z",
+  "news": [
+    {
+      "id": "2026-12-21-openai-gpt-live-1-2",
+      "cluster_id": "openai-gpt-live",
+      "models": ["openai"],
+      "title": {
+        "ru": "OpenAI выпускает GPT-Live-1.2 — первую полнодуплексную модель с живым видео и голосом одновременно",
+        "en": "OpenAI ships GPT-Live-1.2, its first voice model with simultaneous live video"
+      },
+      "summary": {
+        "ru": "GPT-Live-1.2 расширяет полнодуплексный голосовой режим ChatGPT живым видео: модель может одновременно слушать, говорить и видеть через камеру телефона или расшаренный экран. Модель становится голосовой моделью по умолчанию для платных тарифов ChatGPT, Codex и Dots (облегчённая версия Quip — для Free и Go); доступна разработчикам через API вместе с 10 новыми голосами и параметром speed_eagerness, регулирующим, как быстро агент вступает в разговор.",
+        "en": "GPT-Live-1.2 extends ChatGPT's full-duplex voice mode with live video: the model can listen, speak and see at once through a phone camera or a shared screen. It becomes the default voice model for paid ChatGPT, Codex and Dots tiers (a lighter Quip version ships for Free and Go); developers get it in the API along with 10 new voices and a speech_eagerness parameter controlling how quickly an agent jumps into a conversation."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Расширяет голосовой интерфейс до полнодуплексного видео и открывает новый класс сценариев (живая визуальная помощь, агенты с доступом к экрану) для широкой аудитории пользователей ChatGPT, но остаётся итерацией внутри уже существующего подхода (голосовые модели у OpenAI и Google)",
+        "en": "Extends the voice interface to full-duplex video and opens a new class of scenarios (live visual assistance, screen-aware agents) for ChatGPT's broad user base, but is still an iteration within an existing approach (voice models already shipped by both OpenAI and Google)"
+      },
+      "source_url": "https://openai.com/index/introducing-gpt-live-1-2/",
+      "opinions": [
+        {
+          "author": "X-пользователи (сводка через Digg)",
+          "stance": "positive",
+          "quote": {
+            "ru": "«Самое впечатляющее событие этого года, имхо» — один из самых заметных откликов на демо живого видео+голоса",
+            "en": "\"Most impressive thing to happen this year imho\" — one of the most-shared reactions to the live video+voice demo"
+          },
+          "url": "https://digg.com/tech/e5ytrj74"
+        },
+        {
+          "author": "eesel.ai (обзор для саппорт-команд)",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "«То, что ломает ИИ-поддержку в продакшене — не неуклюжая очередность реплик, а уверенность»: голос и видео — это «уши и рот», а не «мозг» агента, и перед запуском всё равно нужно тестировать ответы на реальных обращениях",
+            "en": "\"The thing that breaks support AI in production isn't clunky turn-taking, it's confidence\": voice and video are the agent's \"ears and mouth,\" not its \"brain,\" and answers still need testing against real tickets before launch"
+          },
+          "url": "https://www.eesel.ai/blog/gpt-live-review"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Be My Eyes тестирует GPT-Live-1.2 для живой визуальной помощи незрячим и слабовидящим пользователям в реальном времени",
+            "en": "Be My Eyes is testing GPT-Live-1.2 to give blind and low-vision users real-time live visual guidance"
+          },
+          "url": "https://openai.com/index/be-my-eyes"
+        },
+        {
+          "text": {
+            "ru": "Разработчики получают живое видео в API вместе с параметром speed_eagerness — для голосовых агентов поддержки, подстраивающих темп разговора под сценарий",
+            "en": "Developers get live video in the API together with a speech_eagerness parameter — for voice support agents that tune conversational pace to the scenario"
+          },
+          "url": "https://www.testingcatalog.com/openai-launches-gpt-live-1-2-with-full-duplex-video/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-google-gemini-decision-2",
+      "cluster_id": "google-gemini-decision-2",
+      "models": ["google"],
+      "title": {
+        "ru": "Google DeepMind выпускает Gemini Decision 2 — модель, возвращающую вероятности вместо текста",
+        "en": "Google DeepMind ships Gemini Decision 2, a model that returns probabilities instead of text"
+      },
+      "summary": {
+        "ru": "Gemini Decision 2 — отдельная модель для задач классификации и скоринга (да/нет, выбор из вариантов, оценка по рубрике), которая отвечает вероятностью за 120–170 мс вместо генерации текста. По заявлению Google, модель делит первое место на Artificial Analysis Decision Index (79 баллов, прирост на 13 пунктов к предыдущей версии) и стоит $0.10 за 1M входных токенов при $0 за выходные. Доступна в Google AI Studio и в публичном превью для Gemini Enterprise.",
+        "en": "Gemini Decision 2 is a dedicated model for classification and scoring tasks (yes/no, multiple-choice, rubric scoring) that returns a probability in 120-170ms instead of generating text. Google says it ties for first on the Artificial Analysis Decision Index (79, a 13-point gain over its predecessor) and costs $0.10 per 1M input tokens with $0 for output. It's available in Google AI Studio and in public preview for Gemini Enterprise."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Вводит отдельный класс модели для принятия решений вместо генерации текста — быстрее и дешевле для задач скоринга и классификации в больших объёмах, что может изменить то, как строятся пайплайны модерации и комплаенса, но сценарий применения остаётся нишевым (корпоративные пайплайны, а не массовый пользователь)",
+        "en": "Introduces a distinct model class for decision-making instead of text generation — faster and cheaper for high-volume scoring and classification, which could change how moderation and compliance pipelines are built, but the use case remains niche (enterprise pipelines, not mass-market users)"
+      },
+      "source_url": "https://www.testingcatalog.com/google-releases-gemini-decision-2-with-faster-scoring",
+      "opinions": [
+        {
+          "author": "Havoc (Hacker News)",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Модель стоит больше чем вдвое дороже конкурента (Jev), что затрудняет её использование в разовых пайплайнах",
+            "en": "The model costs more than twice as much as Jev, which makes it a hard sell for one-off pipelines"
+          },
+          "url": "https://news.ycombinator.com/item?id=50911482"
+        },
+        {
+          "author": "Alexander9 (Hacker News)",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Модели для решений полезны тогда, когда у вас действительно есть задача «в форме решения» — то есть применимость зависит от того, насколько задача укладывается в этот формат",
+            "en": "Decision models are useful when you look for \"decision-model-shaped problems\" — applicability depends on how well a task fits that format"
+          },
+          "url": "https://news.ycombinator.com/item?id=50911482"
+        },
+        {
+          "author": "TheNewStack",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Реальная польза пока не доказана: неясно, сохранятся ли заявленные улучшения на реальных документах, при неравномерной нагрузке и с учётом цены уверенных ошибок",
+            "en": "The real-world impact is still unproven — whether those improvements survive real documents, uneven traffic, and the consequences of confident mistakes"
+          },
+          "url": "https://thenewstack.io/gemini-decision-2-model-leaderboard/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Демонстрация Google: модель сканирует 100 PDF-договоров менее чем за секунду и помечает 3 неподписанных",
+            "en": "Google demo: the model scans 100 PDF agreements in under 1 second and flags 3 unsigned contracts"
+          },
+          "url": "https://cryptobriefing.com/google-launches-gemini-decision-2/"
+        },
+        {
+          "text": {
+            "ru": "Модерация контента и комплаенс-проверки большого объёма за счёт низкой задержки (120–170 мс) и нулевой стоимости выходных токенов",
+            "en": "High-volume content moderation and compliance checks, enabled by low latency (120-170ms) and zero-cost output tokens"
+          },
+          "url": "https://www.testingcatalog.com/google-releases-gemini-decision-2-with-faster-scoring"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-21-mistral-workflows-ga",
+      "cluster_id": "mistral-workflows-ga",
+      "models": ["mistral"],
+      "title": {
+        "ru": "Mistral переводит Workflows из публичного превью в общий доступ",
+        "en": "Mistral moves Workflows from public preview to general availability"
+      },
+      "summary": {
+        "ru": "Mistral Workflows — оркестрационный слой на базе Temporal для корпоративного ИИ внутри Studio — вышел из публичного превью (с апреля 2026) в статус общей доступности (GA): стабильные API, журналы аудита, усиленная безопасность и полная поддержка. Среди названных клиентов — ASML, ABANCA, CMA-CGM, France Travail, La Banque Postale, Moeve; инженеры пишут workflow как код, бизнес-команды запускают их из Le Chat. С февраля 2027 self-serve использование станет платным из существующего бюджета Vibe.",
+        "en": "Mistral Workflows — a Temporal-based orchestration layer for enterprise AI inside Studio — has moved out of public preview (launched April 2026) into general availability: stable APIs, audit logs, hardened security and full support. Named customers include ASML, ABANCA, CMA-CGM, France Travail, La Banque Postale and Moeve; engineers write workflows as code while business teams run them from Le Chat. From February 2027, self-serve usage will be billed from the existing Vibe budget."
+      },
+      "impact_score": 3,
+      "impact_reason": {
+        "ru": "Переход готового продукта из превью в GA — важный сигнал зрелости для существующих корпоративных клиентов, но не меняет подходы к использованию LLM и не открывает новых сценариев: возможности те же, что были в превью с апреля",
+        "en": "A preview-to-GA transition of an existing product — a meaningful maturity signal for current enterprise customers, but it doesn't change approaches to using LLMs or open new scenarios: the capabilities are the same ones available since the April preview"
+      },
+      "source_url": "https://docs.mistral.ai/resources/release-notes/workflows-ga",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Повторяемые высокорисковые операции: выпуск груза, обработка счетов, урегулирование претензий, комплаенс-проверки — по словам Mistral, именно на этом уже строят процессы названные клиенты",
+            "en": "Repeatable, high-stakes operations: cargo release, invoice processing, claims handling, compliance checks — per Mistral, this is what named customers already run in production"
+          },
+          "url": "https://docs.mistral.ai/resources/release-notes/workflows-ga"
+        },
+        {
+          "text": {
+            "ru": "Разделение труда: инженеры пишут workflow как код, бизнес-пользователи запускают готовые процессы из чат-интерфейса Le Chat",
+            "en": "Division of labor: engineers write workflows as code, business users run finished processes from the Le Chat interface"
+          },
+          "url": "https://docs.mistral.ai/resources/release-notes/workflows-ga"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-21-article-latent-space-agent-engineering",
+      "type": "article",
+      "author": "Latent Space (Harrison Chase & Julia Schottenstein, LangChain)",
+      "title": {
+        "ru": "Состояние инженерии агентов: Harrison Chase и Julia Schottenstein (LangChain) в Latent Space",
+        "en": "The State of Agent Engineering: Harrison Chase & Julia Schottenstein (LangChain) on Latent Space"
+      },
+      "url": "https://www.latent.space/p/agent-engineering-langchain",
+      "summary": {
+        "ru": "Харрисон Чейз и Джулия Шоттенштейн из LangChain обсуждают сдвиг от разовых запросов к постоянно работающим («always-on») агентам и главную трудность этого перехода — буквальное следование цели вместо настоящего намерения человека.",
+        "en": "Harrison Chase and Julia Schottenstein of LangChain discuss the shift from one-off prompts to persistent, always-on agents and the core challenge of that shift — literal goal-following instead of genuine human intent."
+      },
+      "note_page": "notes/articles/state-of-agent-engineering-langchain.html"
+    }
+  ]
+}
