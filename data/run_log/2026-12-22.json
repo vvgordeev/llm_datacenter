@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T06:45:00Z",
+  "sources": [
+    {
+      "source": "anthropic.com/news (direct WebFetch)",
+      "status": "ok",
+      "candidates": 4,
+      "note": "Доступен напрямую. 4 новые записи от 21 дек: Opus/Sonnet 5.6, aligning-claude (research), updating-claudes-constitution, piloting-a-speed-limit. Все 4 отсутствовали в прошлом прогоне (2026-12-21) и в seen_urls — опубликованы (3 как news, aligning-claude как expert_content по аналогии с flashprove-progress)."
+    },
+    {
+      "source": "openai.com/news (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND; WebSearch x2 — ничего нового за 21-22 дек; GPT-Live-1.2 (18 дек) уже опубликован 2026-12-21; retirement GPT-5.6 Sol/Terra (23 дек) — не новая функция, пропущен."
+    },
+    {
+      "source": "blog.google/technology/google-deepmind + deepmind.google (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 2,
+      "note": "ENOTFOUND; WebSearch x2 — Gemini Decision 2 (15 дек) дубль (опубликован 2026-12-21); Gemini Helium (18 дек) и Gemini Titanium (16 дек) — оба новые кандидаты, не были в seen_urls/clusters, включены (расширенный поиск вне lookback_hours, см. правило <5 кандидатов)."
+    },
+    {
+      "source": "ai.meta.com/blog (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "ENOTFOUND; WebSearch x2 — Muse Image 2/Video 2 (16 дек) дубль (опубликован 2026-12-20); Meta One (год-рекап) — маркетинговый дайджест без даты, не кандидат."
+    },
+    {
+      "source": "x.ai/news (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND; WebSearch x2 — 'Grok 1.6T' по EU-файлингу (11 дек) не подтверждён официально (сам x.ai не публикует), слух без первоисточника — отклонён; Grok 4.7 (окт) устарел."
+    },
+    {
+      "source": "mistral.ai/news (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "ENOTFOUND; WebSearch x2 — Mistral 5 Nano/Flash (17 дек) дубль (опубликован 2026-12-20); Workflows GA (3 дек) дубль (опубликован 2026-12-21)."
+    },
+    {
+      "source": "api-docs.deepseek.com/news (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "ENOTFOUND; WebSearch x2 — V4.1-Flash-1214 (14 дек) дубль, URL уже в seen_urls и в кластере deepseek-v4-1-flash-beta."
+    },
+    {
+      "source": "Hacker News API (hn.algolia.com)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "403 на уровне egress-прокси (CONNECT rejected) — не в списке разрешённых хостов в этом прогоне; WebSearch site:news.ycombinator.com использован как замена для нескольких тем, предметных HN-тредов по новостям 21 дек не нашлось (см. ниже — публикации слишком свежие для поискового индекса)."
+    },
+    {
+      "source": "AI News (smol.ai)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND на прямой fetch; WebSearch не дал отдельного обзора за 21-22 дек."
+    },
+    {
+      "source": "TLDR AI (tldr.tech)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND на прямой fetch."
+    },
+    {
+      "source": "Simon Willison linkblog/blog (simonwillison.net)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "ENOTFOUND на прямой fetch simonwillison.net в этом прогоне (в отличие от прошлых дней). Обход: git clone simonw/simonwillisonblog-backup (ndjson-дамп) — нашёл запись 'Claude 5.6 Sonnet and Opus' от 21 дек 23:47 UTC, использована как expert-article и как источник мнений по Opus/Sonnet 5.6."
+    },
+    {
+      "source": "Latent Space (latent.space)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND на прямой fetch (и latent.space, и www.latent.space). WebSearch нашёл AINews-дайджест за 15-16 дек с разделом про Gemini Titanium, но без доступа к полному тексту — не стал делать по нему отдельный экспертный конспект, чтобы не дублировать новость Titanium собственным пересказом того же события без дополнительной ценности."
+    },
+    {
+      "source": "Community: HN/Reddit/X реакции на главные новости дня",
+      "status": "empty",
+      "candidates": 0,
+      "note": "WebSearch подтвердил, что поисковый индекс отстаёт минимум на 1-2 дня от анонсов 21 дек (Opus/Sonnet 5.6, конституция v2, speed-limit) — явный текст поиска: 'an announcement on December 21 may not be indexed yet'. Для этих 3 новостей opinions оставлены пустыми или ограничены находками из первоисточника (Simon Willison), чтобы не приписывать комментарии к v1 конституции или к более раннему посту про RSI (июнь 2026) как реакции на сегодняшние материалы."
+    },
+    {
+      "source": "Эксперты: видео (Karpathy, AI Explained, Matt Wolfe, Nate Herk, Matt Pocock)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com полностью заблокирован на уровне egress-прокси (CONNECT 403) в этом прогоне — RSS videos.xml, WebFetch и yt-dlp недоступны одинаково. WebSearch-фолбэк не дал ни одного видео с подтверждённой датой за последние 7 дней ни по одному из 5 видео-каналов конфига (индекс стабильно возвращает материалы годичной и более давности); расширенный поиск по незнакомым каналам (AI Daily Brief, Wes Roth, David Shapiro, IndyDevDan) тоже не дал подтверждённой свежей даты. Видео-секция сегодня пуста — это ограничение источника, а не отсутствие материала."
+    },
+    {
+      "source": "Эксперты: статьи (Ethan Mollick, Latent Space эссе, Zvi Mowshowitz)",
+      "status": "empty",
+      "candidates": 0,
+      "note": "oneusefulthing.org не фетчится (ENOTFOUND) и не индексируется WebSearch за декабрь 2026; thezvi.substack.com последние найденные выпуски (AI #148/149) датируются началом 2026 года, не декабрём; latent.space — см. выше."
+    },
+    {
+      "source": "Thinking Machines Lab (обнаружен через WebSearch как доп. эксперт, не в конфиге)",
+      "status": "ok",
+      "candidates": 1,
+      "note": "thinkingmachines.ai ENOTFOUND напрямую, но многочисленные независимые пересказы поста 'Introducing Inkling Interaction' (18 дек, fork-based decoding для tool calls в реальном времени) взаимно согласованы по деталям — включён как 3-й экспертный материал (метод, не дубль новости)."
+    }
+  ],
+  "totals": {
+    "candidates": 20,
+    "published": 5,
+    "rejected": {
+      "перепечатки/дубли": 10,
+      "слухи без первоисточника": 1,
+      "маркетинговый рекап без даты": 1,
+      "вывод модели из эксплуатации (не новая функция)": 1,
+      "слишком старое/не по теме": 2
+    }
+  },
+  "video_pipeline": {
+    "gemini": "not_run: нет видео-кандидатов за день",
+    "frames": "not_run: нет видео-кандидатов за день",
+    "note": "yt-dlp/imageio-ffmpeg установлены в начале прогона (шаг 0.4) про запас, но не понадобились — youtube.com недоступен для discovery (CONNECT 403 на egress-прокси), WebSearch-фолбэк не нашёл ни одного видео с подтверждённой датой за последнюю неделю ни по одному каналу конфига."
+  },
+  "degradation_flag": {
+    "blocked_or_empty_sources": 12,
+    "total_sources": 16,
+    "note": "12 из 16 источников (75%) дали status=blocked/empty при прямом fetch или полном отсутствии результата — выше порога 1/3. Основные причины: (1) большинство вендорских блогов и агрегаторов недоступны напрямую из облачной песочницы сегодня (ENOTFOUND на уровне egress-прокси) — обойдено через WebSearch; (2) youtube.com полностью заблокирован (CONNECT 403), видео-секция пуста; (3) поисковый индекс WebSearch отстаёт на 1-2 дня, из-за чего реакции сообщества на главные новости дня (21 дек) пока не индексируются. anthropic.com остался доступен напрямую — это и дало основной объём сегодняшней сводки (4 из 5 новостей + 2 из 3 экспертных материалов)."
+  }
+}

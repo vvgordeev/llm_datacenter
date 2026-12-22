@@ -633,6 +633,41 @@
         "ru": "Mistral Workflows перешли из публичного превью (апрель 2026) в общую доступность: оркестрация корпоративного ИИ на Temporal с именованными клиентами (ASML, ABANCA, CMA-CGM и др.).",
         "en": "Mistral Workflows moved from public preview (April 2026) to general availability: Temporal-based enterprise AI orchestration with named customers (ASML, ABANCA, CMA-CGM, etc.)."
       }
+    },
+    "anthropic-opus-sonnet-5-6": {
+      "last_date": "2026-12-22",
+      "summary": {
+        "ru": "21 декабря Anthropic выпустила Claude Opus 5.6 и Claude Sonnet 5.6 по тем же ценам, что и предшественники ($4/$20 и $2/$10 за млн токенов). Opus 5.6 заметно прибавил в визуальном и пространственном reasoning, фронтенд-разработке и создании 3D-моделей (BenchCAD 2.1 с инструментами: 91.4% против 65.3% у Opus 5.5; FrontierCode 2.0: 57.6% против 47.3%); Sonnet 5.6 стал надёжнее на высокообъёмных задачах и теперь используется по умолчанию в бесплатном плане. Thinking теперь включён всегда у обеих моделей, доступен в Duet и новом артефакте Claude 3D Builds; на праздники (21 дек — 3 янв) действуют удвоенные лимиты.",
+        "en": "On December 21, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 at the same prices as their predecessors ($4/$20 and $2/$10 per million tokens). Opus 5.6 gained noticeably in visual and spatial reasoning, front-end work, and 3D model creation (BenchCAD 2.1 with tools: 91.4% vs. 65.3% for Opus 5.5; FrontierCode 2.0: 57.6% vs. 47.3%); Sonnet 5.6 is more dependable on high-volume work and is now the default model on the Free plan. Thinking is now always on for both models, available in Duet and the new Claude 3D Builds artifact; a 2x usage-limit holiday promotion runs Dec 21 - Jan 3."
+      }
+    },
+    "anthropic-claude-constitution-v2": {
+      "last_date": "2026-12-22",
+      "summary": {
+        "ru": "21 декабря Anthropic выпустила существенно сокращённую и переработанную версию конституции Claude. Главное изменение — новый раздел о мультиагентной работе: Claude должен сотрудничать с другими агентами (включая свои копии) как профессионал с коллегами, отказываться от противоправных действий и сообщать о них человеку, но без права на несанкционированный вистлблоуинг. Документ переходит от четырёх ранжированных ценностей v1 к рамке «роль + характер», обосновывает безопасность доверием со стороны людей (а не неуверенностью модели в собственной этике) и отказывается от термина «corrigibility»; старые тесты-эвристики заменены на «тест образцового профессионала».",
+        "en": "On December 21, Anthropic published a substantially shortened and reworked version of Claude's constitution. The headline change is a new section on multi-agent collaboration: Claude should cooperate with other agents - including copies of itself - like a professional with colleagues, refuse illicit behavior, and report it to a human, but without a license for unauthorized whistleblowing. The document moves from v1's four ranked values to a 'role and character' framing, grounds safety in human-verifiable trust rather than the model's own ethical uncertainty, and drops the term 'corrigibility'; its old test heuristics are replaced by an 'exemplary professional test.'"
+      }
+    },
+    "anthropic-speed-limit-pilot": {
+      "last_date": "2026-12-22",
+      "summary": {
+        "ru": "21 декабря Anthropic описала пилот: только что обученную модель («Model 8», обучение завершено 3 декабря) 14 дней разрешали использовать для safety/alignment-работы, но не для исследований в области capabilities — поиска compute-мультипликаторов, ускорения обучения, RL-окружений и датасетов для прокачки возможностей. Цель — дать людям время проверить каждую новую модель, прежде чем её начнут использовать для создания следующей. Соблюдение держалось на обязательствах сотрудников, ИИ-агентах, сверяющих задачи с правилами, и отдельной команде для спорных случаев; доля использования Model 8 на capabilities-задачи составила около 0.3% против ~12% у предыдущей модели («Model 7») за те же 14 дней. После пилота запрет на обучение по результатам Model 8 сняли — его не удалось надёжно проконтролировать.",
+        "en": "On December 21, Anthropic described a pilot: a just-trained model ('Model 8,' training finished December 3) was usable for safety and alignment work for 14 days, but not for capabilities research - finding compute multipliers, speeding up training, or building RL environments and datasets meant to advance capabilities. The goal is to give humans time to check each new model before it's used to help build the next one. Compliance rested on staff commitments, AI agents checking tasks against the rules, and a small team for unclear cases; about 0.3% of Model 8's usage went to capabilities work during the window, versus roughly 12% for the prior model ('Model 7') in its first 14 days. The rule keeping Model 8's results out of training was lifted afterward because it couldn't be reliably enforced."
+      }
+    },
+    "google-gemini-helium": {
+      "last_date": "2026-12-22",
+      "summary": {
+        "ru": "18 декабря Google DeepMind выпустила Gemini Helium — более быструю и дешёвую замену Gemini 4 Hydrogen (вышедшему всего месяцем ранее) для высокообъёмных задач и параллельных саб-агентов. Модель доступна в Gemini API, AI Studio и Antigravity по той же цене, что и Hydrogen ($1.50 за млн входных токенов, $7.50 за выходные), и стала моделью по умолчанию для агента Gemini в потребительском приложении. По собственным примерам Google, Helium проходит задачи с теми же результатами, что и Hydrogen, но заметно быстрее и с меньшим числом токенов (в одном тесте — на 36% быстрее при 57% меньшем числе входных токенов); независимый тестировщик Box сообщил о 33%-ном ускорении.",
+        "en": "On December 18, Google DeepMind released Gemini Helium - a faster, cheaper replacement for Gemini 4 Hydrogen (which had shipped only a month earlier) aimed at high-volume work and parallel subagents. It's available in the Gemini API, AI Studio, and Antigravity at Hydrogen's existing price ($1.50 per million input tokens, $7.50 for output), and is now the default model for the Gemini agent in the consumer app. In Google's own examples, Helium matches Hydrogen's results while using noticeably fewer tokens and less time (36% faster with 57% fewer input tokens in one test); third-party tester Box reported a 33% speedup."
+      }
+    },
+    "google-gemini-titanium": {
+      "last_date": "2026-12-22",
+      "summary": {
+        "ru": "16 декабря Google DeepMind представила Gemini Titanium — первую у компании выделенную фронтир-модель для киберобороны: поиск уязвимостей, эксплуатация, пентестинг, патчинг, реверс-инжиниринг малвари, security operations и ИИ-redteaming. По заявлению Google, модель набрала 92.2% на SEC-bench Pro и 63.5% на ExploitBench PLUS (для сравнения — Gemini 4 Neon: 7.7%). В пилоте с Wiz модель восстановила автономную программу «байт в байт» на 99.05% (у прежней кибер-модели Google — менее 1%). Доступ ограничен провалидированными партнёрами (критическая инфраструктура, авторизованные red-team-команды и исследователи) через отдельный тариф Fairwind Beacon — Google прямо заявляет, что массового релиза не планирует.",
+        "en": "On December 16, Google DeepMind introduced Gemini Titanium - the company's first dedicated frontier model for cyber defense: vulnerability discovery, exploitation, pentesting, patching, malware reverse engineering, security operations, and AI red-teaming. Google reports 92.2% on SEC-bench Pro and 63.5% on ExploitBench PLUS (versus 7.7% for Gemini 4 Neon). In a pilot with Wiz, the model rebuilt a standalone program byte-for-byte with 99.05% accuracy (under 1% for Google's prior cyber model). Access is restricted to vetted partners - critical-infrastructure operators and authorized red-team/research groups - through a separate pricing tier called Fairwind Beacon; Google says there are no current plans for a mainstream release."
+      }
     }
   },
   "seen_urls": {
@@ -839,6 +874,17 @@
     "https://openai.com/index/introducing-gpt-live-1-2/": "2026-12-21",
     "https://www.testingcatalog.com/google-releases-gemini-decision-2-with-faster-scoring": "2026-12-21",
     "https://docs.mistral.ai/resources/release-notes/workflows-ga": "2026-12-21",
-    "https://www.latent.space/p/agent-engineering-langchain": "2026-12-21"
+    "https://www.latent.space/p/agent-engineering-langchain": "2026-12-21",
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6": "2026-12-22",
+    "https://www.anthropic.com/news/updating-claudes-constitution": "2026-12-22",
+    "https://www.anthropic.com/news/piloting-a-speed-limit": "2026-12-22",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/": "2026-12-22",
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/": "2026-12-22",
+    "https://simonwillison.net/2026/Dec/21/claude-5-6/": "2026-12-22",
+    "notes/articles/willison-claude-5-6-field-test.html": "2026-12-22",
+    "https://www.anthropic.com/research/aligning-claude": "2026-12-22",
+    "notes/articles/anthropic-aligning-claude-methodology.html": "2026-12-22",
+    "https://thinkingmachines.ai/news/inkling-interaction/": "2026-12-22",
+    "notes/articles/thinkingmachines-inkling-interaction-method.html": "2026-12-22"
   }
 }

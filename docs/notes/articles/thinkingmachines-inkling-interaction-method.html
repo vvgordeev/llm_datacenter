@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Thinking Machines Lab — «Inkling Interaction» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Thinking Machines Lab · 2026-12-18</span>
+      <span data-lang="en">Article digest · Thinking Machines Lab · 2026-12-18</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Inkling Interaction: как модель «форкает» себя, чтобы вызвать инструмент, не прерывая разговор</span>
+      <span data-lang="en">Inkling Interaction: how a model "forks" itself to call a tool without breaking the conversation</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://thinkingmachines.ai/news/inkling-interaction/" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Thinking Machines Lab выпускает Inkling Interaction — модель, которую компания описывает не как очередной голосовой ассистент, а как realtime-«обвязку»: она одновременно принимает несколько голосов и живое видео, говорит и показывает результаты, напрямую вызывает инструменты и запускает, направляет и координирует как короткие, так и долгоживущие бэкенд-сессии — всё это параллельно, без переключения между режимами «слушаю» и «работаю». Модель — часть семейства Inkling 2, около 410 млрд параметров всего и 11.6 млрд активных на токен.</span>
+      <span data-lang="en">Thinking Machines Lab ships Inkling Interaction, which the company frames not as another voice assistant but as a real-time harness: it takes in multiple voices and live video at once, speaks and shows results, calls tools directly, and starts, steers, and coordinates both short and long-running backend sessions — all simultaneously, without switching between a "listening" mode and a "working" mode. The model is part of the Inkling 2 family, at roughly 410B total parameters with 11.6B active per token.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: форк-и-слияние на границе каждого кадра</span><span data-lang="en">The method: fork-and-merge at every frame boundary</span></h2>
+    <p>
+      <span data-lang="ru">Технический приём, на котором всё это держится, компания называет fork-based decoding. Основной поток взаимодействия — тот, что слушает и говорит, — непрерывно декодируется кадр за кадром (окно около 200 миллисекунд). На границе любого такого кадра модель может «отфорковать» короткоживущую ветку того же процесса декодирования: эта ветка либо сама пишет вызов инструмента, либо запускает более длинную бэкенд-сессию. Ключевая деталь — ветка не копирует весь контекст заново, а берёт его по ссылке, как ответвление того же radix-дерева, в котором хранится история диалога; это и делает форк дешёвым. Основной поток тратит на инициацию форка всего один токен, а дальше декодирование самого вызова инструмента идёт уже в ветке, параллельно с тем, что основной поток продолжает слушать и говорить. Когда результат из ветки готов, он сливается обратно в основной поток диалога. Эффект, который даёт такая схема, — это не снижение стоимости вычислений, а снижение задержки взаимодействия: пользователь не чувствует, что модель «ушла думать» вместо того, чтобы продолжать разговор. Чтобы это заработало в проде, команда расширила свою инфраструктуру потоковых сессий так, чтобы она умела форкаться в непотоковые ветки, и передала этот механизм в открытый проект SGLang.</span>
+      <span data-lang="en">The technique underpinning all of this is what the company calls fork-based decoding. The main interaction stream — the one that listens and speaks — decodes continuously, frame by frame, in roughly 200-millisecond windows. At the boundary of any such frame, the model can fork a short-lived branch of that same decoding process: the branch either writes a tool call directly or kicks off a longer backend session. The key detail is that the branch doesn't copy the whole context over again — it takes it by reference, as an offshoot of the same radix tree that holds the conversation history, which is what makes forking cheap. The main stream spends just a single token to initiate the fork, and the actual tool-call decoding then happens in the branch, in parallel with the main stream continuing to listen and speak. When the branch's result is ready, it merges back into the main conversation stream. What this buys isn't lower compute cost — it's lower interaction latency: the user doesn't feel like the model "went away to think" instead of continuing the conversation. To make this work in production, the team extended its streaming-session infrastructure to support forking into non-streaming branches, and contributed the mechanism to the open-source SGLang project.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда это нужно: MCP на лету, но пока только в API</span><span data-lang="en">When it matters: MCP on the fly, but API-only for now</span></h2>
+    <p>
+      <span data-lang="ru">Приём рассчитан именно на агентов, которым нужно что-то посмотреть или запустить прямо посреди разговора — проверить расписание, дёрнуть внешний сервис, поднять длинную фоновую задачу, — не замолкая и не заставляя собеседника ждать. Через MCP модель умеет проактивно и быстро вызывать инструменты в реальном времени, но пока эта возможность доступна только в API, а не в публичном плейграунде — то есть это в первую очередь инструмент для разработчиков голосовых и видео-агентов, а не фича для случайного пользователя.</span>
+      <span data-lang="en">The technique is built for agents that need to check or trigger something mid-conversation — look up a schedule, hit an external service, kick off a long background job — without going silent or making the other party wait. Through MCP, the model can proactively make rapid, real-time tool calls, but for now that capability is API-only, not available in the public playground — so this is primarily a tool for developers building voice and video agents, not a feature for a casual end user.</span>
+    </p>
+
+    <h2><span data-lang="ru">Ограничения: очередь всё ещё ждёт, а длинные цепочки путаются</span><span data-lang="en">Limitations: the queue still waits, and long chains get tangled</span></h2>
+    <p>
+      <span data-lang="ru">Компания сама называет два слабых места. Во-первых, на практике модель часто всё равно дожидается, пока пользователь закончит говорить, прежде чем вызвать инструмент, — то есть форк не настолько развязан с очерёдностью реплик, как может показаться из описания механизма. Во-вторых, в автономном режиме модель может терять нить зависимостей, если вызовов инструментов в одной цепочке десятки и они связаны между собой, — то есть приём хорошо справляется с одиночными или короткими параллельными вызовами, но не отменяет проблему оркестрации длинных агентных цепочек, знакомую по другим агентным системам.</span>
+      <span data-lang="en">The company names two weak points itself. First, in practice the model still often waits for the user to finish speaking before calling a tool — the fork isn't as fully decoupled from turn-taking as the mechanism's description might suggest. Second, in standalone operation the model can lose track of dependencies when a single chain involves dozens of related tool calls — meaning the technique handles single or short parallel calls well, but doesn't by itself solve the long-agentic-chain orchestration problem familiar from other agent systems.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Прямой fetch thinkingmachines.ai в этом прогоне был недоступен (ENOTFOUND на уровне egress-прокси); конспект собран по нескольким независимым пересказам официального поста (SiliconANGLE, Unite.AI, i10x.ai и др.), сверенным между собой — не по полному оригинальному тексту.</span>
+      <span data-lang="en">Direct fetch of thinkingmachines.ai was unavailable in this run (ENOTFOUND at the egress proxy level); this digest was assembled from several independent write-ups of the official post (SiliconANGLE, Unite.AI, i10x.ai, and others), cross-checked against each other — not from the original text directly.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

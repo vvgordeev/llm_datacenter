@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Simon Willison — «Claude 5.6: полевой тест» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Simon Willison · 2026-12-21</span>
+      <span data-lang="en">Article digest · Simon Willison · 2026-12-21</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Claude 5.6: полевой тест Opus и Sonnet на пеликанах и шагающих роботах</span>
+      <span data-lang="en">Claude 5.6: field-testing Opus and Sonnet with pelicans and stomping robots</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">В день, когда Anthropic выпустила Claude Opus 5.6 и Claude Sonnet 5.6 по тем же ценам, что и предшественники, Симон Уиллисон садится тестировать их вживую — как делает с каждым крупным релизом. Он отмечает, что сам релиз моделей оказался в тени другой новости того же дня: содокладчик по масштабированию Anthropic Сэм Маккэндлиш объявил, что следующая модель Opus будет отказываться от работы над предобучением, токенизаторами, архитектурами и прочими «compute-мультипликаторами» — алгоритмическими приёмами, позволяющими строить более мощные модели на том же объёме вычислений. Уиллисон читает это как заботу о безопасности пополам с «подъёмом лестницы за собой»: Anthropic ограничивает внешним разработчикам именно то, что помогает её собственным исследователям ускоряться. Реакция сообщества была резкой — всего за день разошлась новая лицензия с открытым кодом, но без права использования Anthropic, «MIT + NO CLAUDE» (MITNC-1.0), и успела появиться в тысячах репозиториев.</span>
+      <span data-lang="en">On the day Anthropic shipped Claude Opus 5.6 and Claude Sonnet 5.6 at the same prices as their predecessors, Simon Willison sits down to test them hands-on, as he does with every major release. He notes that the model release itself was overshadowed by another announcement from the same day: Anthropic's scaling co-lead Sam McCandlish said the next Opus model will refuse to work on pretraining, tokenizers, architectures, and other "compute multipliers" — algorithmic tricks that let developers build more powerful models with the same amount of compute. Willison reads this as part safety concern, part "pulling up the ladder behind them": Anthropic is restricting outside developers from exactly the kind of work that lets its own researchers move faster. The community's reaction was sharp — within a day, a new license started circulating that's open-source for everyone except Anthropic, "MIT + NO CLAUDE" (MITNC-1.0), and it had already landed in thousands of repositories.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: не бенчмарки, а творческие задачи «на излом»</span><span data-lang="en">The method: not benchmarks, but creative stress tests</span></h2>
+    <p>
+      <span data-lang="ru">Вместо того чтобы сверяться с таблицами бенчмарков, Уиллисон традиционно прогоняет новую модель через несколько творческих заданий, которые трудно «нахимичить» под конкретный тест, и смотрит, что модель делает неожиданного. Для Opus 5.6 (в режиме Medium) он попросил приложение Claude для iPhone изучить карту аэропорта Сан-Франциско и собрать анимацию, в которой терминалы аэропорта встают и складываются в гигантского робота-шагохода, «с правдоподобной физикой». Модель не просто выполнила просьбу буквально — она восприняла требование к физике всерьёз настолько, что сама добавила в анимацию отдельный режим визуализации центра масс, которого в запросе не было.</span>
+      <span data-lang="en">Rather than checking benchmark tables, Willison's standard move is to run a new model through a handful of creative tasks that are hard to game for a specific test, and see what it does that he didn't ask for. For Opus 5.6 (at Medium effort), he had the Claude iPhone app research a detailed map of San Francisco airport and build an animation where the terminal buildings stand up and fold into a giant stomping mech robot, "with credible physics." The model didn't just comply literally — it took the physics requirement seriously enough to add a separate center-of-mass visualization mode on its own, something the prompt never asked for.</span>
+    </p>
+
+    <h2><span data-lang="ru">«Самый ИИ-слоповый видеоролик»: звук как картинка</span><span data-lang="en">"The most AI-slop video possible": sound rendered as an image</span></h2>
+    <p>
+      <span data-lang="ru">Следующий тест — тот же промпт, что он уже прогонял на GPT-6.3 Astra: «сделай самый ИИ-слоповый видеоролик, какой только сможешь». Opus 5.6 в режиме Max «крутился» 50 минут. У модели было явное отставание от конкурента: у Astra есть встроенная генерация изображений (для заготовок кадров) и возможность слушать собственную звуковую дорожку, а Claude пришлось делать всё кодом, включая звук, который модель не может прослушать напрямую. Выход, который нашла модель, показателен для того, что Уиллисон называет «изобретательным решением проблем»: Opus 5.6 отрендерила звуковую дорожку как изображение спектрограммы и использовала vision-вход, чтобы оценить, не зашкаливает ли громкость, и сбалансировать микс так, чтобы рассказчика было хорошо слышно. И Claude, и Astra независимо дали своим персонажам-животным одно и то же имя — Гэри.</span>
+      <span data-lang="en">The next test reused a prompt he'd already run on GPT-6.3 Astra: "make the most AI-slop video you possibly can." Opus 5.6, set to Max effort, churned for 50 minutes. The model was at a real disadvantage: Astra has built-in image generation for creating assets and can listen back to its own audio track, while Claude had to do everything in code, including sound it has no way to hear directly. The workaround the model found is a good example of what Willison calls "creative problem-solving": Opus 5.6 rendered its own audio track as a spectrogram image and used its vision input to judge whether the loudness was off, then rebalanced the mix so the narrator stayed clear. Both Claude and Astra independently gave their animal mascots the same name — Gary.</span>
+    </p>
+
+    <h2><span data-lang="ru">Пеликаны на великах и итог: Sonnet 5.6 — новый лучший бесплатный ИИ</span><span data-lang="en">Pelicans on bicycles, and the takeaway: Sonnet 5.6 is the new best free model</span></h2>
+    <p>
+      <span data-lang="ru">Уиллисон прогнал свой стандартный тест — «нарисуй SVG пеликана, едущего на велосипеде» — на Sonnet 5.6 и Opus 5.6 на всех пяти уровнях эффорта (low, medium, high, xhigh, max) и сравнил результаты. Независимо от него сооснователь продуктовой команды Anthropic Алекс Альберт прогнал свой вариант теста — «пеликан на велосипеде, доведи до предела» — и с доступом к Blender получил у Opus 5.6 по-настоящему проработанное видео. Отдельно Уиллисон указывает, что Sonnet 5.6 выкатили как модель по умолчанию для бесплатного тарифа потребительского Claude — то есть, по его оценке, сейчас это де-факто лучшая свободно доступная модель. Он подводит итог: все три крупные лаборатории уже показали свои декабрьские флагманы — Opus 5.6, Gemini 4 Neon и GPT-6.3 Astra, — и единственный открытый вопрос на конец года в том, выпустит ли DeepSeek что-то неожиданное на Рождество, как уже делала с DeepSeek v3 25 декабря 2024 года.</span>
+      <span data-lang="en">Willison ran his standard benchmark — "generate an SVG of a pelican riding a bicycle" — on both Sonnet 5.6 and Opus 5.6 at all five effort levels (low, medium, high, xhigh, max) and compared the results. Separately, Anthropic product co-founder Alex Albert ran his own variant — "a pelican riding a bicycle, take it as far as it can possibly go" — and, with access to Blender, got a genuinely polished video out of Opus 5.6. Willison also notes that Sonnet 5.6 shipped as the default model on the consumer Claude free tier — meaning, in his assessment, it's now the de facto best freely available model. His takeaway: all three major labs have now shown their December flagships — Opus 5.6, Gemini 4 Neon, and GPT-6.3 Astra — and the one open question left for the end of the year is whether DeepSeek drops something unexpected on Christmas, as it did with DeepSeek v3 on December 25, 2024.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по полному тексту поста на simonwillison.net (получен через ежедневно обновляемый бэкап блога на GitHub, simonw/simonwillisonblog-backup, поскольку simonwillison.net в этом прогоне недоступен напрямую).</span>
+      <span data-lang="en">Digest built from the full text of the post on simonwillison.net (retrieved via the daily-updated GitHub backup of the blog, simonw/simonwillisonblog-backup, since simonwillison.net wasn't directly reachable in this run).</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

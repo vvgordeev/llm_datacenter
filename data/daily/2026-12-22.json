@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T06:45:00Z",
+  "news": [
+    {
+      "id": "2026-12-22-anthropic-opus-sonnet-5-6",
+      "cluster_id": "anthropic-opus-sonnet-5-6",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Anthropic выпускает Claude Opus 5.6 и Sonnet 5.6",
+        "en": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6"
+      },
+      "summary": {
+        "ru": "21 декабря Anthropic выпустила Claude Opus 5.6 и Claude Sonnet 5.6 по тем же ценам, что и предшественники ($4/$20 и $2/$10 за млн токенов). Opus 5.6 заметно прибавил в визуальном и пространственном reasoning, фронтенд-разработке и создании 3D-моделей (BenchCAD 2.1 с инструментами: 91.4% против 65.3% у Opus 5.5; FrontierCode 2.0: 57.6% против 47.3%); Sonnet 5.6 стал надёжнее на высокообъёмных задачах и теперь используется по умолчанию в бесплатном плане. Thinking теперь включён всегда у обеих моделей, доступен в Duet и новом артефакте Claude 3D Builds; на праздники (21 дек — 3 янв) действуют удвоенные лимиты.",
+        "en": "On December 21, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6 at the same prices as their predecessors ($4/$20 and $2/$10 per million tokens). Opus 5.6 gained noticeably in visual and spatial reasoning, front-end work, and 3D model creation (BenchCAD 2.1 with tools: 91.4% vs. 65.3% for Opus 5.5; FrontierCode 2.0: 57.6% vs. 47.3%); Sonnet 5.6 is more dependable on high-volume work and is now the default model on the Free plan. Thinking is now always on for both models, available in Duet and the new Claude 3D Builds artifact; a 2x usage-limit holiday promotion runs Dec 21 - Jan 3."
+      },
+      "impact_score": 7,
+      "impact_reason": {
+        "ru": "Заметное улучшение флагманских моделей по всем ключевым бенчмаркам плюс новый тип артефакта (3D) и постоянно включённый thinking — расширяет набор задач, но не меняет сам подход к работе с LLM.",
+        "en": "A clear jump for the flagship models across key benchmarks plus a new artifact type (3D) and always-on thinking — widens the set of solvable tasks without changing the basic approach to working with LLMs."
+      },
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "opinions": [
+        {
+          "author": "Simon Willison",
+          "stance": "positive",
+          "quote": {
+            "ru": "Назвал обе модели «крупными апгрейдами»: при генерации ИИ-слоп-видео Opus 5.6 отрендерила звуковую дорожку как картинку, чтобы проверить громкость через vision — «изобретательное решение проблем».",
+            "en": "Called both models 'major upgrades': while generating an AI-slop video, Opus 5.6 rendered its own audio track as an image so it could check the loudness via vision — 'creative problem-solving.'"
+          },
+          "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+        },
+        {
+          "author": "Simon Willison",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Отмечает, что Sonnet 5.6 стал бесплатным тарифом Anthropic по умолчанию — а значит, сейчас это лучшая из свободно доступных моделей; декабрьское поколение фронтир-моделей трёх лабораторий (Opus 5.6, Gemini 4 Neon, GPT-6.3 Astra) теперь в сборе.",
+            "en": "Notes that Sonnet 5.6 is now Anthropic's free-tier default — making it, in his view, the best freely available model — and that all three labs have now shown their December frontier generation (Opus 5.6, Gemini 4 Neon, GPT-6.3 Astra)."
+          },
+          "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Запуск в Claude Duet (проактивный агент) и новый артефакт Claude 3D Builds для создания и доработки 3D-моделей.",
+            "en": "Rolling out in Claude Duet (a proactive agent) and the new Claude 3D Builds artifact for creating and refining 3D models."
+          },
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "text": {
+            "ru": "Симон Уиллисон прогнал оба эффорт-режима (low...max) на промпте «нарисуй SVG пеликана на велосипеде» и попросил модель собрать физически правдоподобную браузерную анимацию аэропорта SFO, встающего роботом-шагоходом — наглядный тест агентной кодогенерации.",
+            "en": "Simon Willison ran both models across all five effort levels on the 'SVG pelican riding a bicycle' prompt and had Opus 5.6 generate a physics-aware browser animation of SFO airport standing up into a stomping mech — a hands-on test of agentic front-end code generation."
+          },
+          "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-anthropic-constitution-v2",
+      "cluster_id": "anthropic-claude-constitution-v2",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Anthropic публикует вторую версию конституции Claude",
+        "en": "Anthropic publishes version 2 of Claude's constitution"
+      },
+      "summary": {
+        "ru": "21 декабря Anthropic выпустила существенно сокращённую и переработанную версию конституции Claude. Главное изменение — новый раздел о мультиагентной работе: Claude должен сотрудничать с другими агентами (включая свои копии) как профессионал с коллегами, отказываться от противоправных действий и сообщать о них человеку, но без права на несанкционированный вистлблоуинг. Документ переходит от четырёх ранжированных ценностей v1 к рамке «роль + характер», обосновывает безопасность доверием со стороны людей (а не неуверенностью модели в собственной этике) и отказывается от термина «corrigibility»; старые тесты-эвристики заменены на «тест образцового профессионала».",
+        "en": "On December 21, Anthropic published a substantially shortened and reworked version of Claude's constitution. The headline change is a new section on multi-agent collaboration: Claude should cooperate with other agents - including copies of itself - like a professional with colleagues, refuse illicit behavior, and report it to a human, but without a license for unauthorized whistleblowing. The document moves from v1's four ranked values to a 'role and character' framing, grounds safety in human-verifiable trust rather than the model's own ethical uncertainty, and drops the term 'corrigibility'; its old test heuristics are replaced by an 'exemplary professional test.'"
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Переработка ключевого нормативного документа, впервые системно описывающего правила поведения ИИ-агентов друг с другом — важно по мере роста автономных мультиагентных сценариев, но это документ о нормах, а не новая техническая возможность.",
+        "en": "A rework of the core governing document, now systematically covering how AI agents should behave toward each other - increasingly relevant as autonomous multi-agent use grows, but it's a normative document, not a new technical capability."
+      },
+      "source_url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Ориентир для разработчиков, которые строят системы из нескольких экземпляров Claude или смешанные мультиагентные конвейеры — документ прямо описывает ожидаемое поведение агента в таких сценариях.",
+            "en": "A reference point for developers building systems of multiple Claude instances or mixed multi-agent pipelines - the document explicitly describes the expected agent behavior in such scenarios."
+          },
+          "url": "https://www.anthropic.com/news/updating-claudes-constitution"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-anthropic-speed-limit-pilot",
+      "cluster_id": "anthropic-speed-limit-pilot",
+      "models": [
+        "anthropic"
+      ],
+      "title": {
+        "ru": "Anthropic тестирует «ограничение скорости» на самоулучшение ИИ",
+        "en": "Anthropic pilots a 'speed limit' on AI self-improvement"
+      },
+      "summary": {
+        "ru": "21 декабря Anthropic описала пилот: только что обученную модель («Model 8», обучение завершено 3 декабря) 14 дней разрешали использовать для safety/alignment-работы, но не для исследований в области capabilities — поиска compute-мультипликаторов, ускорения обучения, RL-окружений и датасетов для прокачки возможностей. Цель — дать людям время проверить каждую новую модель, прежде чем её начнут использовать для создания следующей. Соблюдение держалось на обязательствах сотрудников, ИИ-агентах, сверяющих задачи с правилами, и отдельной команде для спорных случаев; доля использования Model 8 на capabilities-задачи составила около 0.3% против ~12% у предыдущей модели («Model 7») за те же 14 дней. После пилота запрет на обучение по результатам Model 8 сняли — его не удалось надёжно проконтролировать.",
+        "en": "On December 21, Anthropic described a pilot: a just-trained model ('Model 8,' training finished December 3) was usable for safety and alignment work for 14 days, but not for capabilities research - finding compute multipliers, speeding up training, or building RL environments and datasets meant to advance capabilities. The goal is to give humans time to check each new model before it's used to help build the next one. Compliance rested on staff commitments, AI agents checking tasks against the rules, and a small team for unclear cases; about 0.3% of Model 8's usage went to capabilities work during the window, versus roughly 12% for the prior model ('Model 7') in its first 14 days. The rule keeping Model 8's results out of training was lifted afterward because it couldn't be reliably enforced."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Первый публично задокументированный пример лаборатории, вводящей измеримое внутреннее ограничение на использование собственной новой модели для её же преемника — новая практика governance, но пока разовый внутренний эксперимент, а не изменение доступных пользователям возможностей.",
+        "en": "The first publicly documented case of a lab imposing a measurable internal limit on using its own new model to help build its successor - a novel governance practice, but so far a one-off internal experiment rather than a change to what users can do."
+      },
+      "source_url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Шаблон управления: 14-дневное окно с запретом capabilities-работы и мониторингом ИИ-агентами задач сотрудников — потенциально воспроизводим в других лабораториях как процесс проверки новых моделей перед их использованием для разработки следующих.",
+            "en": "A governance template: a 14-day window barring capabilities work, with AI agents monitoring staff tasks - potentially reusable at other labs as a check on new models before they're used to help build the next ones."
+          },
+          "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-google-gemini-helium",
+      "cluster_id": "google-gemini-helium",
+      "models": [
+        "google"
+      ],
+      "title": {
+        "ru": "Google выпускает Gemini Helium на замену Hydrogen",
+        "en": "Google ships Gemini Helium, replacing Hydrogen"
+      },
+      "summary": {
+        "ru": "18 декабря Google DeepMind выпустила Gemini Helium — более быструю и дешёвую замену Gemini 4 Hydrogen (вышедшему всего месяцем ранее) для высокообъёмных задач и параллельных саб-агентов. Модель доступна в Gemini API, AI Studio и Antigravity по той же цене, что и Hydrogen ($1.50 за млн входных токенов, $7.50 за выходные), и стала моделью по умолчанию для агента Gemini в потребительском приложении. По собственным примерам Google, Helium проходит задачи с теми же результатами, что и Hydrogen, но заметно быстрее и с меньшим числом токенов (в одном тесте — на 36% быстрее при 57% меньшем числе входных токенов); независимый тестировщик Box сообщил о 33%-ном ускорении.",
+        "en": "On December 18, Google DeepMind released Gemini Helium - a faster, cheaper replacement for Gemini 4 Hydrogen (which had shipped only a month earlier) aimed at high-volume work and parallel subagents. It's available in the Gemini API, AI Studio, and Antigravity at Hydrogen's existing price ($1.50 per million input tokens, $7.50 for output), and is now the default model for the Gemini agent in the consumer app. In Google's own examples, Helium matches Hydrogen's results while using noticeably fewer tokens and less time (36% faster with 57% fewer input tokens in one test); third-party tester Box reported a 33% speedup."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Заметное улучшение скорости/стоимости в рамках уже существующего класса моделей для агентных и высокообъёмных задач — полезное развитие, но не новый класс сценариев.",
+        "en": "A meaningful speed/cost improvement within an already-existing model class for agentic and high-volume work - a useful development, not a new class of scenarios."
+      },
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+      "opinions": [
+        {
+          "author": "Artificial Analysis (via CryptoBriefing)",
+          "stance": "positive",
+          "quote": {
+            "ru": "Независимый бенчмарк подтверждает заявление Google: Helium сравнялся с Claude Opus 5.5 по Intelligence Index, но обходится примерно в треть его стоимости.",
+            "en": "Independent benchmarking backs Google's claim: Helium matches Claude Opus 5.5 on the Intelligence Index while costing roughly a third as much."
+          },
+          "url": "https://cryptobriefing.com/google-gemini-helium-matches-claude-opus-cost/"
+        },
+        {
+          "author": "BuildFastWithAI (обзор)",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Указывает, что цифры в сравнительной таблице Google — это данные вендора: по одной из строк Claude Sonnet 5.5 (63.9%) обгоняет Helium (60.0%), а похожие баллы по индексу ещё не значат одинаковое качество в реальных задачах.",
+            "en": "Points out the figures in Google's own comparison table are vendor-reported: on one row Claude Sonnet 5.5 (63.9%) actually beats Helium (60.0%), and matching index scores don't guarantee the same real-world quality."
+          },
+          "url": "https://www.buildfastwithai.com/blogs/gemini-helium-review"
+        },
+        {
+          "author": "9to5Google",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Отмечает, что Helium сменил предыдущую live-модель всего через 14 дней после её выхода, а сроки появления в потребительском приложении Gemini компания пока не называет.",
+            "en": "Notes that Helium replaced the previous live model just 14 days after its own launch, and Google hasn't said when it will reach the consumer Gemini app."
+          },
+          "url": "https://9to5google.com/2026/12/18/gemini-helium/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Кодогенерация агентами: в демонстрационном тесте Google Playground модель собрала игровой уровень Brasswork Bastion на 36% быстрее Hydrogen и с заметно меньшим числом входных токенов.",
+            "en": "Agent code generation: in a Google Playground demo test, the model assembled the Brasswork Bastion game level 36% faster than Hydrogen, using noticeably fewer input tokens."
+          },
+          "url": "https://venturebeat.com/ai/google-launches-new-faster-more-capable-low-end-ai-model-gemini-helium-at-1-50-7-50-and-251-tokens-per-second"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-22-google-gemini-titanium",
+      "cluster_id": "google-gemini-titanium",
+      "models": [
+        "google"
+      ],
+      "title": {
+        "ru": "Google представляет Gemini Titanium — фронтир-модель для киберзащиты",
+        "en": "Google introduces Gemini Titanium, a frontier cyber-defense model"
+      },
+      "summary": {
+        "ru": "16 декабря Google DeepMind представила Gemini Titanium — первую у компании выделенную фронтир-модель для киберобороны: поиск уязвимостей, эксплуатация, пентестинг, патчинг, реверс-инжиниринг малвари, security operations и ИИ-redteaming. По заявлению Google, модель набрала 92.2% на SEC-bench Pro и 63.5% на ExploitBench PLUS (для сравнения — Gemini 4 Neon: 7.7%). В пилоте с Wiz модель восстановила автономную программу «байт в байт» на 99.05% (у прежней кибер-модели Google — менее 1%). Доступ ограничен провалидированными партнёрами (критическая инфраструктура, авторизованные red-team-команды и исследователи) через отдельный тариф Fairwind Beacon — Google прямо заявляет, что массового релиза не планирует.",
+        "en": "On December 16, Google DeepMind introduced Gemini Titanium - the company's first dedicated frontier model for cyber defense: vulnerability discovery, exploitation, pentesting, patching, malware reverse engineering, security operations, and AI red-teaming. Google reports 92.2% on SEC-bench Pro and 63.5% on ExploitBench PLUS (versus 7.7% for Gemini 4 Neon). In a pilot with Wiz, the model rebuilt a standalone program byte-for-byte with 99.05% accuracy (under 1% for Google's prior cyber model). Access is restricted to vetted partners - critical-infrastructure operators and authorized red-team/research groups - through a separate pricing tier called Fairwind Beacon; Google says there are no current plans for a mainstream release."
+      },
+      "impact_score": 7,
+      "impact_reason": {
+        "ru": "Первая у крупной лаборатории выделенная модель именно для кибербезопасности как отдельного класса задач, с собственным механизмом провалидированного доступа — открывает новый класс сценариев (автоматизированная защита/наступательная безопасность в промышленных масштабах), хотя пока доступна лишь узкому кругу партнёров.",
+        "en": "The first dedicated cybersecurity-specific model from a major lab, with its own vetted-access mechanism - opens a new class of scenarios (defensive/offensive security automation at scale), even though access is currently limited to a narrow set of partners."
+      },
+      "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "opinions": [
+        {
+          "author": "Wiz (via VentureBeat)",
+          "stance": "positive",
+          "quote": {
+            "ru": "В тесте на девятикомпьютерной сети с 37 известными уязвимостями модель прошла все известные пути повышения привилегий меньше чем за два часа — на уровне опытной red-team-команды.",
+            "en": "In a test on a nine-computer network with 37 known vulnerabilities, the model completed every known privilege-escalation path in under two hours - matching senior red-team performance."
+          },
+          "url": "https://venturebeat.com/security/google-unveils-gemini-titanium-a-cybersecurity-ai-model-that-found-more-than-100-critical-vulnerabilities-in-48-hours"
+        },
+        {
+          "author": "TheNewStack",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Отмечает двойное назначение инструмента: возможности для обнаружения уязвимостей неотделимы от возможностей для их эксплуатации, а большинству компаний достанется лишь косвенный риск — тот же класс агентов рано или поздно окажется и у атакующих.",
+            "en": "Flags the dual-use problem: the capability to find vulnerabilities is inseparable from the capability to exploit them, and most companies face only indirect risk, since attackers will likely gain access to comparable agents too."
+          },
+          "url": "https://thenewstack.io/gemini-titanium-cybersecurity-model/"
+        },
+        {
+          "author": "CXOToday",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Описывает Fairwind Beacon как отдельный, провалидированный уровень доступа для операторов критической инфраструктуры и авторизованных исследователей — руководитель Gemini Security Ралука Ада Попа говорит, что массового запуска пока не планируется.",
+            "en": "Describes Fairwind Beacon as a separate, vetted access tier for critical-infrastructure operators and authorized researchers - Gemini Security lead Raluca Ada Popa says there's no mainstream launch planned for now."
+          },
+          "url": "https://cxotoday.com/cybersecurity/gemini-titanium-google-launches-first-dedicated-frontier-cyber-ai-model/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "За 48 часов раннего доступа пять исследовательских групп нашли более 100 ранее неизвестных уязвимостей («нулевого дня») в критических системах — проходят процедуру ответственного раскрытия.",
+            "en": "During 48 hours of early access, five research groups found more than 100 previously unknown ('zero-day') vulnerabilities in critical systems - now going through responsible disclosure."
+          },
+          "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
+        },
+        {
+          "text": {
+            "ru": "Wiz встроила модель в свой инструмент пентестинга Red Agent для автоматизированных проверок инфраструктуры клиентов.",
+            "en": "Wiz integrated the model into its Red Agent pentesting tool for automated checks of customer infrastructure."
+          },
+          "url": "https://venturebeat.com/security/google-unveils-gemini-titanium-a-cybersecurity-ai-model-that-found-more-than-100-critical-vulnerabilities-in-48-hours"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-22-willison-claude-5-6-field-test",
+      "type": "article",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "Claude 5.6: полевой тест Opus и Sonnet на пеликанах и шагающих роботах",
+        "en": "Claude 5.6: field-testing Opus and Sonnet with pelicans and stomping robots"
+      },
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "summary": {
+        "ru": "Симон Уиллисон тестирует новые Claude Opus 5.6 и Sonnet 5.6 на практике сразу после релиза: анимация аэропорта SFO, встающего в робота-шагохода, генерация «ИИ-слоп»-видео и традиционный тест «SVG пеликана на велосипеде» на всех пяти уровнях эффорта.",
+        "en": "Simon Willison field-tests the new Claude Opus 5.6 and Sonnet 5.6 right after release: an animation of SFO airport standing up into a stomping mech, an 'AI slop' video generation test, and his traditional 'SVG pelican riding a bicycle' benchmark at all five effort levels."
+      },
+      "note_page": "notes/articles/willison-claude-5-6-field-test.html"
+    },
+    {
+      "id": "2026-12-22-anthropic-aligning-claude",
+      "type": "article",
+      "author": "Anthropic Research",
+      "title": {
+        "ru": "Как Anthropic выравнивает Claude: три стадии обучения и что проверяют эвалюации",
+        "en": "How Anthropic aligns Claude: three training stages and what the evaluations check"
+      },
+      "url": "https://www.anthropic.com/research/aligning-claude",
+      "summary": {
+        "ru": "Anthropic публикует два технических отчёта о методах и эвалюациях alignment-тренировки: вмешательства на предобучении, SFT и RL, и отказ от части практики «inoculation prompting», которая почти не давала эффекта в текущем пайплайне.",
+        "en": "Anthropic publishes two technical reports on its alignment-training methods and evaluations: interventions at pretraining, SFT, and RL, and the scaling-back of 'inoculation prompting,' a technique that turned out to offer little benefit in the current training pipeline."
+      },
+      "note_page": "notes/articles/anthropic-aligning-claude-methodology.html"
+    },
+    {
+      "id": "2026-12-22-thinkingmachines-inkling-interaction",
+      "type": "article",
+      "author": "Thinking Machines Lab",
+      "title": {
+        "ru": "Inkling Interaction: как модель «форкает» себя, чтобы вызвать инструмент не прерывая разговор",
+        "en": "Inkling Interaction: how a model 'forks' itself to call a tool without breaking the conversation"
+      },
+      "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+      "summary": {
+        "ru": "Thinking Machines Lab выпускает Inkling Interaction — мультимодальную realtime-модель, которая обрабатывает голос и видео и параллельно вызывает инструменты или долгие бэкенд-сессии через fork-based decoding, не прерывая основной поток диалога.",
+        "en": "Thinking Machines Lab ships Inkling Interaction, a multimodal real-time model that processes voice and video while calling tools or long backend sessions in parallel via fork-based decoding, without interrupting the main conversation stream."
+      },
+      "note_page": "notes/articles/thinkingmachines-inkling-interaction-method.html"
+    }
+  ]
+}

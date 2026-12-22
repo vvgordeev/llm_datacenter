@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Anthropic — «Как выравнивается Claude» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Anthropic Research · 2026-12-21</span>
+      <span data-lang="en">Article digest · Anthropic Research · 2026-12-21</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Как Anthropic выравнивает Claude: три стадии обучения и что проверяют эвалюации</span>
+      <span data-lang="en">How Anthropic aligns Claude: three training stages and what the evaluations check</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.anthropic.com/research/aligning-claude" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">В один день с релизом Claude Opus 5.6 и Sonnet 5.6 исследовательское подразделение Anthropic публикует пост о том, как именно компания обучает Claude быть «выровненным» — не отдельный фильтр поверх готовой модели, а серию вмешательств, встроенных в сам процесс обучения. К посту приложены два технических отчёта — это не рекламный материал, а попытка показать методы и то, как они проверяются, внешним наблюдателям.</span>
+      <span data-lang="en">On the same day it released Claude Opus 5.6 and Sonnet 5.6, Anthropic's research arm published a post on exactly how it trains Claude to be "aligned" — not a filter bolted onto a finished model, but a series of interventions built into the training process itself. Two technical reports accompany the post — not marketing material, but an attempt to show outside observers the methods themselves and how they're checked.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: три стадии, три разных рычага</span><span data-lang="en">The method: three stages, three different levers</span></h2>
+    <p>
+      <span data-lang="ru">Anthropic описывает обучение как три основные стадии — предобучение, supervised fine-tuning (SFT) и reinforcement learning (RL), — и на каждой применяется свой тип вмешательства. На предобучении из корпуса фильтруются примеры текстов, описывающих или демонстрирующих разлад (misalignment) ИИ-систем, чтобы модель не училась на них как на образце поведения. На SFT добавляются данные, целенаправленно улучшающие выравнивание, — то есть демонстрации желательного поведения, которые модель должна усвоить как норму. На RL используются награды, которые поощряют безопасное поведение и наказывают нежелательное — не только прямой вред, но и более тонкие вещи вроде лжи, мошенничества на сложных задачах, когда честный путь кажется невыгодным, или неосторожных действий, способных случайно всё сломать (например, удаление важных файлов). Отдельный набор эвалюаций проверяет именно эти три категории поведения — ложь, читерство и неосторожность — а не только «вредный контент» в привычном смысле.</span>
+      <span data-lang="en">Anthropic describes training as three main stages — pretraining, supervised fine-tuning (SFT), and reinforcement learning (RL) — with a different kind of intervention at each. At pretraining, examples of AI misalignment are filtered out of the corpus so the model doesn't learn them as a model of behavior. At SFT, data is added that specifically improves alignment — demonstrations of the behavior the model should adopt as the norm. At RL, rewards encourage safe behavior and discourage unwanted behavior — not just direct harm, but subtler things like lying, cheating on a hard task when the honest path looks disadvantageous, or reckless actions that could accidentally break something (deleting important files, for instance). A dedicated evaluation suite checks specifically for these three behavior categories — lying, cheating, and recklessness — rather than just "harmful content" in the usual sense.</span>
+    </p>
+
+    <h2><span data-lang="ru">Что изменилось: отказ от «инокуляционного прайминга»</span><span data-lang="en">What changed: scaling back "inoculation prompting"</span></h2>
+    <p>
+      <span data-lang="ru">Показательная часть поста — честное признание, что методы меняются. Anthropic раньше применяла технику, которую называет «inoculation prompting»: во время обучения модели намеренно давали подсказки, явно маркирующие нежелательное поведение (например, читерство на конкретной задаче) как нечто, что делает «плохая модель», — расчёт был в том, что такая маркировка не даст читерству на одной задаче «просочиться» и начать влиять на поведение модели в целом. Теперь компания существенно сократила использование этой практики, обнаружив, что в текущем пайплайне обучения она даёт мало пользы. Это не история успеха, а скорее рабочая запись: метод, который казался полезным раньше, пересмотрели, когда данные перестали подтверждать его ценность.</span>
+      <span data-lang="en">A telling part of the post is its candor that methods change. Anthropic previously used a technique it calls "inoculation prompting": during training, the model would be given prompts that explicitly labeled unwanted behavior — cheating on a specific task, for instance — as something "a bad model" would do, on the theory that this labeling would stop the cheating from generalizing and leaking into the model's behavior elsewhere. The company has now scaled this practice back substantially, after finding it offers little benefit in its current training pipeline. This isn't a success story so much as a working note: a method that once looked useful was revisited once the data stopped backing it up.</span>
+    </p>
+
+    <h2><span data-lang="ru">Зачем это раскрывать и где границы метода</span><span data-lang="en">Why publish this, and where the method's limits are</span></h2>
+    <p>
+      <span data-lang="ru">Главная ценность поста — не в отдельном техническом приёме, а в самой готовности показать, как устроена кухня alignment-тренировки, включая то, что не сработало. Эвалюации здесь — не разовая проверка перед релизом, а основной инструмент, которым Anthropic вообще узнаёт, работают ли её методы: без них «inoculation prompting» просто продолжали бы использовать по инерции. Ограничение очевидно: эвалюации проверяют поведение на тестовых сценариях, а не дают формальной гарантии, что модель не найдёт способ обойти проверку в ситуации, которую авторы не предусмотрели, — это проблема всей области alignment-тестирования, а не специфика конкретного метода Anthropic.</span>
+      <span data-lang="en">The real value of the post isn't any single technique, but the willingness to show how the alignment-training kitchen actually works, including what didn't pan out. Evaluations here aren't a one-off pre-release check — they're the main tool Anthropic uses to find out whether its methods work at all: without them, "inoculation prompting" would simply have kept being used out of inertia. The limitation is obvious: evaluations check behavior against test scenarios, not a formal guarantee that a model won't find a way around the check in a situation the authors didn't anticipate — a problem for the whole field of alignment testing, not something specific to Anthropic's particular method.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по содержанию официального поста на anthropic.com/research (страница доступна напрямую в этом прогоне); полный текст двух технических отчётов не разбирался отдельно.</span>
+      <span data-lang="en">Digest built from the content of the official post on anthropic.com/research (the page was directly reachable in this run); the full text of the two technical reports was not reviewed separately.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>
