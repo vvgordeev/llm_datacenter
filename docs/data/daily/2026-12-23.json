@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T05:09:48Z",
+  "news": [
+    {
+      "id": "2026-12-23-anthropic-claude-3d-builds",
+      "cluster_id": "anthropic-claude-3d-builds",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "Claude 3D Builds: Anthropic добавляет в Claude бета-режим проектирования физических объектов",
+        "en": "Claude 3D Builds: Anthropic adds a beta mode for designing physical objects to Claude"
+      },
+      "summary": {
+        "ru": "21 декабря Anthropic выпустила «Claude 3D Builds» — новый тип артефакта, где Claude по текстовому описанию, фото, эскизу или CAD-файлу проектирует 3D-модель, которую можно уточнять в диалоге, тестировать в физической симуляции (включая оценку прочности/изгиба детали) и собрать: получить список деталей, инструкции по изготовлению и экспортировать STL/3MF для печати или STEP для другого CAD. Anthropic называет это «ранним взглядом» на возможность, завязанной на улучшенное пространственное мышление Opus 5.6 и Sonnet 5.6.",
+        "en": "On December 21, Anthropic shipped \"Claude 3D Builds,\" a new artifact type where Claude designs a 3D model from a text description, photo, sketch, or CAD file, lets you refine it through chat, tests it in a physics-based simulation (including an early stress-test estimate of where a part might bend or break), and helps build it — a parts list, fabrication steps, and STL/3MF export for printing or STEP for other CAD software. Anthropic calls it an \"early look\" tied to improved spatial reasoning in Opus 5.6 and Sonnet 5.6."
+      },
+      "impact_score": 5,
+      "impact_reason": {
+        "ru": "Продолжает начатую весной 2026 линию (коннекторы к Fusion/Blender) и переносит проектирование физических объектов внутрь самого Claude как нативный артефакт с симуляцией и экспортом для печати — полезное расширение сценариев использования для узкой аудитории мейкеров/инженеров-любителей, не меняющее подход к LLM как таковой.",
+        "en": "Extends the Fusion/Blender-connector line begun in spring 2026 by moving physical-object design natively into Claude as an artifact with simulation and print-ready export — a useful new scenario for a narrow maker/hobbyist-engineer audience rather than a change to how LLMs are used in general."
+      },
+      "source_url": "https://claude.com/resources/articles/claude-3d-builds",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Низкий книжный стеллаж 48×28 дюймов под окно: Claude выдаёт список материалов из строительного магазина, план распила и инструкции по сборке под обычную пилу и дрель.",
+            "en": "A 48×28-inch low bookshelf sized to fit under a window: Claude produces a hardware-store shopping list, cut plan, and assembly steps using just a saw and a drill."
+          },
+          "url": "https://claude.com/resources/articles/claude-3d-builds"
+        },
+        {
+          "text": {
+            "ru": "Настенный корпус для LED-дисплея с временем, погодой и расписанием электричек — спроектирован с Opus 5.6, деталь можно «разобрать» в интерфейсе, чтобы увидеть, как части соединяются, и прогнать стресс-тест.",
+            "en": "A wall-mounted case for an LED display showing time, weather, and the next train: designed with Opus 5.6, can be exploded apart in the viewer to see how the pieces fit, and run through a stress test."
+          },
+          "url": "https://claude.com/changelog/design-3d-parts-in-claude"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-anthropic-projects-message-each-other",
+      "cluster_id": "anthropic-projects-message-each-other",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "Проекты Claude научились писать друг другу сообщения",
+        "en": "Claude Projects can now message each other"
+      },
+      "summary": {
+        "ru": "22 декабря Anthropic выкатила бета-функцию: один проект Claude может отправить сообщение другому вашему проекту и получить ответ в своём чате — на сайте показан пример, где проект «Запуск сайта» задаёт вопрос проекту «Рассылка» и получает ответ. При первом обращении Claude спрашивает разрешение («разрешить один раз» / «разрешать всегда»); обмен сообщениями можно отключить в настройках конкретного проекта. Доступно в бете на тарифах Pro, Max и Ultra.",
+        "en": "On December 22, Anthropic rolled out a beta feature letting one Claude project message another of your projects and get a reply back in its own chat — the page's example shows a \"Website launch\" project asking a \"Newsletter\" project a question and getting the answer. The first time a project messages another, Claude asks for permission (\"allow once\" or \"always allow\"); messaging can be turned off per project in its settings. Available in beta on Pro, Max, and Ultra plans."
+      },
+      "impact_score": 4,
+      "impact_reason": {
+        "ru": "Небольшой, но показательный шаг к координации нескольких агентов внутри потребительского продукта (ранее похожая возможность — обмен сообщениями между сессиями Claude Code — была доступна только разработчикам); расширяет существующий агентный подход, а не меняет его.",
+        "en": "A small but telling step toward multi-agent coordination inside a consumer product (a similar capability — messaging between Claude Code sessions — had so far been developer-only); it extends the existing agentic approach rather than changing it."
+      },
+      "source_url": "https://claude.com/changelog/projects-can-message-each-other",
+      "opinions": [],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Проект «Запуск сайта» спрашивает у проекта «Рассылка» детали контента и получает ответ прямо в своём чате, без переключения между проектами вручную.",
+            "en": "A \"Website launch\" project asks a \"Newsletter\" project for content details and gets the answer directly in its own chat, without the user manually switching between projects."
+          },
+          "url": "https://claude.com/changelog/projects-can-message-each-other"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-23-anthropic-declaude-backlash",
+      "cluster_id": "anthropic-safeguards-ai-research-block",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "#DeClaude: объявленный Anthropic запрет на помощь в предобучении LLM вызвал волну бойкота",
+        "en": "#DeClaude: Anthropic's announced block on LLM-pretraining help triggers a boycott wave"
+      },
+      "summary": {
+        "ru": "Объявленное 18 декабря решение Anthropic заблокировать в следующей модели Opus помощь с предобучением/архитектурами/оптимизаторами LLM (новость от 19 декабря, см. соответствующий кластер) спровоцировало многодневную волну критики под тегом #DeClaude: разработчики и исследователи сообщают об отмене подписок на Claude, обсуждение на Hacker News набрало более 600 очков и свыше 650 комментариев, один из учётов насчитал рост постов «Boycott Anthropic» в X с 5 до 96 за 8 часов. Сооснователь Hugging Face Томас Вольф в ответ предложил open-source лицензию, исключающую сотрудников Anthropic — в течение нескольких дней появилась реальная лицензия «MIT + NO CLAUDE» (MITNC-1.0) на GitHub. Илон Маск публично раскритиковал меру как имеющую слишком широкий «блэст-радиус» для разработчиков, не конкурирующих с Anthropic в LLM-исследованиях. Ключевая претензия критиков: ограничение не распространяется на внутренние исследовательские модели самой Anthropic.",
+        "en": "Anthropic's December 18 announcement that its next Opus model will refuse to help with LLM pretraining, architectures, and optimizers (reported December 19; see the linked cluster) set off a multi-day backlash under the #DeClaude tag: developers and researchers reported cancelling Claude subscriptions, the Hacker News thread drew over 600 points and 650+ comments, and one tally counted \"Boycott Anthropic\" posts on X rising from 5 to 96 in eight hours. Hugging Face co-founder Thomas Wolf floated an open-source license excluding Anthropic employees in response — within days an actual \"MIT + NO CLAUDE\" license (MITNC-1.0) appeared on GitHub. Elon Musk publicly criticized the policy's \"blast radius\" as too broad for developers who aren't competing with Anthropic on LLM research. Critics' central complaint: the restriction doesn't apply to Anthropic's own internal research models."
+      },
+      "impact_score": 7,
+      "impact_reason": {
+        "ru": "Не меняет продукт, но показывает пределы одностороннего самоограничения фронтир-лаборатории: реакция вышла за пределы обычного ИИ-твиттера (Маск, Nvidia, со-основатель Hugging Face) и материализовалась в конкретный технический/юридический артефакт — новую лицензию, исключающую конкретную компанию; относительно вчерашней оценки (6) поднимаю за счёт масштаба и широты реакции сообщества.",
+        "en": "Doesn't change a product, but it shows the limits of a frontier lab's unilateral self-restriction: the reaction spread well beyond the usual AI-Twitter crowd (Musk, Nvidia, Hugging Face's co-founder) and materialized into a concrete technical/legal artifact — a new license that excludes one named company; raised from yesterday's 6 given the scale and breadth of the community reaction."
+      },
+      "source_url": "https://officechai.com/ai/declaude-anthropic/",
+      "opinions": [
+        {
+          "author": "Elon Musk",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Раскритиковал меру как имеющую, по его словам, слишком широкий «блэст-радиус» — задевающий и разработчиков, не конкурирующих с Anthropic в LLM-исследованиях (формулировка разнится между источниками, цитируется в пересказе).",
+            "en": "Criticized the policy's \"blast radius\" as, in his words, far too broad — catching developers who aren't competing with Anthropic on LLM research (exact wording differs across outlets; quoted in paraphrase)."
+          },
+          "url": "https://officechai.com/ai/elon-musk-nvidia-tim-sweeney-and-others-criticize-anthropics-policy-of-disallowing-ai-pretraining-research-in-future-models/"
+        },
+        {
+          "author": "Thomas Wolf (co-founder, Hugging Face)",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "В ответ на политику Anthropic предложил open-source-сообществу новый тип лицензии, которая исключала бы одну конкретную группу людей — сотрудников Anthropic; в течение нескольких дней такая лицензия («MIT + NO CLAUDE», MITNC-1.0) реально появилась на GitHub.",
+            "en": "In response to Anthropic's policy, floated the idea that the open-source community might need a new kind of license — one that would bar a single named group: Anthropic's employees; within days, such a license (\"MIT + NO CLAUDE,\" MITNC-1.0) actually appeared on GitHub."
+          },
+          "url": "https://officechai.com/ai/hugging-face-co-founder-thomas-wolf-moots-open-source-license-that-excludes-anthropic-employees-after-company-says-itll-restrict-ai-training-capabilities-for-users-in-new-models/"
+        },
+        {
+          "author": "#DeClaude community (developers/researchers on X)",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Главная деталь, которая вызвала раздражение: внутренние исследовательские модели самой Anthropic под ограничение не подпадают — «посторонним — ограничение, самой Anthropic — нет».",
+            "en": "The detail that set people off: Anthropic's own internal research models are exempt from the restriction — \"outsiders get the restriction, Anthropic does not.\""
+          },
+          "url": "https://cryptobriefing.com/developers-cancel-claude-declaude-movement/"
+        }
+      ],
+      "use_cases": []
+    }
+  ],
+  "expert_content": []
+}

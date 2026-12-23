@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T05:09:48Z",
+  "sources": [
+    {
+      "source": "anthropic.com/news (direct WebFetch)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "Доступен напрямую (единственный блог, который отдавал контент сегодня). Показывает те же 4 записи от 21 дек, что уже опубликованы вчера (Opus/Sonnet 5.6, aligning-claude, updating-claudes-constitution, piloting-a-speed-limit); на 22-23 дек ничего нового."
+    },
+    {
+      "source": "claude.com/changelog (direct WebFetch)",
+      "status": "ok",
+      "candidates": 2,
+      "note": "Доступен напрямую. Нашлись 2 новых непубликовавшихся пункта: design-3d-parts-in-claude (21 дек) и projects-can-message-each-other (22 дек) — оба опубликованы как news. Также на странице: choose-claude-duet-model-on-more-plans, better-time-estimates, claude-opus-5-6-data-retention, claude-sonnet-5-6-thinking-always-on, structured-outputs-v2, thinking-summaries-no-longer-stream, academy-enrollments-in-the-admin-api, claude-code-advisor-turns-off-by-default — все технические/административные уточнения к уже опубликованному релизу Opus/Sonnet 5.6 или к незначимым для сводки темам, не включены."
+    },
+    {
+      "source": "openai.com/news (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND через egress-прокси. WebSearch x2 — ближайшее событие GPT-6.3 Astra (11 дек), уже опубликовано ранее (seen_urls: 2026-12-12). Ничего нового на 22-23 дек."
+    },
+    {
+      "source": "blog.google/technology/google-deepmind (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND. WebSearch x2 — Gemini Helium/Titanium уже опубликованы вчера (seen_urls: 2026-12-22). Ничего нового на 22-23 дек."
+    },
+    {
+      "source": "ai.meta.com/blog (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND. WebSearch x2 — ничего нового о Llama/Meta AI за эту неделю, последнее значимое (Muse Video 2/Image 2) — 16-18 дек, вне сегодняшнего окна и не проверено на дубль (не включено)."
+    },
+    {
+      "source": "x.ai/news (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND. WebSearch x2 — последний релиз Grok 4.7 (3 окт), ничего за декабрь не нашлось."
+    },
+    {
+      "source": "mistral.ai/news (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND. WebSearch x2 — Mistral 5 Nano/Flash (17 дек) уже опубликовано ранее (кластер mistral-5-nano-flash-nemotron, 2026-12-20), новых фактов по сюжету не найдено."
+    },
+    {
+      "source": "api-docs.deepseek.com/news (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND. WebSearch x2 — DeepSeek V4.1-Flash-1214 (14 дек) уже опубликовано ранее (seen_urls: 2026-12-17)."
+    },
+    {
+      "source": "Hacker News API (hn.algolia.com)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "CONNECT 403 на уровне egress-прокси (не просто антибот). WebSearch-фолбэк использован в расширенном проходе (см. ниже)."
+    },
+    {
+      "source": "aggregators: smol.ai, tldr.tech (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND на оба домена. Расширенный WebSearch-проход («LLM news December 23 2026», «AI model release December 22 2026», «\"December 22, 2026\" AI announcement», «\"December 23, 2026\" AI release») дал два правдоподобных кандидата (OpenAI «Voyager»/«GPT-Ada», Meta «Muse Network») только с одного низкокачественного агрегатора (aitoolsrecap.com), без подтверждения из независимых источников и без первоисточника — ОТКЛОНЕНЫ как недостоверные (правило: нет уверенности в реальности события — не включать)."
+    },
+    {
+      "source": "community: Reddit r/LocalLLaMA, r/ClaudeAI, X (WebSearch)",
+      "status": "empty",
+      "candidates": 0,
+      "note": "Ничего специфичного для 22-23 дек не нашлось отдельно от уже учтённых сюжетов."
+    },
+    {
+      "source": "#DeClaude backlash (WebSearch, многоисточниковая проверка)",
+      "status": "ok",
+      "candidates": 1,
+      "note": "Продолжение кластера anthropic-safeguards-ai-research-block новым содержанием (реакция сообщества, лицензия MITNC-1.0, оценки масштаба бойкота) — подтверждено независимо несколькими изданиями (officechai.com, cryptobriefing.com, fourweekmba.com, androidheadlines.com, techflowpost.com). Опубликовано как news."
+    },
+    {
+      "source": "эксперты (Willison, Latent Space, Mollick, Karpathy, AI Explained, Matt Wolfe, Nate Herk, Matt Pocock) — статьи/видео",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "КРИТИЧНО: сегодня egress-прокси блокирует почти весь прямой WebFetch, включая домены, обычно доступные (simonwillison.net, latent.space, fastcompany.com, techcrunch.com, venturebeat.com, huggingface.co, arxiv.org, datasette.simonwillison.net, github raw) — доступны только anthropic.com, claude.com, github.com/raw.githubusercontent.com и сам WebSearch/Gemini API. Это значительно шире обычного паттерна блокировок (см. docs/features/pipeline.md) и исключает возможность честно написать нарративный конспект по полному тексту статьи, как того требует SKILL.md (п.4) — WebSearch даёт только короткие пересказы третьих лиц, недостаточные для конспекта «своими словами» без риска исказить источник. РЕШЕНИЕ: expert_content за сегодня оставлен пустым, а не заполнен из вторичных пересказов. YouTube (RSS, WebFetch, yt-dlp) тоже давал CONNECT 403 — video-пайплайн не запускался за отсутствием проверенных URL."
+    }
+  ],
+  "totals": {
+    "candidates": 10,
+    "published": 3,
+    "rejected": {
+      "уже опубликовано ранее / дубль сюжета без новых фактов": 6,
+      "не подтверждено независимыми источниками (возможная выдумка агрегатора)": 2
+    }
+  },
+  "video_pipeline": {
+    "gemini": "not attempted: no verified video URL found for today's freshness window (youtube.com blocked for RSS/WebFetch verification)",
+    "frames": "skipped: no video processed"
+  },
+  "degradation_note": "≥1/3 источников blocked/error — сегодняшнее окружение существенно более ограничено по сети, чем в предыдущих прогонах: помимо обычно блокируемых блогов вендоров и агрегаторов, заблокированы almost все сайты экспертов (Willison, Latent Space, Mollick и др.), YouTube и даже datasette.simonwillison.net/github-backup воркэраунд. Доступны только anthropic.com, claude.com, github.com и сам инструмент WebSearch/WebFetch. Из-за этого expert_content за сегодня пуст — не из-за отсутствия материала (материал есть, как видно из WebSearch-пересказов), а из-за невозможности добросовестно сделать нарративный конспект по первоисточнику."
+}
