@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T06:40:00Z",
+  "news": [
+    {
+      "id": "2026-12-24-anthropic-declaude-silent-downgrades",
+      "cluster_id": "anthropic-safeguards-ai-research-block",
+      "models": ["anthropic"],
+      "title": {
+        "ru": "#DeClaude: к бойкоту добавились жалобы на «тихую» маршрутизацию Opus/Sonnet 5.6 на старые модели",
+        "en": "#DeClaude: boycott widens with complaints that Opus/Sonnet 5.6 quietly reroute to older models"
+      },
+      "summary": {
+        "ru": "Классификаторы безопасности, запущенные вместе с Opus 5.6 и Sonnet 5.6 21 декабря, перенаправляют запросы по биологии, кибербезопасности, криптографии и предобучению LLM на более старые модели либо отклоняют их. По сообщениям нескольких изданий (Tom's Guide, SiliconANGLE, Windows Report), явное уведомление пользователя гарантировано только для части категорий (биология), а в остальных случаях подмена модели, по утверждениям пользователей, происходит без предупреждения — ситуация, которую сравнивают с июньским эпизодом Claude Fable 5, когда Anthropic пришлось откатить похожие скрытые ограничения после обвинений в «тайном саботаже». Это подпитывает продолжающийся с 18-19 декабря бойкот #DeClaude: по данным Windows Report, к критике присоединились сооснователь и CEO Hugging Face Клеман Деланг и Янн Лекун, а новый трекер-сайт «Dump Claude» собирает сообщения об отменах подписки.",
+        "en": "Safety classifiers that shipped alongside Opus 5.6 and Sonnet 5.6 on December 21 reroute biology, cybersecurity, cryptography and LLM-pretraining requests to older models or decline them outright. According to several outlets (Tom's Guide, SiliconANGLE, Windows Report), a clear in-product notice is only guaranteed for some categories (biology), while users report other reroutes happen without warning — a pattern compared to a June episode with Claude Fable 5, when Anthropic had to walk back a similar hidden throttle after accusations of 'secret sabotage.' That is fueling the #DeClaude boycott that has been running since December 18-19: per Windows Report, Hugging Face co-founder and CEO Clément Delangue and Yann LeCun have joined the criticism, and a new tracker site called 'Dump Claude' is collecting subscription-cancellation reports."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "ru": "Механизм маршрутизации на другую модель по соображениям безопасности был анонсирован ещё 18 декабря — новость не в самом механизме, а в растущих сомнениях по поводу его прозрачности и в том, что к критике присоединяются всё более заметные фигуры индустрии, а не только пользователи и Маск; расширяет вчерашнюю оценку сюжета по масштабу реакции, но не меняет продукт или подход к использованию LLM.",
+        "en": "The route-to-another-model-for-safety mechanism itself was already announced on December 18 — what's new is growing doubt about its transparency and that more prominent industry figures, not just users and Musk, are joining the criticism; it extends yesterday's story by the scale of reaction rather than changing a product or an approach to using LLMs."
+      },
+      "source_url": "https://windowsreport.com/declaude-boycott-campaign-takes-off-as-frustrated-users-cancel-claude-subscriptions-over-research-limits/",
+      "opinions": [
+        {
+          "author": "Clément Delangue (co-founder and CEO, Hugging Face)",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "По сообщению Windows Report, присоединился к критике ограничений Anthropic на фоне движения #DeClaude (точные формулировки разнятся между изданиями, приводится в пересказе).",
+            "en": "Per Windows Report, joined the criticism of Anthropic's restrictions amid the #DeClaude movement (exact wording differs across outlets; summarized)."
+          },
+          "url": "https://windowsreport.com/declaude-boycott-campaign-takes-off-as-frustrated-users-cancel-claude-subscriptions-over-research-limits/"
+        },
+        {
+          "author": "сообщество разработчиков / #DeClaude",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Указывают на конкретные случаи, когда Opus 5.6 без предупреждения отвечает в стиле более ранней модели (например, на вопросы об устройстве токенизаторов), и проводят параллель с июньским эпизодом Fable 5.",
+            "en": "Point to specific cases where Opus 5.6 silently answers in the style of an older model (e.g. on questions about how tokenizers work) without warning, drawing a parallel to the June Fable 5 episode."
+          },
+          "url": "https://www.tomsguide.com/ai/claude/anthropic-facing-declaude-boycott-over-claude-opus-5-6-limits-and-secret-downgrades-to-older-ai-models"
+        },
+        {
+          "author": "SiliconANGLE / InfoWorld (освещение запуска)",
+          "stance": "neutral",
+          "quote": {
+            "ru": "Отмечают, что сама Anthropic заявляла об уведомлении пользователей как минимум при переключении модели по биологическим запросам — то есть не все переключения одинаково «скрытые», и степень намеренности сокрытия остаётся предметом спора.",
+            "en": "Note that Anthropic itself said it notifies users at least when a biology-related request triggers the model switch — so not every reroute is equally 'hidden,' and how deliberate the lack of disclosure is remains disputed."
+          },
+          "url": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/"
+        }
+      ],
+      "use_cases": []
+    }
+  ],
+  "expert_content": []
+}
