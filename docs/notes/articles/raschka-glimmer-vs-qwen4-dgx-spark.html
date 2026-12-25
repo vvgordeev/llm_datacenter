@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Sebastian Raschka — Muse Glimmer 1.5 vs Qwen4 на DGX Spark — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Sebastian Raschka · декабрь 2026</span>
+      <span data-lang="en">Article digest · Sebastian Raschka · December 2026</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Muse Glimmer 1.5 против Qwen4 на DGX Spark: почему «умная» открытая модель проиграла в скорости</span>
+      <span data-lang="en">Muse Glimmer 1.5 vs. Qwen4 on the DGX Spark: why the "smarter" open model lost the speed test</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://sebastianraschka.com/blog/2026/muse-glimmer-1-5-vs-qwen4.html" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Себастьян Рашка — автор известных архитектурных разборов LLM — берёт свой более ранний бенчмарк Qwen4-35B-A3B на NVIDIA DGX Spark и прогоняет его заново, добавив новую Muse Glimmer 1.5 от Meta (вышла 18 декабря). Повод для сравнения — заявление Meta, что Glimmer 1.5 опережает Qwen4 на агентном бенчмарке для кодовых агентов Terminal-Bench 4.1 (по данным статьи — 34.8% против 21.2% у Qwen4). Вопрос, который задаёт Рашка: что это значит на практике, если обе модели гонять на одном и том же локальном железе?</span>
+      <span data-lang="en">Sebastian Raschka — known for his close architectural write-ups of LLMs — takes his earlier Qwen4-35B-A3B benchmark on an NVIDIA DGX Spark and reruns it, adding Meta's new Muse Glimmer 1.5 (released December 18). The reason for the comparison: Meta's claim that Glimmer 1.5 beats Qwen4 on Terminal-Bench 4.1, a benchmark for coding agents (34.8% vs. 21.2% for Qwen4, per the post). The question Raschka asks: what does that actually mean once you run both models on the same local hardware?</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: одинаковые условия, разный результат</span><span data-lang="en">The method: identical conditions, different outcome</span></h2>
+    <p>
+      <span data-lang="ru">Чтобы сравнение было честным, Рашка использует 4-битные сборки (Q4_K_M) обеих моделей на одной и той же версии llama.cpp (b12977), с одинаковым окном контекста в 8192 токена, 16-битным KV-кешем и запросами по одному за раз — то есть устраняет все переменные, кроме самой модели. При промпте в 4096 токенов Qwen4 выдаёт 54.1 токена/с против 11.6 токена/с у Glimmer 1.5 — почти пятикратная разница. Если считать полное время с учётом обработки промпта, Qwen4 оказывается примерно в 4 раза быстрее (6.4 секунды против 26.1 секунды у Glimmer).</span>
+      <span data-lang="en">To keep the comparison fair, Raschka uses 4-bit (Q4_K_M) builds of both models on the same llama.cpp build (b12977), with an identical 8,192-token context window, a 16-bit KV cache, and one request processed at a time — removing every variable except the model itself. At a 4,096-token prompt, Qwen4 produces 54.1 tokens/s versus 11.6 tokens/s for Glimmer 1.5 — almost a five-fold gap. Counting full end-to-end time including prompt processing, Qwen4 comes out roughly 4x faster overall (6.4 seconds vs. 26.1 seconds for Glimmer).</span>
+    </p>
+
+    <h2><span data-lang="ru">Зачем это нужно: индекс интеллекта — не то же самое, что локальная скорость</span><span data-lang="en">Why it matters: an intelligence score isn't the same thing as local throughput</span></h2>
+    <p>
+      <span data-lang="ru">Главный практический вывод для тех, кто выбирает локальную модель под агентные задачи: маркетинговое сравнение по одному бенчмарку (в данном случае Terminal-Bench 4.1, где Glimmer явно выигрывает) ничего не говорит о том, насколько быстро модель будет отвечать на вашем железе и в вашем инференс-движке. Рашка отдельно отмечает, что проект vLLM в своём материале приводит другую цифру для той же Glimmer 1.5 на Spark — 64.7 токена/с для одного пользователя, — то есть результат сильно зависит от того, каким движком и с каким квантованием модель запущена, а не только от самой модели.</span>
+      <span data-lang="en">The main practical takeaway for anyone picking a local model for agentic work: a headline benchmark win (here, Terminal-Bench 4.1, where Glimmer clearly leads) says nothing about how fast the model will actually respond on your hardware and inference stack. Raschka points out that the vLLM project's own post reports a different figure for the same Glimmer 1.5 on a Spark — 64.7 tokens/s for a single user — meaning the result depends heavily on which engine and quantization serve the model, not on the model alone.</span>
+    </p>
+
+    <h2><span data-lang="ru">Ограничения: один движок, одна конфигурация</span><span data-lang="en">Limitations: one engine, one configuration</span></h2>
+    <p>
+      <span data-lang="ru">Сам Рашка оговаривается, что цифры получены из одной конкретной конфигурации llama.cpp и не претендуют на то, чтобы быть окончательным ответом «какая модель быстрее». Сравнение на RTX 5090 от другого автора вообще дало смешанную картину: на одиночных запросах быстрее Qwen4, а при четырёх параллельных запросах — Glimmer. Вывод не в том, что Glimmer «плохая» модель, а в том, что при выборе локальной модели нужно тестировать именно свою связку железо + движок + квантование, а не полагаться на баллы из чужого бенчмарка.</span>
+      <span data-lang="en">Raschka is explicit that the numbers come from one specific llama.cpp configuration and aren't meant as the final word on "which model is faster." A separate RTX 5090 comparison from another author found a mixed picture: Qwen4 faster on single requests, Glimmer faster with four requests running in parallel. The takeaway isn't that Glimmer is a "bad" model — it's that picking a local model means testing your own combination of hardware, engine, and quantization, not trusting someone else's benchmark score.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Прямой fetch sebastianraschka.com в этом прогоне был недоступен (сетевая политика облачной песочницы блокирует почти все домены, кроме anthropic.com, github.com и generativelanguage.googleapis.com); конспект собран по детальному пересказу статьи через веб-поиск, со ссылками на конкретные цифры — не по полному оригинальному тексту.</span>
+      <span data-lang="en">Direct fetch of sebastianraschka.com was unavailable in this run (this cloud sandbox's network policy blocks nearly every domain except anthropic.com, github.com and generativelanguage.googleapis.com); this digest was assembled from a detailed web-search summary of the article with specific figures cited — not from the full original text directly.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

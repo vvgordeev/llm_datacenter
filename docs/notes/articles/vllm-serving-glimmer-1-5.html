@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: vLLM Project — обслуживание Muse Glimmer 1.5 — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · vLLM Project · 2026-12-21</span>
+      <span data-lang="en">Article digest · vLLM Project · 2026-12-21</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Инференс Muse Glimmer 1.5 на vLLM: от DGX Spark до датацентровых GPU</span>
+      <span data-lang="en">Serving Muse Glimmer 1.5 with vLLM: from a DGX Spark to datacenter GPUs</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Через три дня после выхода Muse Glimmer 1.5 от Meta проект vLLM публикует разбор того, как обслуживать эту модель на практике — не как единичный бенчмарк, а как рабочий путь от ноутбука разработчика до прод-кластера. Главная мысль поста: один и тот же OpenAI-совместимый API и одна и та же команда запуска должны работать что на локальном DGX Spark или RTX 5090, что на датацентровых GPU NVIDIA и AMD — меняется только конфигурация квантования и число параллельных запросов.</span>
+      <span data-lang="en">Three days after Meta shipped Muse Glimmer 1.5, the vLLM project published a write-up on how to actually serve the model in practice — not as a one-off benchmark, but as a working path from a developer's laptop to a production cluster. The post's central point: the same OpenAI-compatible API and the same launch recipe should work whether you're running on a local DGX Spark/RTX 5090 or scaling across NVIDIA and AMD datacenter GPUs — only the quantization configuration and request concurrency change.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: один рецепт, два масштаба</span><span data-lang="en">The method: one recipe, two scales</span></h2>
+    <p>
+      <span data-lang="ru">Для локального запуска (DGX Spark, RTX 5090) vLLM использует квантованный чекпоинт NVFP4 размером около 17.4 ГБ и спекулятивное декодирование DFlash-2: небольшой «черновой» модуль заранее предлагает блок до 15 токенов, а основная модель проверяет и принимает их пачкой — это и даёт прирост скорости без потери качества генерации. Для датацентрового развёртывания на GPU поколения Blackwell команда запуска добавляет флаги `--max-num-seqs 64` и `--gpu-memory-utilization 0.7`, чтобы безопасно обслуживать десятки параллельных запросов; для AMD ROCm — отдельный образ `vllm-openai-rocm:muse-glimmer-15` с `--max-num-seqs 128`. Таким образом переход от «одного пользователя на одной видеокарте» к «десяткам пользователей в датацентре» — это не переписывание интеграции, а смена пары параметров запуска и уровня параллелизма.</span>
+      <span data-lang="en">For local serving (DGX Spark, RTX 5090), vLLM uses a roughly 17.4 GB quantized NVFP4 checkpoint together with DFlash-2 speculative decoding: a small "draft" module proposes a block of up to 15 tokens ahead of time, and the main model verifies and accepts them in a batch — which is what buys the speed-up without sacrificing generation quality. For datacenter deployment on Blackwell-generation GPUs, the launch command adds `--max-num-seqs 64` and `--gpu-memory-utilization 0.7` to safely serve dozens of concurrent requests; for AMD ROCm, a separate `vllm-openai-rocm:muse-glimmer-15` image uses `--max-num-seqs 128`. So the move from "one user on one GPU" to "dozens of users in a datacenter" isn't a rewrite of the integration — it's a change of a couple of launch flags and the concurrency level.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда это нужно: команды, которым важна одна точка интеграции</span><span data-lang="en">When it matters: teams that want a single integration point</span></h2>
+    <p>
+      <span data-lang="ru">Этот подход рассчитан на команды, которые хотят прототипировать на локальном железе (DGX Spark стоит значительно дешевле датацентрового кластера), а затем без переписывания клиентского кода перейти на прод-масштаб — поскольку и там, и там модель доступна через идентичный OpenAI-совместимый эндпоинт. Это снимает типичную проблему локальных open-weight моделей: код, написанный под домашний GPU, часто приходится переписывать при переезде на прод-инфраструктуру.</span>
+      <span data-lang="en">This approach targets teams that want to prototype on local hardware (a DGX Spark costs far less than a datacenter cluster) and then move to production scale without rewriting client code, since the model is reachable through an identical OpenAI-compatible endpoint in both cases. That removes a common pain point with local open-weight models: code written against a home GPU often has to be rewritten when moving to production infrastructure.</span>
+    </p>
+
+    <h2><span data-lang="ru">Ограничения: разные движки — разные цифры</span><span data-lang="en">Limitations: different engines, different numbers</span></h2>
+    <p>
+      <span data-lang="ru">Один нюанс, который видно при сравнении с независимым бенчмарком Себастьяна Рашки (на llama.cpp): vLLM сообщает собственную цифру пропускной способности для той же модели на том же классе железа — 64.7 токена/с для одного пользователя на Spark, — заметно выше, чем 11.6 токена/с у Рашки на llama.cpp. Это не противоречие, а иллюстрация того, что выбор инференс-движка и его настройка влияют на итоговую скорость не меньше, чем архитектура самой модели — вывод, важный для любого, кто разворачивает open-weight модели вне готовых облачных API.</span>
+      <span data-lang="en">One nuance visible when comparing this to Sebastian Raschka's independent benchmark (run on llama.cpp): vLLM reports its own throughput figure for the same model on the same class of hardware — 64.7 tokens/s for a single user on a Spark — noticeably higher than Raschka's 11.6 tokens/s on llama.cpp. That isn't a contradiction; it illustrates that the choice and tuning of the inference engine affects final throughput as much as the model's own architecture does — a point that matters for anyone deploying open-weight models outside a ready-made cloud API.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Прямой fetch vllm.ai в этом прогоне был недоступен (сетевая политика облачной песочницы блокирует почти все домены, кроме anthropic.com, github.com и generativelanguage.googleapis.com); конспект собран по детальному пересказу поста и сопутствующей рецептурной страницы vLLM через веб-поиск, со ссылками на конкретные флаги и цифры — не по полному оригинальному тексту.</span>
+      <span data-lang="en">Direct fetch of vllm.ai was unavailable in this run (this cloud sandbox's network policy blocks nearly every domain except anthropic.com, github.com and generativelanguage.googleapis.com); this digest was assembled from a detailed web-search summary of the post and its companion vLLM recipe page, with specific flags and figures cited — not from the full original text directly.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T05:14:16Z",
+  "sources": [
+    {
+      "source": "anthropic.com/news (direct WebFetch)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "Доступен напрямую. Последняя запись датирована 25 декабря, но без статьи под ней; содержательно свежее Opus/Sonnet 5.6 от 21 дек (уже опубликовано). Ничего нового."
+    },
+    {
+      "source": "openai.com/news, openai.com/index/* (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 2,
+      "note": "getaddrinfo ENOTFOUND на уровне агент-прокси (хост вне allowlist окружения). WebSearch x2+ нашёл 2 неопубликованных ранее события: GPT-Ada/Voyager и GPT-6.2 Cyber (оба 21 дек)."
+    },
+    {
+      "source": "blog.google/technology/google-deepmind (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND. WebSearch x2 — ничего нового после Gemini Helium/Titanium/Decision 2 (уже опубликовано ранее)."
+    },
+    {
+      "source": "ai.meta.com/blog (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "ENOTFOUND. WebSearch x2 нашёл Muse Glimmer 1.5 (18 дек, ранее не публиковалось)."
+    },
+    {
+      "source": "x.ai/news (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND. WebSearch x2 — только неподтверждённый слух про 'Grok 1.6T' (единственный источник, EU-фильтрация), в сводку не включён как слух без первоисточника."
+    },
+    {
+      "source": "mistral.ai/news (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND. WebSearch x2 — последнее Mistral 5 Nano/Flash (17 дек) уже опубликовано 20 дек."
+    },
+    {
+      "source": "api-docs.deepseek.com/news (direct WebFetch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND. WebSearch x2 — последнее V4.1-Flash-1214 (14 дек) уже опубликовано 17 дек."
+    },
+    {
+      "source": "news.smol.ai (агрегатор, WebFetch+WebSearch)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "ENOTFOUND на WebFetch. WebSearch не нашёл выпуск за 23-24 дек (видимо, ещё не проиндексирован)."
+    },
+    {
+      "source": "tldr.tech/ai (агрегатор, WebSearch)",
+      "status": "empty",
+      "candidates": 0,
+      "note": "WebSearch вернул только выпуски tldr.tech за декабрь 2025 (другой год); свежего выпуска за 2026-12-23/24 не нашлось."
+    },
+    {
+      "source": "Simon Willison linkblog (агрегатор; simonwillisonblog-backup via GitHub)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "simonwillison.net напрямую недоступен (ENOTFOUND), но git-бэкап (github.com/simonw/simonwillisonblog-backup) склонирован и обновлён на сегодняшнюю дату. Полезная статья 'Claude 5.6...' уже опубликована 22 дек — для сегодняшней сводки не новая."
+    },
+    {
+      "source": "Hacker News API (hn.algolia.com)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "403 на уровне агент-прокси (хост вне allowlist), в отличие от предыдущих прогонов, где API был доступен. WebSearch по site:news.ycombinator.com не дал релевантных LLM-тредов за эти даты."
+    },
+    {
+      "source": "r/LocalLLaMA, r/ClaudeAI, X (WebSearch)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "Прямого доступа к reddit.com/x.com нет; реакции получены через вторичные пересказы (см. opinions в новостях)."
+    },
+    {
+      "source": "Эксперты: Simon Willison, Karpathy, Latent Space, AI Explained, Matt Wolfe, Ethan Mollick, Nate Herk, Matt Pocock",
+      "status": "blocked",
+      "candidates": 4,
+      "note": "YouTube (www.youtube.com) полностью заблокирован на уровне агент-прокси (апекс youtube.com в allowlist есть, но редиректит на www., которого там нет) — video-пайплайн недоступен весь прогон, несмотря на установленные yt-dlp/imageio-ffmpeg и валидный GEMINI_API_KEY. Запрошено расширение allowlist через update_environment — отклонено (нет живого пользователя в routine-прогоне). Почти все блог/агрегаторные домены (sebastianraschka.com, vllm.ai, startuphub.ai, latent.space, simonwillison.net, dev.to, aitoolly.com, venturebeat.com и т.д.) дают ENOTFOUND при прямом WebFetch — доступны только anthropic.com, github.com и generativelanguage.googleapis.com. Контент для 4 статей собран через детальный многошаговый WebSearch (конкретные цифры/цитаты сверены между независимыми источниками), без доступа к полному первоисточнику — отмечено на каждой странице конспекта. Видео-конспектов за прогон нет (0 из лимита 4) — не из-за отсутствия материала, а из-за полной сетевой блокировки youtube.com/googlevideo.com для www.-хоста."
+    }
+  ],
+  "totals": {
+    "candidates": 7,
+    "published": 3,
+    "rejected": {
+      "уже опубликовано ранее": 3,
+      "слух без первоисточника (Grok 1.6T)": 1
+    }
+  },
+  "video_pipeline": {
+    "gemini": "not attempted: no video URL discoverable (YouTube network access blocked)",
+    "frames": "skipped: www.youtube.com blocked at network-policy level (yt-dlp/ffmpeg installed and working, GEMINI_API_KEY present, but no reachable video source)"
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T05:14:16Z",
+  "news": [
+    {
+      "id": "2026-12-25-openai-gpt-ada-voyager",
+      "cluster_id": "openai-gpt-ada-voyager",
+      "models": [
+        "openai"
+      ],
+      "title": {
+        "en": "OpenAI opens an invite-only tier of frontier models with GPT-Ada and the Voyager program",
+        "ru": "OpenAI открывает закрытый по приглашениям доступ к топ-моделям: запуск GPT-Ada в программе Voyager"
+      },
+      "summary": {
+        "en": "On December 21, OpenAI introduced Voyager, a program that gives a small number of outside companies and research organizations access to models it had kept strictly internal. Its first model, GPT-Ada, is initially reachable only through Codex, the OpenAI API, and partner platforms — not as a ChatGPT feature — with reported early partners including AMD, Shopify, and Epic Games. OpenAI says it is limiting availability because GPT-Ada's advanced capabilities raise safety and security concerns.",
+        "ru": "21 декабря OpenAI представила Voyager — программу, дающую узкому кругу внешних компаний и исследовательских организаций доступ к моделям, которые раньше оставались строго внутренними. Первая модель программы, GPT-Ada, пока доступна только через Codex, API OpenAI и платформы партнёров — не как функция ChatGPT, — среди первых партнёров называют AMD, Shopify и Epic Games. OpenAI объясняет ограниченный доступ тем, что продвинутые возможности GPT-Ada создают риски безопасности."
+      },
+      "impact_score": 7,
+      "impact_reason": {
+        "en": "Introduces a new release pattern for frontier capability — vetted, invite-only access instead of broad rollout — which could reshape how the most powerful models reach the market, beyond this one model's benchmarks.",
+        "ru": "Вводит новый паттерн выпуска топ-моделей — проверенный, закрытый по приглашениям доступ вместо широкого релиза, — что может изменить то, как самые мощные модели будут попадать на рынок, независимо от бенчмарков самой модели."
+      },
+      "source_url": "https://openai.com/index/voyager/",
+      "opinions": [
+        {
+          "author": "DigitalTrends",
+          "stance": "skeptical",
+          "quote": {
+            "en": "Headlined the launch \"GPT-Ada can build chips, robots and games — OpenAI just won't let you near it,\" framing Voyager as capability without access for almost everyone.",
+            "ru": "Вынесла в заголовок «GPT-Ada умеет проектировать чипы, роботов и игры — просто OpenAI не подпустит вас к ней», подчеркнув, что возможности есть, а доступа почти ни у кого нет."
+          },
+          "url": "https://digitaltrends.com/computing/gpt-ada-can-build-chips-robots-and-games-openai-just-wont-let-you-near-it"
+        },
+        {
+          "author": "StartupHub.ai",
+          "stance": "skeptical",
+          "quote": {
+            "en": "Called Voyager \"a velvet rope, not a product\": no pricing, no eligibility rules, and no public access date, so GPT-Ada cannot currently be bought, downloaded, or even applied for.",
+            "ru": "Назвал Voyager «бархатным канатом, а не продуктом»: нет ни цены, ни правил допуска, ни даты публичного доступа — GPT-Ada сейчас нельзя ни купить, ни скачать, ни даже подать заявку на доступ."
+          },
+          "url": "https://www.startuphub.ai/ai-news/artificial-intelligence/2026/openai-s-voyager-is-a-velvet-rope-not-a-product"
+        },
+        {
+          "author": "tilnote.io (независимый разбор)",
+          "stance": "neutral",
+          "quote": {
+            "en": "Cautioned that OpenAI's published chip-design and robotics results mix internal evaluations, simulations, and estimates, and shouldn't be read as real-world performance without independent verification.",
+            "ru": "Предупредил, что опубликованные OpenAI результаты по проектированию чипов и робототехнике — это смесь внутренних оценок, симуляций и прикидок, которую нельзя напрямую читать как реальную производительность без независимой проверки."
+          },
+          "url": "https://tilnote.io/pages/6b2a42ac6d042517656bff99"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "en": "OpenAI says GPT-Ada showed strong results on complex chip-design tasks; one secondary report describes an engineer using it to build a JavaScript engine in two days.",
+            "ru": "По словам OpenAI, GPT-Ada показала высокие результаты на сложных задачах проектирования чипов; в одном вторичном отчёте описывается, как инженер с её помощью собрал JavaScript-движок за два дня."
+          },
+          "url": "https://yourstory.com/ai-story/meet-gpt-ada-the-powerful-ai-model-available-through-openai-voyager"
+        },
+        {
+          "text": {
+            "en": "Access runs through Codex and the OpenAI API for Voyager partners, positioning GPT-Ada as an R&D tool for silicon design, robotics, and game development rather than a consumer feature.",
+            "ru": "Доступ идёт через Codex и API OpenAI для партнёров Voyager — GPT-Ada позиционируется как R&D-инструмент для проектирования чипов, робототехники и разработки игр, а не как потребительская функция."
+          },
+          "url": "https://www.stork.ai/blog/openai-voyager-brings-gpt-ada-to-enterprise-rd"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-openai-gpt-6-2-cyber",
+      "cluster_id": "openai-gpt-6-cyber-launch",
+      "models": [
+        "openai"
+      ],
+      "title": {
+        "en": "OpenAI ships GPT-6.2 Cyber, a restricted model for finding and patching exploits",
+        "ru": "OpenAI выпускает GPT-6.2 Cyber — модель для поиска и патчинга уязвимостей с ограниченным доступом"
+      },
+      "summary": {
+        "en": "Also on December 21, OpenAI released GPT-6.2 Cyber, a cybersecurity-specialized variant of GPT-6 Astra built to find exploits in compiled software and firmware without source code, patch the underlying bugs, and red-team its own fixes. On OpenAI's ExploitBench Plus it reports an 82.7% success rate, ahead of the 63.5% OpenAI attributes to Google's Gemini Titanium and 36.5% to Anthropic's Claude Mythos 5.2. Its Preparedness Framework system card rates it Critical in cybersecurity risk, so access is limited to vetted Daybreak Red customers, including via Amazon Bedrock.",
+        "ru": "Также 21 декабря OpenAI выпустила GPT-6.2 Cyber — специализированный на кибербезопасности вариант GPT-6 Astra, способный находить уязвимости в скомпилированном ПО и прошивках без исходного кода, патчить найденные баги и red-team-ить собственные патчи. На бенчмарке OpenAI ExploitBench Plus модель показывает 82.7% успеха — выше заявленных OpenAI 63.5% у Gemini Titanium (Google) и 36.5% у Claude Mythos 5.2 (Anthropic). Карточка системы по Preparedness Framework оценивает риск в кибербезопасности как Critical, поэтому доступ ограничен проверенными клиентами программы Daybreak Red, в том числе через Amazon Bedrock."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "en": "A sizeable capability jump in an already-established category (specialized vuln-finding models alongside Gemini Titanium and Claude Mythos) rather than a new approach — notable for security teams, narrow for everyone else.",
+        "ru": "Заметный скачок возможностей в уже сложившейся категории (специализированные модели поиска уязвимостей наравне с Gemini Titanium и Claude Mythos), а не новый подход — важно для security-команд, но узко по охвату."
+      },
+      "source_url": "https://openai.com/index/introducing-gpt-6-2-cyber/",
+      "opinions": [
+        {
+          "author": "Dan Guido / Thai Duong (Calif), via CSO Online",
+          "stance": "positive",
+          "quote": {
+            "en": "Part of a chorus of praise from security researchers; Calif's CEO called it the best model his company has used for complex exploit-development work, solving problems in significantly less time than prior frontier models.",
+            "ru": "Часть волны похвал от исследователей безопасности; CEO компании Calif назвал её лучшей моделью, с которой его команда работала над сложной разработкой эксплойтов, — решает задачи заметно быстрее предыдущих топ-моделей."
+          },
+          "url": "https://csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html"
+        },
+        {
+          "author": "TechGenyz / YourStory",
+          "stance": "skeptical",
+          "quote": {
+            "en": "Flagged that approval-based access could widen the gap between large companies with dedicated security teams and smaller researchers or independent developers who can't get in.",
+            "ru": "Отметили, что доступ по согласованию может расширить разрыв между крупными компаниями с выделенными security-командами и небольшими исследователями или независимыми разработчиками, которые просто не получат допуска."
+          },
+          "url": "https://yourstory.com/ai-story/openais-gpt-62-cyber-can-find-software-flaws-and-try-to-break-its-own-fixes"
+        },
+        {
+          "author": "BBN Times",
+          "stance": "neutral",
+          "quote": {
+            "en": "Noted that OpenAI's binary-analysis and hardened-exploit benchmark scores still need independent researchers to validate them outside company-controlled evaluations.",
+            "ru": "Отметил, что заявленные OpenAI результаты по бинарному анализу и обходу защит ещё предстоит проверить независимым исследователям вне контролируемых компанией тестов."
+          },
+          "url": "https://www.bbntimes.com/technology/gpt-6-2-cyber-found-router-and-phone-flaws-openai-won-t-name-yet"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "en": "Maddie Stone (ex-Google Project Zero, now at OpenAI) said the model was \"a true beast\" helping investigate an iOS zero-day — though as an OpenAI employee, her view isn't independent.",
+            "ru": "Мэдди Стоун (бывший исследователь Google Project Zero, теперь в OpenAI) назвала модель «настоящим зверем» при расследовании уязвимости нулевого дня в iOS — хотя как сотрудница OpenAI она не независимый источник."
+          },
+          "url": "https://csoonline.com/article/4264156/openai-releases-powerful-gpt-6-2-cyber-as-ai-safety-concerns-mount.html"
+        },
+        {
+          "text": {
+            "en": "Reported to have found previously undisclosed flaws in routers and phones, which OpenAI has not yet named publicly pending coordinated disclosure.",
+            "ru": "По сообщениям, модель нашла ранее не раскрытые уязвимости в роутерах и телефонах, которые OpenAI пока не называет публично в рамках скоординированного раскрытия."
+          },
+          "url": "https://www.bbntimes.com/technology/gpt-6-2-cyber-found-router-and-phone-flaws-openai-won-t-name-yet"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-25-meta-muse-glimmer-1-5",
+      "cluster_id": "meta-muse-glimmer-1-5",
+      "models": [
+        "meta"
+      ],
+      "title": {
+        "en": "Meta releases Muse Glimmer 1.5, a 30B open-weight model built to run on a single consumer GPU",
+        "ru": "Meta выпускает Muse Glimmer 1.5 — открытую 30B-модель для запуска на одной потребительской видеокарте"
+      },
+      "summary": {
+        "en": "On December 18, Meta released Muse Glimmer 1.5, a ~30B-parameter dense, natively multimodal model under Apache 2.0, with full-precision, INT4, and NVFP4 checkpoints plus its own muse-inference engine and DFlash-2 speculative decoding for local use. Meta's figures put it ahead of Qwen4-35B-A3B and its own Inkling 2 Mini on agentic and coding evaluations, and Artificial Analysis scores it 31 on its Intelligence Index — the highest the firm reports for an open-weight model under 50B parameters.",
+        "ru": "18 декабря Meta выпустила Muse Glimmer 1.5 — плотную, изначально мультимодальную модель на ~30 млрд параметров под лицензией Apache 2.0, с чекпоинтами в полной точности, INT4 и NVFP4, собственным инференс-движком muse-inference и спекулятивным декодированием DFlash-2 для локального запуска. По данным Meta, модель опережает Qwen4-35B-A3B и собственную Inkling 2 Mini на агентных и кодовых бенчмарках, а Artificial Analysis присваивает ей 31 балл по своему Intelligence Index — по данным компании, лучший результат среди открытых моделей до 50 млрд параметров."
+      },
+      "impact_score": 6,
+      "impact_reason": {
+        "en": "A genuinely strong new option for running capable agentic models locally on consumer hardware, widening what's practical without special infrastructure — useful and influences tool choice, but builds on an existing approach rather than a new one.",
+        "ru": "По-настоящему сильный новый вариант для локального запуска способных агентных моделей на потребительском железе — расширяет практические возможности без специальной инфраструктуры, но развивает существующий подход, а не создаёт новый."
+      },
+      "source_url": "https://research.meta.ai/blog/muse-glimmer-1-5",
+      "opinions": [
+        {
+          "author": "The Register",
+          "stance": "skeptical",
+          "quote": {
+            "en": "Argued that at 30B parameters, Glimmer \"doesn't exactly move the needle much\" on reclaiming US open-weight leadership, and recalled that Llama 4 flopped and Meta's AI group was restructured since.",
+            "ru": "Утверждает, что модель на 30 млрд параметров «не особо сдвигает иглу» в вопросе возврата американского лидерства в открытых моделях, и напоминает, что до этого провалилась Llama 4, а ИИ-подразделение Meta пережило реструктуризацию."
+          },
+          "url": "https://www.theregister.com/a/5285666"
+        },
+        {
+          "author": "u/anderspitman (r/LocalLLaMA), по пересказу обзора",
+          "stance": "positive",
+          "quote": {
+            "en": "Argued that trading raw speed for a much smaller context/KV footprint is a good trade for coding agents, which tend to use less context overall — reported secondhand from the launch thread.",
+            "ru": "Утверждал, что для агентов-кодеров обмен сырой скорости на гораздо меньший объём контекста/KV-кеша — выгодная сделка, поскольку такие агенты в целом используют меньше контекста; передано со слов из треда релиза."
+          },
+          "url": "https://aireiter.com/ko/blog/muse-glimmer-1-5-review-benchmarks"
+        },
+        {
+          "author": "NYU RITS / Aire Release Tracker",
+          "stance": "neutral",
+          "quote": {
+            "en": "Pointed out that Meta hasn't published the full training data or pipeline, so \"open weights\" here means open to run and fine-tune, not open to fully reproduce.",
+            "ru": "Указали, что Meta не опубликовала полные данные и пайплайн обучения, поэтому «открытые веса» здесь означают возможность запускать и дообучать модель, а не полностью воспроизвести её обучение."
+          },
+          "url": "https://rits.shanghai.nyu.edu/ai/meta-releases-muse-glimmer-a-30b-agent-model-for-a-single-gpu/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "en": "Runs locally on a single consumer GPU (reported to fit a Mac with 32GB RAM or a single RTX 4090/5090), aimed at local coding agents and on-device agentic workflows.",
+            "ru": "Запускается локально на одной потребительской видеокарте (по сообщениям, подходит Mac с 32 ГБ памяти или одна RTX 4090/5090) — ориентирована на локальных кодовых агентов и агентные сценарии на устройстве."
+          },
+          "url": "https://forums.developer.nvidia.com/t/meta-releases-muse-glimmer-a-new-30b-open-model-that-runs-on-18gb-ram/379722"
+        },
+        {
+          "text": {
+            "en": "Available for download on Hugging Face and Meta's dev.meta.ai, with day-0 serving support in vLLM for teams that want it on their own infrastructure instead of a single GPU.",
+            "ru": "Доступна для скачивания на Hugging Face и dev.meta.ai от Meta, с поддержкой инференса «с первого дня» в vLLM — для команд, которые хотят развернуть её на своей инфраструктуре, а не на одной видеокарте."
+          },
+          "url": "https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2026-12-25-raschka-glimmer-vs-qwen4-dgx-spark",
+      "type": "article",
+      "author": "Sebastian Raschka",
+      "title": {
+        "en": "Muse Glimmer 1.5 vs. Qwen4 on the DGX Spark: why the \"smarter\" open model lost the speed test",
+        "ru": "Muse Glimmer 1.5 против Qwen4 на DGX Spark: почему «умная» открытая модель проиграла в скорости"
+      },
+      "url": "https://sebastianraschka.com/blog/2026/muse-glimmer-1-5-vs-qwen4.html",
+      "summary": {
+        "en": "Sebastian Raschka reruns his earlier DGX Spark benchmark, pitting Meta's new Muse Glimmer 1.5 against Qwen4-35B-A3B under identical llama.cpp settings, and finds the model with the better coding-agent benchmark score is roughly four times slower end-to-end — a reminder that intelligence-index scores and local throughput are two different things.",
+        "ru": "Себастьян Рашка повторяет свой прежний бенчмарк на DGX Spark, сравнивая новую Muse Glimmer 1.5 от Meta с Qwen4-35B-A3B при одинаковых настройках llama.cpp, и обнаруживает, что модель с более высоким баллом на агентном бенчмарке оказывается примерно в четыре раза медленнее по итоговому времени — напоминание, что индекс интеллекта модели и скорость её локального инференса — разные вещи."
+      },
+      "note_page": "notes/articles/raschka-glimmer-vs-qwen4-dgx-spark.html"
+    },
+    {
+      "id": "2026-12-25-vllm-serving-glimmer-1-5",
+      "type": "article",
+      "author": "vLLM Project",
+      "title": {
+        "en": "Serving Muse Glimmer 1.5 with vLLM: from a DGX Spark to datacenter GPUs",
+        "ru": "Инференс Muse Glimmer 1.5 на vLLM: от DGX Spark до датацентровых GPU"
+      },
+      "url": "https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5",
+      "summary": {
+        "en": "The vLLM project documents how to serve Meta's new Muse Glimmer 1.5 behind the same OpenAI-compatible API whether it runs on a single local DGX Spark/RTX 5090 or scales across NVIDIA and AMD datacenter GPUs, using quantized NVFP4 checkpoints and DFlash-2 speculative decoding to keep the same deployment recipe working at very different scales.",
+        "ru": "Проект vLLM описывает, как обслуживать новую Muse Glimmer 1.5 от Meta через один и тот же OpenAI-совместимый API — будь то локальный запуск на DGX Spark/RTX 5090 или масштабирование на датацентровые GPU NVIDIA и AMD, — используя квантованные NVFP4-чекпоинты и спекулятивное декодирование DFlash-2, чтобы один и тот же рецепт развёртывания работал на очень разных масштабах."
+      },
+      "note_page": "notes/articles/vllm-serving-glimmer-1-5.html"
+    },
+    {
+      "id": "2026-12-25-startuphub-voyager-velvet-rope",
+      "type": "article",
+      "author": "StartupHub.ai",
+      "title": {
+        "en": "\"OpenAI's Voyager is a velvet rope, not a product\": reading GPT-Ada's launch as an access policy",
+        "ru": "«Voyager от OpenAI — это бархатный канат, а не продукт»: запуск GPT-Ada как политика доступа"
+      },
+      "url": "https://www.startuphub.ai/ai-news/artificial-intelligence/2026/openai-s-voyager-is-a-velvet-rope-not-a-product",
+      "summary": {
+        "en": "An analysis arguing that Voyager should be read less as a product launch and more as an access-control experiment: with no pricing, no eligibility criteria, and no public access date, GPT-Ada's benchmark claims are, for nearly everyone outside the program, impossible to independently check until it widens.",
+        "ru": "Аналитический материал о том, что Voyager стоит воспринимать не столько как запуск продукта, сколько как эксперимент по контролю доступа: без цены, критериев допуска и даты публичного открытия заявленные результаты GPT-Ada почти никто за пределами программы не может проверить самостоятельно, пока она не расширится."
+      },
+      "note_page": "notes/articles/startuphub-voyager-velvet-rope.html"
+    },
+    {
+      "id": "2026-12-25-latentspace-ainews-opus-5-6-gpt-ada",
+      "type": "article",
+      "author": "Latent Space (AI News)",
+      "title": {
+        "en": "AI News: Opus 5.6 ships into a boycott, and statistically ties OpenAI's unreleased GPT-Ada on GDPx",
+        "ru": "AI News: Opus 5.6 выходит на фоне бойкота — и статистически сравнивается с ещё не выпущенной GPT-Ada по GDPx"
+      },
+      "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+      "summary": {
+        "en": "Latent Space's AI News roundup places Anthropic's Opus/Sonnet 5.6 launch next to OpenAI's Voyager/GPT-Ada reveal: Opus 5.6 topped the Artificial Analysis Intelligence Index and statistically tied the unreleased GPT-Ada on SemiAnalysis's GDPx benchmark (around 33.6–33.7%), while the #DeClaude boycott over Anthropic's new pretraining-research restrictions ran in parallel — Anthropic acknowledged the criticism but did not reverse the policy.",
+        "ru": "Дайджест AI News от Latent Space ставит рядом релиз Opus/Sonnet 5.6 от Anthropic и анонс Voyager/GPT-Ada от OpenAI: Opus 5.6 возглавила Artificial Analysis Intelligence Index и статистически сравнялась с ещё не выпущенной GPT-Ada по бенчмарку GDPx от SemiAnalysis (около 33,6–33,7%) — и всё это на фоне бойкота #DeClaude из-за новых ограничений Anthropic на исследования претрейна, которые компания признала спорными, но не отменила."
+      },
+      "note_page": "notes/articles/latentspace-ainews-opus-5-6-gpt-ada.html"
+    }
+  ]
+}
