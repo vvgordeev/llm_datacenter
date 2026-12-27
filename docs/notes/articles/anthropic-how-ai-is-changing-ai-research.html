@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Anthropic — «Как ИИ меняет ИИ-исследования» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Anthropic Research · 2026-12-21</span>
+      <span data-lang="en">Article digest · Anthropic Research · 2026-12-21</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Как ИИ меняет ИИ-исследования: Anthropic измеряет собственную автоматизацию</span>
+      <span data-lang="en">How AI is changing AI research: Anthropic measures its own automation</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.anthropic.com/research/ai-changing-ai-research" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Anthropic опубликовала отчёт о том, как её собственные сотрудники используют AI-агентов в повседневной работе над исследованиями и разработкой моделей — не маркетинговый кейс, а попытка измерить явление цифрами, которые компания сама считает «неоткалиброванными и приблизительными». Поводом названа растущая роль ИИ в создании следующих ИИ — вопрос, который авторы считают важным для публики и регуляторов, а не только для индустрии; упоминается, что OpenAI публиковала похожий отчёт о собственном внутреннем использовании.</span>
+      <span data-lang="en">Anthropic has published a report on how its own staff use AI agents in day-to-day research and model-development work — not a marketing case study, but an attempt to put numbers on a phenomenon the company itself calls "uncalibrated and approximate." The stated reason is AI's growing role in building the next AI — a question the authors consider important for the public and regulators, not just the industry; the post notes that OpenAI has published a similar report on its own internal usage.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: индекс автоматизации вместо лозунга «ИИ пишет код»</span><span data-lang="en">The method: an automation index instead of the "AI writes the code" slogan</span></h2>
+    <p>
+      <span data-lang="ru">Вместо одной эффектной цифры Anthropic построила «Automation Index»: около 200 сотрудников еженедельно сэмплируются, их работа разбивается на 5597 рабочих потоков (из них около 2200 — собственно ИИ-R&D), и каждый поток оценивается по шкале от AL0 (без ИИ) до AL5 (полностью автономно) в четырёх точках времени. Значительную часть сбора и разметки данных выполняют сами агенты и классификаторы, а согласие Claude с оценками людей оказалось сопоставимо с согласием людей друг с другом. Авторы прямо оговаривают слепые зоны метода: не учтены приватные каналы (до ~6% токенов агентов в любой месяц), данные обрываются октябрём, а деление работы на «чёткую» и «размытую» по целям может отражать собственные ожидания модели о возможностях ИИ.</span>
+      <span data-lang="en">Instead of one flashy number, Anthropic built an "Automation Index": roughly 200 employees are sampled weekly, their work is broken into 5,597 workstreams (about 2,200 of them actual AI R&D), and each stream is rated on a scale from AL0 (no AI) to AL5 (fully autonomous) at four points in time. Agents and classifiers do much of the data collection and labeling themselves, and Claude's agreement with human ratings turned out comparable to how often humans agreed with each other. The authors flag the method's blind spots directly: private channels are excluded (up to ~6% of agent tokens in any given month), the data cuts off in October, and sorting work into "crisp" versus "fuzzy" goals may just reflect the model's own expectations about AI capability.</span>
+    </p>
+
+    <h2><span data-lang="ru">Что показывают цифры: рост упирается в воронку</span><span data-lang="en">What the numbers show: growth narrows like a funnel</span></h2>
+    <p>
+      <span data-lang="ru">Траты медианного исследователя на агентов (по листовым ценам API) выросли примерно в 100 раз с января по ноябрь. Но рост сужается на каждом следующем шаге: объём кода на одного участника вырос примерно в 30 раз, а завершённая работа на человека — лишь примерно в 9 раз. Доля задач на уровне AL4+ достигла 78% для категории «Анализ» и 74% для «Сборки», но лишь 14% для «Решения» (Decide) — ни один поток не дошёл до полностью автономного AL5. Показательный пример — код: в мае 2026 Claude писал более 80% влитого кода, часто в пошаговом режиме с человеком; к 30 ноября агенты уже писали 96,4% изменений, а люди одновременно руководят несколькими агентами вместо построчной правки.</span>
+      <span data-lang="en">The median researcher's spend on agents (at API list prices) rose roughly 100x from January to November. But the growth narrows at every next step: code volume per contributor rose about 30x, while completed work per person grew only about 9x. The share of tasks at AL4+ reached 78% for "Analyze" and 74% for "Build," but only 14% for "Decide" — no workstream reached fully autonomous AL5. Code is the clearest illustration: in May 2026 Claude wrote over 80% of merged code, often turn-by-turn with a human; by November 30, agents authored 96.4% of changes, with humans now directing several agents at once instead of editing line by line.</span>
+    </p>
+
+    <h2><span data-lang="ru">Шесть «ингредиентов» автономии и сдвиг к безопасности</span><span data-lang="en">Six "ingredients" of autonomy, and a shift toward safety</span></h2>
+    <p>
+      <span data-lang="ru">Чтобы единица работы выполнялась полностью автономно, нужны, по модели Anthropic, шесть условий: инициатива, круг полномочий (remit), доступ, контекст, способность и право решать (authority). К октябрю круг полномочий присутствовал в 96% потоков, а право решать — лишь в 19%; полностью без участия человека проходило около 14% задач, обычно низкорискованные (вроде статус-отчётов), и лишь около 3% высокорискованных задач со всеми шестью условиями. Отдельная находка касается работы по снижению рисков (security, защита от злоупотреблений, мониторинг агентов): время на неё выросло на 191% с января по октябрь против 37% роста у разработки моделей — рост опережает модельную разработку на любом уровне «размытости» целей, то есть объясняется не только тем, что такая работа более расплывчата по природе.</span>
+      <span data-lang="en">For a unit of work to run fully autonomously, Anthropic's model requires six ingredients: initiative, remit, access, context, capability, and authority. By October, remit was present in 96% of workstreams, while authority appeared in only 19%; about 14% of units ran entirely without human input, usually low-stakes ones (status reports, for instance), and only about 3% of high-stakes units had all six ingredients. A separate finding concerns risk-mitigation work (security, misuse safeguards, agent monitoring): time spent on it grew 191% from January to October versus 37% for model development — outpacing model development at every level of goal "fuzziness," meaning the shift isn't explained simply by that work being inherently vaguer.</span>
+    </p>
+
+    <h2><span data-lang="ru">Позиция компании: люди остаются у руля, но готовятся к меньшему контролю</span><span data-lang="en">The company's stance: humans stay in charge, but prepare for less oversight</span></h2>
+    <p>
+      <span data-lang="ru">Anthropic подчёркивает, что люди пока задают направление исследований и одобряют большую часть работы, и называет конкретные шаги: отложенный запуск следующего большого претрейна (в первую очередь ради безопасности весов модели и alignment, а не из-за малых прогонов), экспериментальный испытательный период перед тем, как новые frontier-модели допускают к исследованиям в области возможностей, и перенаправление технического персонала в сторону снижения рисков. Отдельно компания инвестирует в формальную верификацию — люди проверяют спецификацию, а ИИ пишет код с машинно-проверяемым доказательством соответствия — как способ следить за кодом, не читая его построчно. Anthropic прямо говорит, что ни одна метрика не показывает, насколько ИИ близок к созданию своего «преемника», и что предложенный набор измерений — не рекомендованный стандарт отчётности, а приглашение другим лабораториям публиковать сопоставимые данные.</span>
+      <span data-lang="en">Anthropic stresses that humans still set research direction and approve most of the work, and names concrete steps: delaying the next large pretraining run (mainly for model-weight security and alignment reasons, not because of smaller runs), an experimental trial period before new frontier models are applied to capabilities research, and shifting technical staff toward risk mitigation. Separately, the company is investing in formal verification — humans review a specification while AI writes code with a machine-checked proof of compliance — as a way to oversee code without reading every line. Anthropic states plainly that no single metric shows how close AI is to building its own successor, and that the measurement set it proposes is not a recommended reporting standard but an invitation for other labs to publish comparable data.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по полному тексту официального поста на anthropic.com/research (страница была напрямую доступна в этом прогоне); цифры и формулировки приведены по оригиналу, без сверки с исходными внутренними данными Anthropic.</span>
+      <span data-lang="en">Digest built from the full text of the official post on anthropic.com/research (the page was directly reachable in this run); figures and wording follow the original, without checking against Anthropic's underlying internal data.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

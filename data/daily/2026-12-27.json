@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T05:13:00Z",
+  "news": [],
+  "expert_content": [
+    {
+      "id": "2026-12-27-anthropic-ai-changing-ai-research",
+      "type": "article",
+      "author": "Anthropic Research",
+      "title": {
+        "ru": "Как ИИ меняет ИИ-исследования: Anthropic измеряет собственную автоматизацию",
+        "en": "How AI is changing AI research: Anthropic measures its own automation"
+      },
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "summary": {
+        "ru": "Anthropic публикует 'Automation Index' — еженедельную разметку ~5600 внутренних рабочих потоков по шкале автономии AL0–AL5: траты на агентов выросли в ~100 раз за год, доля кода, написанного агентами, — до 96,4%, но рост сужается к этапу принятия решений (лишь 14% на AL4+), а время на снижение рисков выросло втрое быстрее, чем на разработку моделей.",
+        "en": "Anthropic publishes an 'Automation Index' — a weekly rating of ~5,600 internal workstreams on an AL0–AL5 autonomy scale: agent spend rose ~100x over the year and agent-authored code reached 96.4%, but growth narrows sharply at the decision-making stage (only 14% at AL4+), while time spent on risk mitigation grew three times faster than on model development."
+      },
+      "note_page": "notes/articles/anthropic-how-ai-is-changing-ai-research.html"
+    },
+    {
+      "id": "2026-12-27-safdi-claude-dark-matter",
+      "type": "article",
+      "author": "Ben Safdi",
+      "title": {
+        "ru": "Найдёт ли Claude тёмную материю? Нет, но поможет вдвое удешевить эксперимент по её поиску",
+        "en": "Will Claude discover dark matter? No, but it can halve the cost of looking for it"
+      },
+      "url": "https://www.anthropic.com/research/will-claude-discover-dark-matter",
+      "summary": {
+        "ru": "Физик Бен Сафди (UC Berkeley) использовал Claude Code, чтобы с нуля построить открытый симулятор для проектирования детектора аксионов — итоговая конструкция вдвое дешевле лучшей из литературы, но первые версии кода содержали десятки ошибок, а одноразовый анализ данных LIGO без перепроверки дал неверный результат, который разошёлся с трёхмесячным ручным воспроизведением.",
+        "en": "Physicist Ben Safdi (UC Berkeley) used Claude Code to build an open finite-element simulator from scratch for designing an axion detector — the resulting design is roughly half the cost of the best prior one in the literature, but early code versions held dozens of bugs, and a one-shot, unchecked analysis of LIGO data produced a wrong result that diverged from a three-month manual reproduction."
+      },
+      "note_page": "notes/articles/safdi-claude-dark-matter-axion-detector.html"
+    },
+    {
+      "id": "2026-12-27-jordan-golden-library-mathematics",
+      "type": "article",
+      "author": "David Jordan",
+      "title": {
+        "ru": "Инструменты для «золотой библиотеки» математики: конвейер агентов против ошибок в формализации на Lean",
+        "en": "Tools for a \"golden library\" of mathematics: an agent pipeline against formalization errors in Lean"
+      },
+      "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+      "summary": {
+        "ru": "Математик Дэвид Джордан описывает конвейер из четырёх агентов (Cataloger/Author/Referee/Auditor) для формализации математики на Lean: ядро Lean проверяет доказательства механически, но настоящий риск — в определениях, поэтому команда намеренно 'подсаливает' ошибки для проверки проверяющих и построила библиотеку из 421 знаковой теоремы и гипотезы без подтверждённых критических ошибок на релизе.",
+        "en": "Mathematician David Jordan describes a four-agent pipeline (Cataloger/Author/Referee/Auditor) for formalizing mathematics in Lean: Lean's kernel mechanically checks proofs, but the real risk sits in the definitions, so the team deliberately salts in errors to test its checkers and built a library of 421 landmark theorems and conjectures with no confirmed critical errors at release."
+      },
+      "note_page": "notes/articles/jordan-golden-library-mathematics-lean.html"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T05:12:52Z",
+  "sources": [
+    {"source": "anthropic blog (anthropic.com/news)", "status": "ok", "candidates": 0, "note": "WebFetch worked (anthropic.com reachable this run). No items beyond Dec 21 (Opus/Sonnet 5.6, constitution v2, speed limit pilot) — all already archived 2026-12-22."},
+    {"source": "openai blog (openai.com/news)", "status": "blocked", "candidates": 0, "note": "WebFetch: DNS/proxy ENOTFOUND. 2x WebSearch: latest confirmed is GPT-Live-1.2 (Dec 18/21, already archived 2026-12-21) and fine-tuning API deprecation (Dec 15); nothing newer found."},
+    {"source": "google blog (blog.google/technology/google-deepmind)", "status": "blocked", "candidates": 0, "note": "WebFetch DNS-blocked. WebSearch: nothing past Gemini Helium/Titanium/Decision 2 (Dec 21-22, already archived)."},
+    {"source": "meta blog (ai.meta.com/blog)", "status": "blocked", "candidates": 0, "note": "WebFetch DNS-blocked. WebSearch: nothing past Muse Glimmer 1.5 (Dec 25, already archived)."},
+    {"source": "xai news (x.ai/news)", "status": "blocked", "candidates": 0, "note": "WebFetch DNS-blocked. WebSearch found an active Grok 4.8/4.9 saga (Musk Dec 24-25 posts: beta 'shortly after Christmas', 1.8T looped model, separate 3.6T model training), but as of this run nothing has actually shipped (no benchmarks/pricing/API/release) — excluded as an unreleased plan, not a feature or release, per no-rumor rule."},
+    {"source": "mistral news (mistral.ai/news)", "status": "blocked", "candidates": 0, "note": "WebFetch DNS-blocked. WebSearch: nothing past Mistral 5 Nano/Flash preview (Dec 17, already archived 2026-12-20)."},
+    {"source": "deepseek news (api-docs.deepseek.com/news)", "status": "blocked", "candidates": 0, "note": "WebFetch DNS-blocked. WebSearch: nothing newer than V4.1-Flash-1214 (Dec 14, already archived prior)."},
+    {"source": "qwen (disabled)", "status": "ok", "candidates": 0, "note": "enabled: false — skipped per config."},
+    {"source": "hacker news API (hn.algolia.com)", "status": "blocked", "candidates": 0, "note": "HTTP 403 at proxy CONNECT (curl confirmed). WebSearch site:news.ycombinator.com: no Dec 26/27 thread surfaced with a confirmed date."},
+    {"source": "aggregator: AI News (smol.ai)", "status": "blocked", "candidates": 0, "note": "WebFetch DNS-blocked; WebSearch found no 2026-12-26/27 issue indexed."},
+    {"source": "aggregator: TLDR AI (tldr.tech)", "status": "blocked", "candidates": 0, "note": "WebFetch DNS-blocked; WebSearch found no edition past mid-December indexed."},
+    {"source": "aggregator: Simon Willison linkblog", "status": "ok", "candidates": 0, "note": "simonwillison.net itself DNS-blocked for WebFetch, but the simonwillisonblog-backup GitHub repo (github.com reachable) held the full ndjson dump this run (unlike 2026-12-26, when only deploy tooling was present). Checked blog_entry/blog_blogmark sorted by date: newest essay is the already-archived Dec 21 Claude 5.6 post; recent blogmarks are all 'Datasette Advent' calendar posts (own project, not LLM-usage content) — nothing new and on-topic found."},
+    {"source": "aggregator: aiweekly.co", "status": "blocked", "candidates": 0, "note": "WebFetch DNS-blocked; WebSearch surfaced edition titles/snippets up to Dec 24 but no new product news beyond what's archived."},
+    {"source": "community: r/LocalLLaMA, r/ClaudeAI, X", "status": "empty", "candidates": 0, "note": "WebSearch only; no dated Dec 26/27 2026 threads surfaced (mostly 2025 or undated aggregator noise)."},
+    {"source": "experts: Simon Willison (article)", "status": "empty", "candidates": 0, "note": "See aggregator row above — full blog dump checked, nothing new and on-topic in freshness window."},
+    {"source": "experts: Latent Space (article)", "status": "blocked", "candidates": 0, "note": "latent.space DNS-blocked for WebFetch; WebSearch surfaced only its own daily 'AINews' aggregator posts and a podcast episode listing, nothing substantive enough for a faithful narrative conspect."},
+    {"source": "experts: Ethan Mollick / One Useful Thing (article)", "status": "blocked", "candidates": 0, "note": "oneusefulthing.org DNS-blocked. WebSearch found only secondary press coverage of his book and a podcast, no primary newsletter post in the freshness window."},
+    {"source": "experts: Andrej Karpathy (video)", "status": "blocked", "candidates": 0, "note": "youtube.com blocked at proxy CONNECT (confirmed via curl, HTTP 403), RSS unreachable. WebSearch found no December 2026 upload with a verifiable date/URL."},
+    {"source": "experts: AI Explained (video)", "status": "blocked", "candidates": 0, "note": "youtube.com blocked. WebSearch found channel stats as of Dec 8 but no December upload confirmed with date+URL."},
+    {"source": "experts: Matt Wolfe (video)", "status": "blocked", "candidates": 0, "note": "youtube.com blocked. WebSearch surfaced only secondary AI-recap-blog summaries (ai.joaoqueiros.com, aiflowreview.com) without a verifiable primary video URL/date — excluded per no-fabrication rule, consistent with prior runs."},
+    {"source": "experts: Nate Herk (video)", "status": "blocked", "candidates": 0, "note": "youtube.com blocked. WebSearch found a lead (a Dec 23 video about how Claude Code's creator uses it) via a tracker aggregator, but could not confirm the exact title/URL/channel attribution with confidence — excluded per no-fabrication rule."},
+    {"source": "experts: Matt Pocock (video)", "status": "blocked", "candidates": 0, "note": "youtube.com blocked. WebSearch found only November uploads via analytics trackers, nothing from December."},
+    {"source": "expanded pass: other labs / general LLM news", "status": "empty", "candidates": 0, "note": "Checked Thinking Machines, Cohere, Perplexity, r/LocalLLaMA, arXiv prompting/agent papers, multiple 'AI news Dec 26/27' and 'best LLM article this week' queries — nothing new and on-topic beyond already-archived items."},
+    {"source": "expanded pass: anthropic.com/research + /engineering (anthropic.com reachable)", "status": "ok", "candidates": 3, "note": "Widened author search per SKILL (config experts insufficient): anthropic.com/research listing was directly fetchable. Found three substantive guest/staff posts in the 7-day freshness window not yet archived: 'How AI is changing AI research' (Dec 21), 'Will Claude discover dark matter?' by Ben Safdi (Dec 22), 'Tools for a golden library' by David Jordan (Dec 23). All fetched in full via WebFetch and used as expert_content articles."}
+  ],
+  "totals": {
+    "candidates": 3,
+    "published": 0,
+    "rejected": {
+      "уже в архиве/вне окна": 9,
+      "недостаточно подтверждено (нет первоисточника/даты/URL)": 3,
+      "ещё не вышло, план/слух (Grok 4.8/4.9)": 1
+    }
+  },
+  "video_pipeline": {
+    "gemini": "not attempted: no video candidate found with a verifiable URL+date in the freshness window (youtube.com blocked for discovery; WebSearch could not confirm a primary video URL for any config video-expert this week)",
+    "frames": "not attempted (depends on video pipeline above); yt-dlp + imageio-ffmpeg were installed via pip per SKILL instructions and were available if a candidate had been found"
+  },
+  "environment_note": "Network degradation similar to 2026-12-26: almost every external host gave ENOTFOUND/403 at the agent proxy (openai.com, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, hn.algolia.com, youtube.com, simonwillison.net, latent.space, oneusefulthing.org, venturebeat.com, techcrunch.com, testingcatalog.com, reddit.com, arxiv.org, thinkingmachines.ai, aiweekly.co, bitdoze.com, nocode.mba, llmgateway.io, usefulai.com, vidiq.com, getrundown.xyz, every.to). Only anthropic.com/claude.com and github.com were directly reachable via WebFetch/curl. WebSearch was the sole discovery channel for everything else, and github.com's reachability made the simonwillisonblog-backup repo usable this run (it held the full ndjson dump, unlike 2026-12-26). No news items passed the verification bar today (closest candidate, xAI's Grok 4.8/4.9, is an unshipped plan per Musk's own posts — excluded). This is at least the second consecutive day (after 2026-12-26) of this broader-than-usual network restriction; worth flagging if it persists into subsequent runs."
+}

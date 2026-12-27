@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Бен Сафди — «Найдёт ли Claude тёмную материю?» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Бен Сафди (физик, UC Berkeley) · Anthropic Science · 2026-12-22</span>
+      <span data-lang="en">Article digest · Ben Safdi (physicist, UC Berkeley) · Anthropic Science · 2026-12-22</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Найдёт ли Claude тёмную материю? Нет, но поможет вдвое удешевить эксперимент по её поиску</span>
+      <span data-lang="en">Will Claude discover dark matter? No, but it can halve the cost of looking for it</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.anthropic.com/research/will-claude-discover-dark-matter" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Физик-теоретик Бен Сафди (UC Berkeley) ищет аксионы — гипотетические сверхлёгкие частицы, один из главных кандидатов на роль тёмной материи. Сам Claude аксион не найдёт, но, по описанию Сафди, сделал его поиск заметно дешевле: с коллегами он использовал Claude Code, чтобы спроектировать эксперимент CAL (Cal Axion LC), который оценивается примерно вдвое дешевле лучших прежних конструкций из литературы. Статья — не анонс продукта, а подробный методический разбор того, что именно пошло хорошо, а что — через дорогостоящие ошибки.</span>
+      <span data-lang="en">Theoretical physicist Ben Safdi (UC Berkeley) is hunting for axions — hypothetical ultralight particles and one of the leading dark-matter candidates. Claude itself won't find an axion, but according to Safdi it made the search meaningfully cheaper: he and his collaborators used Claude Code to design the CAL (Cal Axion LC) experiment, estimated at roughly half the cost of the best prior designs in the literature. The post isn't a product announcement — it's a detailed methodological account of what went right, and what went wrong expensively along the way.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: почему понадобилось писать свой симулятор</span><span data-lang="en">The method: why they had to write their own simulator</span></h2>
+    <p>
+      <span data-lang="ru">Детектор аксионов — сверхпроводящий магнит в форме бублика, никобиевый лист для съёма сигнала и настраиваемая LC-«рация», всё при температуре, близкой к абсолютному нулю. Чувствительность конструкции зависит от геометрии и слоёв, а уравнения для неё обычно решаются численно методом конечных элементов. Команда упиралась в коммерческий пакет COMSOL: без официального Python-интерфейса, с доступом только через медленный VPN или компьютер в химическом корпусе, без возможности параллельных расчётов по их лицензии — перебор вариантов конструкции в таких условиях был непрактичен. Поэтому Сафди поставил задачу Claude Code: с нуля, без доступа к исходникам COMSOL, построить открытый пакет на основе библиотеки MFEM — с ядром на C++, интерфейсом на Python, графическим интерфейсом и протоколом для ИИ-агентов (MCP), с состязательными проверками на каждом шаге и тестовыми случаями из литературы с заведомо известными ответами.</span>
+      <span data-lang="en">An axion detector is a donut-shaped superconducting magnet, a niobium pickup sheet, and a tunable LC "radio," all cooled near absolute zero. Sensitivity depends on geometry and layering, and the governing equations are generally solved numerically via finite elements. The team was stuck with the commercial package COMSOL: no official Python interface, access only via a slow VPN or a chemistry-department lab computer, no parallel runs under their license — design-space search under those constraints was impractical. So Safdi set Claude Code a brief: build an open-source package from scratch, with no access to COMSOL's source, on top of the open MFEM library — a C++ core, Python bindings, an interactive GUI, and an interface for AI agents via MCP, with adversarial review at every stage and literature test cases with known answers.</span>
+    </p>
+
+    <h2><span data-lang="ru">Что именно шло не так — и как это ловили</span><span data-lang="en">What actually went wrong — and how they caught it</span></h2>
+    <p>
+      <span data-lang="ru">Первая версия (2D-решатель к вечеру, 3D — к полуночи) появилась меньше чем за день, но прошедшие тесты не означали отсутствия ошибок: отдельный экземпляр Claude, не писавший код, нашёл около 20 дефектов за первый же вечер — худший из них был знак-ошибкой в пересчёте потока в ток, а добавление железа давало расхождения в миллиарды раз. На второй день расчёт излучения оказался занижен в четыре раза — это вскрыл точный тестовый случай, а ещё один параметр расходился на 12%, хотя три независимых метода решения сходились друг с другом — потому что все три разделяли одну и ту же скрытую ошибку. Позже команда стала сперва «запирать» тесты, писать их до кода, который они проверяют, а затем давать другому экземпляру Claude «атаковать» эти тесты, пока они не станут надёжными; вдобавок намеренно «подсолили» 72 искусственных бага по методике эксперимента ADMX — проверка поймала 71 из них.</span>
+      <span data-lang="en">The first version (a 2D solver by evening, 3D by midnight) took under a day to appear, but passing tests didn't mean the code was correct: a separate Claude instance that hadn't written the code found about 20 bugs on the very first evening — the worst a sign error in the flux-to-current conversion, and adding iron produced errors off by factors of billions. On day two, a radiation calculation came out four times too small — caught by an exact test case — and another check was off by 12% even though three independent solution methods agreed with each other, because all three shared the same hidden mistake. Later the team started locking tests first, writing them before the code they check, then having another Claude instance "attack" those tests until they held up; they also deliberately salted in 72 artificial bugs, borrowing the practice from the ADMX experiment — the review caught 71 of them.</span>
+    </p>
+
+    <h2><span data-lang="ru">Результаты: и доказательство на час, и ошибка на три месяца</span><span data-lang="en">Results: a one-hour proof, and a three-month cautionary tale</span></h2>
+    <p>
+      <span data-lang="ru">Оптимизация в новом коде нашла конструкцию примерно вдвое дешевле лучшей из литературы — неожиданностью стал сам магнит: вместо 16-тесловых решений из статей оптимум использует 6-тесловый ниобий-титановый магнит. Отдельно Claude (Fable 5.1) после нескольких раундов состязательной проверки примерно за час доказал математическое утверждение о скрытой дуальности двух форм детектора (тороид и сердечник дают одинаковую чувствительность при равной запасённой энергии), которое Сафди не мог доказать вручную для произвольных пропорций, — это стало центральным результатом их теоретической статьи. Но есть и предостерегающий пример: попытка Claude с одного захода проанализировать данные LIGO на предмет аксионов дала результат, далёкий от истины; три дня итераций дали правдоподобный ответ, а аспирант затем три месяца воспроизводил его вручную, без ИИ, и получил почти то же самое число — Сафди формулирует вывод так: Claude ошибся самостоятельно, и поймала это только независимая проверка. Похожий урок — в оптимизации конструкции: Claude заложила в расчёт непрописанные допущения (стальная опора на десятки тонн, потолок в 12 метров, минимальные зазоры между деталями), и оптимизатор стянул зазоры к этим произвольным минимумам; расширение одного зазора до реалистичного размера подняло стоимость одной конструкции на миллионы и поменяло рейтинг вариантов местами.</span>
+      <span data-lang="en">Optimization in the new code found a design roughly half the cost of the best in the literature — the surprise was the magnet itself: instead of the 16-tesla designs in prior papers, the optimum uses a 6-tesla niobium-titanium magnet. Separately, Claude (Fable 5.1), after several rounds of adversarial review, proved in about an hour a mathematical statement about a hidden duality between two detector shapes (a toroid and a core give identical sensitivity for the same stored magnetic energy) that Safdi himself couldn't prove by hand for arbitrary proportions — it became a central result of their theory paper. But there's a cautionary example too: a one-shot Claude attempt to mine LIGO data for axion signals came out far from the truth; three days of iteration produced a plausible answer, and a graduate student then spent three months reproducing it by hand, with no AI, and got nearly the same number — Safdi's takeaway is that Claude was wrong on its own, and only independent checking caught it. A similar lesson showed up in design optimization: Claude had baked in undisclosed assumptions (a tens-of-tons steel support, a 12-meter ceiling, minimum gaps between parts), and the optimizer shrank those gaps to their arbitrary minimums; widening one gap to a realistic size raised one design's cost by millions and flipped the ranking between options.</span>
+    </p>
+
+    <h2><span data-lang="ru">Чему это учит: перепроверка как часть метода, а не разовая мера</span><span data-lang="en">The lesson: re-checking as part of the method, not a one-off safeguard</span></h2>
+    <p>
+      <span data-lang="ru">Главный практический вывод Сафди — не «доверяй ИИ», а конкретная рабочая привычка: теперь он всегда просит у Claude дополнительный проход специально на поиск незапрошенных допущений и избегает полагаться на ответ с одного захода, особенно там, где ошибку трудно заметить на глаз. Команда также указывает на цену такой дисциплины: десятки миллиардов токенов ушли в основном на проверку и тестирование, а не на написание кода, около 100 000 процессоро-часов — на верификационные расчёты, а когда собственные вычислительные квоты закончились, в ход пошли 10 000 $ токенов от программы Anthropic AI for Science. Итоговая кодовая база выросла примерно до 130 000 строк C++ и 37 000 строк Python — то есть инфраструктура проверки оказалась не побочным продуктом, а сопоставимой по объёму частью проекта. Сафди отдельно предупреждает: ИИ не снимает физическое ограничение «размер детектора против энергии магнита» и не заменяет лабораторный эксперимент — риск, по его словам, в том, что финансирующие организации могут ждать, пока ИИ удешевит эксперименты, или начнут перенаправлять деньги с экспериментальной физики на ИИ, оставляя идеи без данных для проверки.</span>
+      <span data-lang="en">Safdi's main practical takeaway isn't "trust the AI" but a concrete working habit: he now always asks Claude for an extra pass specifically looking for unrequested assumptions, and avoids relying on one-shot answers, especially where an error would be hard to spot by eye. The team also points to the cost of that discipline: tens of billions of tokens went mostly into review and testing rather than writing code, about 100,000 CPU-hours went into verification runs, and once their own compute allocations ran out they drew on $10,000 in tokens from the Anthropic AI for Science program. The resulting codebase grew to roughly 130,000 lines of C++ and 37,000 lines of Python — meaning the verification infrastructure wasn't a side effect but a project component comparable in size to the simulator itself. Safdi separately cautions that AI doesn't remove the underlying physics tradeoff between detector size and magnet energy, and doesn't replace the lab experiment — the risk, in his view, is that funders might wait for AI to make experiments cheap, or redirect money from experimental physics to AI, leaving ideas with no data to test them against.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по полному тексту официального поста на anthropic.com/research (страница была напрямую доступна в этом прогоне), включая раскрытие о том, что Сафди с января 2027 становится контрактором Anthropic.</span>
+      <span data-lang="en">Digest built from the full text of the official post on anthropic.com/research (the page was directly reachable in this run), including the disclosure that Safdi will become an Anthropic contractor starting January 2027.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>
