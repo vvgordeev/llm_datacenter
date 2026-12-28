@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Армин Ронахер — «Концы и начала» — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Армин Ронахер (создатель Flask и Jinja2) · lucumr.pocoo.org · 2026-12-27</span>
+      <span data-lang="en">Article digest · Armin Ronacher (creator of Flask and Jinja2) · lucumr.pocoo.org · 2026-12-27</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Концы и начала</span>
+      <span data-lang="en">Endings and Beginnings</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Ронахер открыто признаёт, что раньше в этом году считал возможности LLM вышедшими на плато — и был неправ: произошедший сдвиг в возможностях моделей фундаментально поменял его картину мира. Это итоговый пост года о состоянии «агентной инженерии» и о том, что нужно дальше.</span>
+      <span data-lang="en">Ronacher openly admits that earlier this year he thought LLM capabilities had plateaued — and was wrong: a subsequent shift in what models can do fundamentally changed his picture of the world. This is his end-of-year review of where "agentic engineering" stands and what needs to come next.</span>
+    </p>
+
+    <h2><span data-lang="ru">Новое узкое место — не генерация кода, а верификация</span><span data-lang="en">The new bottleneck isn't code generation — it's verification</span></h2>
+    <p>
+      <span data-lang="ru">Центральный тезис статьи: раньше узким местом в разработке были люди, пишущие код; теперь люди всё больше выпадают из цикла, а ограничением становится верификация — проверка результата занимает минуты, а не миллисекунды, и именно за это время команда хочет «приземлить» изменение. Переход разработчиков с локальных машин на эфемерные облачные dev-боксы эту задержку никак не устраняет — она остаётся той же самой, просто переносится в другое место. Это переформулирует вопрос «где теперь главный риск в разработке софта с LLM» — не в том, может ли модель написать код, а в том, может ли кто-то (человек или другая система) достаточно быстро подтвердить, что написанное верно.</span>
+      <span data-lang="en">The piece's central claim: developers used to be the bottleneck for writing code; now people are increasingly falling out of the loop, and the constraint has shifted to verification — checking a result takes minutes rather than milliseconds, which is exactly the window during which a team wants to land the change. Developers moving from local machines to ephemeral cloud dev boxes doesn't remove that latency — it's the same delay, just relocated. This reframes the real risk in LLM-driven software development: not whether a model can write the code, but whether anyone (a person or another system) can confirm it's correct fast enough.</span>
+    </p>
+
+    <h2><span data-lang="ru">«Агентные» языки программирования — пример новой категории инструментов</span><span data-lang="en">"Agentic" programming languages — an example of a new tool category</span></h2>
+    <p>
+      <span data-lang="ru">Ронахер рассказывает, что всерьёз экспериментирует с языками программирования, спроектированными не для людей, а для агентов — как замену привычным языкам вроде Rust в части своих задач. В качестве примера он называет Blood: 1,5 млн строк кода, написанных за два месяца — и настаивает, что это нужно называть впечатляющим результатом, а не «AI slop»; он ожидает появления новых языков и инструментов, построенных тем же образом. Отдельно он разбирает, почему с Rust так просто не получится: разработка самого языка Rust держится на код-ревью, RFC-консенсусе и персональной ответственности за сопровождаемый код — то есть на процессе, который нельзя просто «прогнать» агентом так же быстро, как свежесгенерированный проект, потому что верификация там — не формальность, а само содержание процесса.</span>
+      <span data-lang="en">Ronacher writes that he's seriously experimenting with programming languages designed for agents rather than humans, as a replacement for languages like Rust in parts of his own work. His example is Blood: 1.5 million lines of code written in two months — he insists this should be called impressive, not "AI slop," and expects more languages and tools to emerge the same way. He separately explains why Rust itself resists this: Rust's own development relies on code review, RFC consensus, and personal accountability for maintained code — a process that can't simply be "run through" an agent at the same speed as a freshly generated project, because verification there isn't a formality, it's the substance of the process.</span>
+    </p>
+
+    <h2><span data-lang="ru">Призыв не уходить из разговора</span><span data-lang="en">A call not to opt out of the conversation</span></h2>
+    <p>
+      <span data-lang="ru">Социальная часть поста не менее важна для сути аргумента, чем техническая. Ронахер пишет (в цитате, которую привёл в своём линк-блоге Саймон Уиллисон): многие из его бывших коллег сделали противоположный выбор — отключились от разговора про агентную инженерию, сочтя его бессмысленным или нежелательным; по его мнению, именно их голоса и опыт сейчас нужнее всего, чтобы направить происходящее в верную сторону, и он пишет об этом, зная, что часть написанного покажется им «потерявшим нить». Далее он формулирует историческую рамку: борьба open source и free software сообществ за свободные лицензии на открытое ПО была важной — и они её выиграли; но контекст изменился — LLM обучаются на открытой информации, а двери закрываются уже позади компаний, которые пришли первыми (прямая перекличка с тем, что в тот же день написал о политике Anthropic Саймон Уиллисон). Сообщества Python, Rust и JavaScript видят в этом угрозу своему существованию — и, по мнению Ронахера, они не ошибаются насчёт рисков; но многое из происходящего при этом согласуется с теми же ценностями, за которые они изначально боролись. Именно поэтому, заключает он, тем, кто сейчас выходит из разговора, стоило бы в нём остаться.</span>
+      <span data-lang="en">The social half of the post matters as much to the argument as the technical half. Ronacher writes (in a passage Simon Willison quoted the same day on his own linkblog): many of his former colleagues have made the opposite choice — opting out of the agentic-engineering conversation as meaningless or undesirable; in his view, their voices and experience are exactly what's most needed to steer where this goes, and he's writing anyway even knowing some of it will read as him having "lost the plot" to them. He then frames it historically: the open source and free software communities' fight for freely licensed open software was an important one — and they won it; but the context has shifted — large language models are trained on information in the open, while the doors are closing behind the companies that got there first (a direct echo of what Simon Willison wrote about Anthropic's policy the same day). Communities around Python, Rust, and JavaScript see this as an existential threat, and Ronacher says they're not wrong about the risks — but much of what's happening is also aligned with the very values they originally fought for. That, he concludes, is exactly why the people opting out right now should stay in the conversation instead.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">lucumr.pocoo.org не резолвился напрямую в этом прогоне; конспект собран из прямой цитаты в линк-блоге Саймона Уиллисона (simonwillison.net, получен через GitHub-зеркало блога) и нескольких независимых пересказов статьи. Детали, которые не удалось подтвердить напрямую (например, конкретные примеры замены платного ПО), в конспект не включены.</span>
+      <span data-lang="en">lucumr.pocoo.org didn't resolve directly in this run; the digest was assembled from a direct quote in Simon Willison's linkblog (simonwillison.net, retrieved via the blog's GitHub mirror) plus several independent secondary summaries of the article. Details that couldn't be directly confirmed (such as specific paid-software replacements) were left out of this digest.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

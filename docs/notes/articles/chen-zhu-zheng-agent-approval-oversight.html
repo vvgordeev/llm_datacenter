@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: кто теперь следит — LLM или человек? — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект препринта · Zihan Chen, Di Zhu, Lei Nico Zheng · arXiv · 2026-12-22</span>
+      <span data-lang="en">Preprint digest · Zihan Chen, Di Zhu, Lei Nico Zheng · arXiv · 2026-12-22</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Кто теперь следит — LLM или человек? Как люди контролируют ИИ-агентов после автоматизации одобрения действий</span>
+      <span data-lang="en">Who Is Watching Now, LLM or Human? How People Supervise AI Agents Once Approval Is Automated</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://arxiv.org/abs/2612.36092" target="_blank" rel="noopener">
+        <span data-lang="ru">Препринт на arXiv ↗</span><span data-lang="en">Preprint on arXiv ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Работа разбирает конкретный и очень практический вопрос: что происходит с человеческим надзором за кодинг-агентами, когда часть решений «одобрить или отклонить предложенное действие» передаётся автоматическому approver'у вместо постоянного ручного подтверждения каждого шага — то есть именно то, что происходит при включении режимов auto-approve/auto-accept в инструментах вроде Claude Code или Cursor. Данные — 10 322 сессии в 579 репозиториях за период с 22 января по 4 сентября 2026 года, это 88 787 задач и 1 142 417 вызовов инструментов, взятые из публичного датасета сессий Claude Code (SWE-chat).</span>
+      <span data-lang="en">The paper tackles a concrete, very practical question: what happens to human oversight of coding agents once part of the "approve or reject this proposed action" decision shifts to an automatic approver instead of constant manual confirmation at every step — exactly what happens when auto-approve/auto-accept modes are turned on in tools like Claude Code or Cursor. The data: 10,322 sessions across 579 repositories from January 22 to September 4, 2026 — 88,787 tasks and 1,142,417 tool calls, drawn from the public Claude Code session dataset (SWE-chat).</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: что именно измеряли</span><span data-lang="en">The method: what was actually measured</span></h2>
+    <p>
+      <span data-lang="ru">Авторы измеряли, как часто разработчики отклоняли предполагаемые (inferred) запросы агента на правку файлов, и как это менялось, когда разработчик переходил от режима «спрашивать перед каждым действием» к авто-одобрению. Отдельно они анализировали не только факт отказа, но и содержание текста отказа — то есть рассматривали момент одобрения/отклонения не просто как бинарный переключатель, а как потенциальный канал коммуникации между человеком и агентом.</span>
+      <span data-lang="en">The authors measured how often developers rejected the agent's inferred file-edit requests, and how that changed as a developer moved from "ask before every action" to auto-approve. Crucially, they didn't just look at whether a rejection happened — they analyzed the content of the rejection text itself, treating the approve/reject moment not as a simple binary switch but as a potential communication channel between person and agent.</span>
+    </p>
+
+    <h2><span data-lang="ru">Результат: люди отказывали редко — но отказ часто означал нечто большее, чем «нет»</span><span data-lang="en">The finding: people rejected rarely — but a rejection often meant more than "no"</span></h2>
+    <p>
+      <span data-lang="ru">Разработчики отклоняли лишь около 3,5% предполагаемых запросов на правку файлов — ручное «вето» использовалось нечасто даже до всякой автоматизации. Среди 47 разработчиков, перешедших от «спрашивать всегда» к авто-режиму, доля задач хотя бы с одним отказом снизилась на 2,3 процентных пункта (с базовых 4,0%). Но ключевой и самый неожиданный результат в другом: когда разработчик всё же отклонял действие, в 88% случаев текст отказа содержал новое требование, которое разработчик раньше агенту не формулировал — то есть момент одобрения или отказа часто служил не просто фильтром «да/нет», а точкой, где человек впервые проговаривал важную деталь задачи, которую до этого держал в голове. В 86% таких случаев следующее действие агента действительно следовало именно этому новому, только что озвученному требованию. Авторы также отмечают, что доля задач с 30+ вызовами инструментов между проверками выросла на 5,6 п.п. (с 11,4%) — но подчёркивают, что этот тренд в сторону большей автономности начался ещё до перехода на авто-одобрение, то есть это не только эффект самой автоматизации, а более общий сдвиг.</span>
+      <span data-lang="en">Developers rejected only about 3.5% of inferred file-edit requests overall — manual vetoes were rare even before any automation. Among 47 developers who switched from "always ask" to auto-approve, the share of tasks with at least one rejection fell by 2.3 percentage points (from a 4.0% baseline). But the key, more surprising finding is different: when a developer did reject an action, 88% of the time the rejection text contained a new requirement the developer had never previously stated to the agent — meaning the approve/reject moment often served not as a simple yes/no filter, but as the point where a person first voiced an important detail of the task they'd been holding in their head. In 86% of those cases, the agent's next action did follow that newly-stated requirement. The authors also note the share of tasks with 30+ tool calls between checkpoints rose 5.6 points (from 11.4%) — but stress this trend toward greater autonomy predates the shift to auto-approve, making it a broader shift rather than purely an automation effect.</span>
+    </p>
+
+    <h2><span data-lang="ru">Вывод для практики: approval prompt выполнял скрытую вторую функцию</span><span data-lang="en">The practical takeaway: the approval prompt had a hidden second function</span></h2>
+    <p>
+      <span data-lang="ru">Главный практический вывод авторов: команды, внедряющие auto-approve в кодинг-агентах, должны оценивать такие системы не только по метрикам безопасности и скорости, но и по тому, сколько «шансов направить работу агента до того, как она сделана» теряет человек при автоматизации. Подтверждение каждого действия, оказывается, попутно выполняло вторую, неочевидную функцию — было точкой для позднего уточнения требований в процессе работы; и при автоматизации одобрения эта функция может незаметно потеряться, если её не компенсировать другим механизмом (например, обязательным кратким брифингом задачи до её начала). Это конкретная, применимая рекомендация для любой команды, которая включает авто-режимы в Claude Code, Cursor и аналогичных инструментах: экономия времени на подтверждениях реальна, но она не бесплатна, и цену стоит платить осознанно, а не случайно.</span>
+      <span data-lang="en">The authors' main practical conclusion: teams rolling out auto-approve in coding agents should judge such systems not only on safety and speed metrics, but on how much of the human's "chance to redirect the agent's work before it's done" gets lost by automating approval. It turns out that confirming each action was quietly serving a second, non-obvious function — a point for late-stage requirement clarification mid-task — and automating approval away can lose that function silently unless it's compensated by another mechanism (such as a mandatory short task brief up front). That's a specific, actionable recommendation for any team turning on auto-modes in Claude Code, Cursor, or similar tools: the time saved on confirmations is real, but it isn't free, and the cost is worth paying knowingly rather than by accident.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Ограничение самой работы: данные взяты только с одного агента (Claude Code) и одного типа авто-approver'а, а атрибуция конкретного разработчика через привязанные коммиты по признанию авторов не абсолютно точна. Конспект собран из развёрнутого пересказа препринта (прямой доступ к arxiv.org был заблокирован сетевыми правилами этого прогона); графики распределения, вероятно присутствующие в полном PDF/HTML, напрямую не проверялись.</span>
+      <span data-lang="en">A limitation the authors themselves flag: the data comes from a single agent (Claude Code) and one type of auto-approver, and attributing actions to a specific developer via linked commits isn't perfectly precise. This digest was assembled from a detailed secondary summary of the preprint (direct access to arxiv.org was blocked by this run's network rules); any distribution charts likely present in the full PDF/HTML were not directly checked.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

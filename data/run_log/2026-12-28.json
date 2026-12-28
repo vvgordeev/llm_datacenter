@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T05:17:01Z",
+  "sources": [
+    {
+      "source": "anthropic blog (anthropic.com/news)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "WebFetch worked directly (anthropic.com reachable this run). Latest listed item still Dec 21 (Opus/Sonnet 5.6) — already archived 2026-12-22. Also checked anthropic.com/research and anthropic.com/engineering directly: nothing past Dec 23 / Nov 25 respectively, both already archived."
+    },
+    {
+      "source": "openai blog (openai.com/news)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch: DNS/proxy ENOTFOUND. 2x+ WebSearch: most recent confirmed item is the Voyager/GPT-Ada program (Dec 21) — already archived 2026-12-25. Nothing newer surfaced despite several targeted queries."
+    },
+    {
+      "source": "google blog (blog.google/technology/google-deepmind)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch DNS-blocked. WebSearch: nothing past Gemini Helium/Titanium (Dec 18/22) — already archived 2026-12-22."
+    },
+    {
+      "source": "meta blog (ai.meta.com/blog)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch DNS-blocked. WebSearch found no Llama-branded release at all in the window; Meta's AI work is now under the 'Muse' line. Nothing new found beyond what prior runs already archived."
+    },
+    {
+      "source": "xai news (x.ai/news)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch DNS-blocked. WebSearch found the same unshipped Grok 4.8/4.9 saga prior runs already excluded (Musk social posts only, no benchmarks/pricing/API, contradictory parameter counts) — excluded again as an unreleased plan, not a feature or release, per no-rumor rule."
+    },
+    {
+      "source": "mistral news (mistral.ai/news)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch DNS-blocked. WebSearch resurfaced Mistral 5 Nano/Flash (Dec 17) — verified against state.json, already archived 2026-12-20. Nothing newer found."
+    },
+    {
+      "source": "deepseek news (api-docs.deepseek.com/news)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch DNS-blocked. WebSearch: nothing newer than V4.1-Flash-1214 (Dec 14), already archived 2026-12-17."
+    },
+    {
+      "source": "qwen (disabled)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "enabled: false — skipped per config."
+    },
+    {
+      "source": "hacker news API (hn.algolia.com)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch/API call: DNS ENOTFOUND. WebSearch site:news.ycombinator.com: site: operator largely not honored by the search backend; no Dec 26-28 thread surfaced with a confirmed item ID."
+    },
+    {
+      "source": "aggregator: AI News (smol.ai)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch DNS-blocked (ENOTFOUND news.smol.ai); WebSearch found no 2026-12-26/27/28 issue indexed."
+    },
+    {
+      "source": "aggregator: TLDR AI (tldr.tech)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch DNS-blocked; WebSearch found nothing past mid-December."
+    },
+    {
+      "source": "aggregator: Simon Willison linkblog",
+      "status": "ok",
+      "candidates": 2,
+      "note": "simonwillison.net itself DNS-blocked for WebFetch, but github.com/simonw/simonwillisonblog-backup (git clone) was reachable and gave the full ndjson dump. Newest full entry in window: 'Claude 5.6 Sonnet and Opus...' (Dec 21, full text retrieved and used). Newest on-topic blogmark: 'Endings and Beginnings' linking to Armin Ronacher (Dec 27, quote retrieved and used)."
+    },
+    {
+      "source": "aggregator: broad sweep (LLM news / AI model release / AI coding agent update, Dec 2026)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "Found a Dec 27 AI-news-roundup aggregator with several leads (Anthropic 'Saved Logins' beta, InclusionAI/Ant Group Ling-series open model, Google DeepMind crypto safeguards). All three checked individually: Saved Logins already archived 2026-12-19 (cluster anthropic-browser-agent-saved-logins); Gemini/crypto lead resolved to the already-archived Gemini Titanium story (Dec 16/22); InclusionAI/Ant Group model excluded — not a tracked source, and its release date couldn't be pinned down with confidence (conflicting Oct/Dec dates across secondary sources for a family of similarly-named models)."
+    },
+    {
+      "source": "community: r/LocalLLaMA, r/ClaudeAI, X, general HN sweep",
+      "status": "empty",
+      "candidates": 0,
+      "note": "WebSearch only (reddit.com, x.com, news.ycombinator.com all DNS-blocked for WebFetch); no dated Dec 26-28 2026 thread surfaced beyond already-archived stories."
+    },
+    {
+      "source": "backfill check: candidates older than the 36h window",
+      "status": "ok",
+      "candidates": 0,
+      "note": "Two items looked like plausible un-archived backfills (OpenAI Voyager/GPT-Ada, Mistral 5 Nano/Flash) — both turned out to already be archived (2026-12-25 and 2026-12-20 respectively) under existing cluster_ids, confirmed via state.json lookup before being discarded. No genuine backfill candidate survived this check."
+    },
+    {
+      "source": "experts: Simon Willison (article)",
+      "status": "ok",
+      "candidates": 1,
+      "note": "Used — see aggregator row above. Full text retrieved via GitHub blog mirror."
+    },
+    {
+      "source": "experts: Latent Space (article)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "latent.space DNS-blocked for WebFetch. WebSearch surfaced an 'Agent Oversight' AINews digest post (OpenAI EIM-1 / Anthropic-METR audit / Thinking Machines), partially corroborated but with an uncertain exact date (~Dec 23-25, sources disagree by 2 days) and some unconfirmed specifics — not used; the arXiv preprint below covered similar ground with cleaner sourcing."
+    },
+    {
+      "source": "experts: Ethan Mollick / One Useful Thing (article)",
+      "status": "ok",
+      "candidates": 1,
+      "note": "oneusefulthing.org itself has no post since Oct 1, 2026 (DNS-blocked anyway). Substituted with a Fast Company piece adapted from his new book, in the 7-day window (Dec 19) — used, with explicit hedging in the digest where secondary sources disagreed on exact figures (P&G experiment)."
+    },
+    {
+      "source": "experts: Andrej Karpathy (video)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "RSS: youtube.com DNS ENOTFOUND on first channel, did not retry per instructions. WebSearch fallback found nothing in the 7-day window."
+    },
+    {
+      "source": "experts: AI Explained (video)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com blocked for RSS. WebSearch found nothing newer than Nov 19."
+    },
+    {
+      "source": "experts: Matt Wolfe (video)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com blocked for RSS. WebSearch found only a vague 'weekly AI news roundup' lead with no confirmable upload date/URL — excluded."
+    },
+    {
+      "source": "experts: Nate Herk (video)",
+      "status": "blocked",
+      "candidates": 1,
+      "note": "youtube.com blocked for RSS/WebFetch throughout (confirmed multiple times, including via a third-party aggregator openclawdatabase.com which was itself also DNS-blocked). Two candidate titles found via secondary aggregators (a Boris Cherny / Claude Code tips video, and 'Stop Building Claude Skills. Run Skill Loops Instead.', both ~Dec 23) but no watch?v= URL could be confirmed with confidence after repeated attempts — excluded per no-fabrication rule rather than guessed."
+    },
+    {
+      "source": "experts: Matt Pocock (video)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com blocked for RSS. WebSearch found nothing past mid-November."
+    },
+    {
+      "source": "expanded pass: extra WebSearch for a 5th expert item",
+      "status": "ok",
+      "candidates": 1,
+      "note": "Found and used an arXiv preprint ('Who Is Watching Now, LLM or Human?', Chen/Zhu/Zheng, Dec 22) on auto-approval oversight in coding agents — a clean methodological piece, used as the 4th article. arxiv.org itself was DNS-blocked for direct WebFetch; digest built from a detailed secondary summary."
+    }
+  ],
+  "totals": {
+    "candidates": 2,
+    "published": 0,
+    "rejected": {
+      "уже в архиве/вне окна": 7,
+      "недостаточно подтверждено (нет URL видео/первоисточника)": 3,
+      "ещё не вышло, план/слух (Grok 4.8/4.9)": 1,
+      "не из отслеживаемых источников, дата не подтверждена (InclusionAI)": 1
+    }
+  },
+  "video_pipeline": {
+    "gemini": "not attempted: no video candidate found with a verifiable watch?v= URL in the freshness window (youtube.com DNS-blocked for RSS/WebFetch discovery; WebSearch repeatedly failed to confirm a primary URL for any config video-expert this week)",
+    "frames": "not attempted (depends on video pipeline above)"
+  },
+  "environment_note": "Third consecutive day (after 2026-12-26 and 2026-12-27) of severe network restriction in this cloud session: WebFetch/direct connections return DNS ENOTFOUND for nearly every external host tried (openai.com, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, hn.algolia.com, youtube.com, simonwillison.net, lucumr.pocoo.org, latent.space, fastcompany.com, arxiv.org, news.smol.ai, tldr.tech, openclawdatabase.com, docs.mistral.ai, reddit.com, x.com). Only anthropic.com/claude.com and github.com were directly reachable. WebSearch was the sole discovery channel for everything else, which is why several otherwise-solid-looking news candidates (OpenAI Voyager, Mistral 5 Nano/Flash) had to be cross-checked against state.json before being confirmed as already-archived duplicates rather than fresh news. No news items passed the verification bar today — this is a genuinely quiet 36h window for the 7 tracked models, confirmed via 6 parallel research passes plus manual dedup checks, not a collection failure. This is the third straight day of this network pattern; worth escalating if it persists further, since it caps data quality (secondary-source-only, no primary verification for most of the ecosystem outside Anthropic)."
+}

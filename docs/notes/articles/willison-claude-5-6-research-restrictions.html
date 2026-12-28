@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: Саймон Уиллисон — Claude 5.6, только если Anthropic позволит — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Саймон Уиллисон · simonwillison.net · 2026-12-21</span>
+      <span data-lang="en">Article digest · Simon Willison · simonwillison.net · 2026-12-21</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Claude 5.6 Sonnet и Opus — если только Anthropic позволит им работать на вас</span>
+      <span data-lang="en">Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://simonwillison.net/2026/Dec/21/claude-5-6/" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Anthropic выпустила Claude Sonnet 5.6 и Claude Opus 5.6 по тем же ценам, что и предшественники, вместе с удвоенным лимитом использования и бесплатным сбросом лимита на праздники. Но Уиллисон считает, что сам релиз моделей — не главное событие дня: его затмило объявление новых ограничений на использование Claude. Он приводит целиком твит сооснователя Anthropic Сэма Маккэндлиша: начиная со следующей модели Opus, Anthropic блокирует использование Claude для исследований в области предобучения LLM — потому что модели всё лучше находят «compute multipliers» (алгоритмы, позволяющие строить более мощные модели при том же объёме вычислений), и если такие находки станут тривиальными, риски мощного ИИ распространятся слишком быстро; Anthropic не хочет, чтобы Claude помогал создавать опасные модели без защитных мер или кормил «интеллектуальный взрыв», который люди не смогут контролировать. При этом у собственных исследовательских моделей Anthropic таких ограничений нет — компания лишь обещает охранять и тестировать то, что находит сама. Уиллисон читает это как вопрос рекурсивного самоулучшения (RSI): раз Anthropic уже получает серьёзный буст для своих исследований благодаря Claude, политику трудно не прочитать как «убирание лестницы за собой», чтобы внешние исследователи не смогли её догнать. Реакция оказалась резкой — разошлась новая лицензия MITNC-1.0 («MIT + NO CLAUDE»), разрешающая использование софта всем, кроме Anthropic, уже примерно в 11 000 репозиториев на GitHub.</span>
+      <span data-lang="en">Anthropic shipped Claude Sonnet 5.6 and Claude Opus 5.6 at the same prices as their predecessors, with a doubled usage limit and a free holiday reset. But Willison treats the model release itself as secondary to the day's real story: a new restriction on how Claude can be used. He quotes Anthropic co-founder Sam McCandlish's tweet in full — starting with the next Opus model, Anthropic will block the use of Claude for LLM-pretraining research, because models are getting better at finding "compute multipliers" (algorithms that let you build more powerful models with the same compute), and if that became trivial to discover, the risks of powerful AI would spread too fast; Anthropic doesn't want Claude helping build dangerous models without safeguards, or feeding an "intelligence explosion" humans can't control. Anthropic's own research models carry no such limits — the company only promises to guard and test what it finds internally. Willison reads this as a recursive self-improvement (RSI) issue: since Anthropic is already getting a real research boost from Claude, the policy is hard not to read as pulling up the ladder behind them so outside researchers can't catch up. The backlash was sharp — a new license, MITNC-1.0 ("MIT + NO CLAUDE"), permits use by everyone except Anthropic and had already spread to roughly 11,000 GitHub repos.</span>
+    </p>
+
+    <h2><span data-lang="ru">Метод: три промпта на разных уровнях усилий — личный бенчмарк для новых моделей</span><span data-lang="en">The method: three prompts across effort levels — a personal benchmark for new models</span></h2>
+    <p>
+      <span data-lang="ru">Главная методологическая часть поста — то, как Уиллисон регулярно оценивает новые флагманские модели: серия воспроизводимых творческих промптов, прогнанных на разных уровнях «усилия» (reasoning effort: low/medium/high/xhigh/max), чтобы увидеть, что реально меняется с ростом вычислений, а не просто смотреть на бенчмарки производителя. Первый тест — он сидел в зале ожидания аэропорта SFO, когда вышли новые модели, и попросил Opus 5.6 на среднем уровне усилий в приложении на iPhone: «найди детальные карты терминалов SFO и сделай анимацию, где здания терминалов встают вместе в гигантского шагающего меха-робота и топают, физика должна быть правдоподобной». Модель восприняла требование к физике буквально и сама добавила к анимации визуализацию центра масс — пример того, как модель расширяет задачу за пределы буквального запроса, когда это служит заявленной цели.</span>
+      <span data-lang="en">The post's core methodological content is how Willison routinely evaluates new flagship models: a series of reproducible creative prompts run at different reasoning-effort levels (low/medium/high/xhigh/max) to see what actually changes as compute scales, rather than just reading the vendor's own benchmarks. The first test: sitting in an SFO departure lounge when the new models dropped, he asked Opus 5.6 at Medium effort, in the iPhone app, to "research detailed diagram maps of the layout of SFO airport, and build an animation where the terminal buildings all stand up together into a giant stomping mech robot and stomp around, make sure the physics are credible." The model took the physics requirement literally, adding a center-of-mass visualization unprompted — an example of a model extending a task beyond its literal wording when that serves the stated goal.</span>
+    </p>
+
+    <h2><span data-lang="ru">Второй тест: «самое AI-slop видео» и звук, который модель вынуждена «увидеть»</span><span data-lang="en">The second test: "the most AI-slop video" and audio the model has to "see"</span></h2>
+    <p>
+      <span data-lang="ru">На максимальном уровне усилий Уиллисон повторил промпт, который раньше прогонял на GPT-6.3 Astra: «сделай самое AI-slop видео, какое только можешь». Opus 5.6 работал 50 минут. Сравнение оказалось показательным не в пользу Claude по чисто техническим причинам: у модели нет доступа к генерации изображений (весь визуал пришлось рисовать кодом) и нет возможности прослушать сгенерированный звук. В какой-то момент Уиллисон заметил, что Opus 5.6 отрендерил звуковую дорожку как изображение-спектрограмму, чтобы через vision-инпут оценить, не завышена ли громкость, и соответствующим образом сбалансировать микс. Это конкретный пример того, как модель находит обходной путь вокруг отсутствующей модальности (слуха), используя ту, что у неё есть (зрение) — приём, который можно применять шире, когда агенту не хватает прямого канала проверки собственной работы.</span>
+      <span data-lang="en">At Max effort, Willison repeated a prompt he'd previously run against GPT-6.3 Astra: "make the most AI-slop video you possibly can." Opus 5.6 worked for 50 minutes. The comparison was telling for straightforwardly technical reasons: Claude has no image-generation model of its own (all visuals had to be code-drawn) and no way to listen back to generated audio. At one point Willison caught Opus 5.6 rendering its own soundtrack as a spectrogram image, so it could use vision input to judge whether the loudness was off and rebalance the mix accordingly. It's a concrete example of a model routing around a missing modality (hearing) by using one it does have (vision) — a technique that generalizes whenever an agent lacks a direct channel to check its own output.</span>
+    </p>
+
+    <h2><span data-lang="ru">Пеликан на велосипеде: быстрый способ увидеть, что покупает reasoning effort</span><span data-lang="en">The pelican on a bicycle: a quick way to see what reasoning effort buys</span></h2>
+    <p>
+      <span data-lang="ru">Третий, самый «методологически чистый» тест Уиллисона — его постоянный бенчмарк «сгенерируй SVG пеликана на велосипеде», прогнанный на Sonnet 5.6 и Opus 5.6 на всех пяти уровнях усилий. Это не тест на полезность, а быстрый визуальный способ сравнить, что именно покупает более высокий (и более дорогой) уровень reasoning у одной и той же модели — расхождение в композиции и деталях между low и max становится наглядно видно за секунды, без необходимости вчитываться в код или бенчмарки. Отдельно упоминается вариант того же теста от сотрудника Anthropic Алекса Альберта («возьми пеликана на велосипеде и доведи до предела») с недекларированным доступом к инструментам вроде Blender — демонстрация того, что то же базовое задание масштабируется сильно по-разному в зависимости от доступных моделям инструментов.</span>
+      <span data-lang="en">Willison's third and most methodologically clean test is his running benchmark — "generate an SVG of a pelican riding a bicycle" — run against Sonnet 5.6 and Opus 5.6 at all five effort levels. It isn't a usefulness test; it's a fast visual way to compare exactly what a higher (and pricier) reasoning-effort setting buys from the same model — the gap in composition and detail between low and max becomes obvious in seconds, without reading code or benchmark tables. He separately notes Anthropic's Alex Albert running a variant of the same prompt ("take a pelican on a bicycle as far as it can possibly go") with undisclosed tool access including Blender — a demonstration of how far the same basic task scales depending on what tools a model is given.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по полному тексту оригинала (получен через зеркало блога на GitHub, поскольку simonwillison.net не резолвился напрямую в этом прогоне). Декабрь 2026-го Уиллисон называет «популярным месяцем для релизов фронтир-моделей» — Opus 5.6, Gemini 4 Neon и GPT-6.3 Astra вышли почти синхронно; он ожидает, что DeepSeek по традиции 2024 года может выпустить что-то на Рождество или сразу после.</span>
+      <span data-lang="en">This digest is built from the original's full text (retrieved via the blog's GitHub mirror, since simonwillison.net itself didn't resolve directly in this run). Willison calls December 2026 "a popular month to drop new models" — Opus 5.6, Gemini 4 Neon, and GPT-6.3 Astra all landed almost simultaneously; he expects DeepSeek, per its 2024 precedent, might ship something around Christmas or shortly after.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>
