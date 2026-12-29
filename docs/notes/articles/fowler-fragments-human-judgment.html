@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: «Fragments: 21 декабря» — Martin Fowler — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Martin Fowler · 2026-12-21</span>
+      <span data-lang="en">Article digest · Martin Fowler · 2026-12-21</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Fragments: 21 декабря — суждение становится ценнее кода</span>
+      <span data-lang="en">Fragments: December 21 — Judgment Becomes More Valuable Than Code</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://martinfowler.com/fragments/2026-12-21.html" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Эта запись — вторая часть заметок Мартина Фаулера с ретрита Thoughtworks «Future of Software Development» в Ришикеше, и её сквозная тема — не конкретный инструмент, а то, что происходит с человеческим суждением (judgment) по мере того, как агенты берут на себя всё больше написания кода. Фаулер формулирует парадокс момента: раньше программирование было главным способом, которым люди нарабатывали инженерное суждение, но если агенты пишут код за нас, непонятно, через что это суждение теперь формировать — возможно, эффективнее учить ему напрямую, не проходя через стадию ручного кодирования.</span>
+      <span data-lang="en">This entry is the second installment of Martin Fowler's notes from Thoughtworks's "Future of Software Development" retreat in Rishikesh, and its throughline isn't any specific tool but what happens to human judgment as agents take over more and more of the actual coding. Fowler names the paradox of the moment: coding used to be the main way people built up engineering judgment, but if agents write the code instead, it's unclear what now serves that role — it may be more efficient to teach judgment directly, without routing it through manual coding first.</span>
+    </p>
+
+    <h2><span data-lang="ru">«Эксперты-универсалы»: навыки вместо доверия на уровне действий</span><span data-lang="en">"Expert generalists": written skills instead of action-level trust</span></h2>
+    <p>
+      <span data-lang="ru">Один из обсуждаемых на ретрите путей — модель «эксперта-универсала»: агенты работают по заранее написанным, явно сформулированным навыкам (skills), которые задают, как разбирать типовые случаи. При этом агентам пока доверяют собирать информацию и предлагать шаги, но не доверяют самостоятельно их выполнять без утверждения человеком — то есть граница автономии проходит не по сложности задачи, а по тому, обратимо ли действие.</span>
+      <span data-lang="en">One path discussed at the retreat is the "expert generalist" model: agents work from pre-written, explicitly stated skills that define how to handle typical cases. For now, agents are trusted to gather information and propose steps, but not trusted to carry them out unsupervised — meaning the line for autonomy runs not along task complexity, but along whether the action is reversible.</span>
+    </p>
+
+    <h2><span data-lang="ru">Против чтения всего кода и за выбор вычислительного вместо вероятностного</span><span data-lang="en">Against reading all the code, and for computational over inferential where possible</span></h2>
+    <p>
+      <span data-lang="ru">Фаулер прямо выступает против интуитивного ответа «раз агент пишет много кода, нужно читать весь этот код»: по его аргументу, это просто переносит узкое место с написания на ревью, а не устраняет его. Вместо этого он защищает принцип выбора инструмента по типу задачи: вычислительные (детерминированные, традиционно запрограммированные) системы быстрее и дешевле вероятностных ИИ-систем, поэтому инференс-инструмент имеет смысл использовать только там, где агент объективно не может построить вычислительное решение. Отдельно он возражает против расхожего тезиса «люди тоже недетерминированы, так что агенты ничем не хуже» — по его мнению, это ложная эквивалентность, которая используется, чтобы оправдать непредсказуемость агентных систем ссылкой на человеческую непредсказуемость.</span>
+      <span data-lang="en">Fowler directly pushes back on the intuitive response "if an agent writes a lot of code, someone has to read all of it": by his argument, that just shifts the bottleneck from writing to reviewing rather than removing it. Instead, he defends picking the tool by task type: computational (deterministic, conventionally programmed) systems are faster and cheaper than probabilistic AI systems, so an inferential tool should only be used where an agent genuinely can't build a computational solution. Separately, he pushes back on the common claim that "humans are non-deterministic too, so agents are no worse" — in his view, that's a false equivalence used to excuse agentic unpredictability by pointing at human unpredictability.</span>
+    </p>
+
+    <p>
+      <span data-lang="ru">Ещё один практический риск, который он называет: агентам легко дублировать логику — там, где человек поленился бы писать похожий код дважды, агент сделает это без усилий, просто потому что ему это ничего не стоит. Даже если агент технически способен работать с таким дублированием, оно остаётся архитектурной проблемой — лишним расходом токенов и источником рассинхронизации в будущем, а не нейтральным побочным эффектом скорости.</span>
+      <span data-lang="en">Another practical risk he names: agents duplicate logic easily — where a human would be reluctant to write similar code twice, an agent will do it without friction, simply because it costs the agent nothing. Even if an agent can technically live with that duplication, it remains an architectural problem — wasted tokens and a future source of drift — rather than a neutral side effect of speed.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект составлен по доступным выдержкам и пересказам поста (прямой WebFetch на martinfowler.com заблокирован egress-прокси в этом облачном окружении — see run_log дня); цитаты переданы по смыслу, без выдумывания формулировок за пределами найденных фрагментов.</span>
+      <span data-lang="en">Digest built from available excerpts and summaries of the post (direct WebFetch to martinfowler.com was blocked by the egress proxy in this cloud environment — see the day's run_log); claims are paraphrased from what was found, without inventing wording beyond the retrieved fragments.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

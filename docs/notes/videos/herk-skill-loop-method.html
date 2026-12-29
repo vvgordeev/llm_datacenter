@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: «Не стройте навыки Claude — запускайте Skill Loop» — Nate Herk — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект видео · Nate Herk | AI Automation · 00:56</span>
+      <span data-lang="en">Video digest · Nate Herk | AI Automation · 00:56</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Не стройте навыки Claude вручную — запускайте «Skill Loop»</span>
+      <span data-lang="en">Stop Building Claude Skills by Hand — Run a "Skill Loop" Instead</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://www.youtube.com/watch?v=yZc4JE444FM" target="_blank" rel="noopener">
+        <span data-lang="ru">Смотреть видео ↗</span><span data-lang="en">Watch the video ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">Короткий ролик формулирует конкретный приём для тех, кто уже пишет и использует кастомные «навыки» (skills) для Claude Code: вместо того чтобы вручную дописывать и допиливать промпт навыка по наитию, автор предлагает превратить его доработку в измеримый, повторяемый цикл — «Skill Loop». В демонстрации результата <a class="ts" href="https://www.youtube.com/watch?v=yZc4JE444FM&t=0">[00:00]</a> один и тот же навык до и после цикла проходит один и тот же тестовый прогон за 92 и за 49 минут соответственно — то есть прирост скорости измеряется не на глаз, а по конкретным прогонам.</span>
+      <span data-lang="en">This short video spells out a concrete technique for anyone already writing and using custom "skills" for Claude Code: instead of hand-tweaking a skill's prompt by gut feeling, the author turns refining it into a measurable, repeatable cycle — a "Skill Loop." In the results demo <a class="ts" href="https://www.youtube.com/watch?v=yZc4JE444FM&t=0">[00:00]</a>, the same skill, run on the same test task before and after the loop, takes 92 minutes versus 49 minutes — so the speed gain is measured against actual runs, not eyeballed.</span>
+    </p>
+
+    <h2><span data-lang="ru">Как устроен цикл: метрики, копия навыка и «слепой» судья</span><span data-lang="en">How the loop works: metrics, a copy of the skill, and a "blind" judge</span></h2>
+    <p>
+      <span data-lang="ru">Объяснение метода <a class="ts" href="https://www.youtube.com/watch?v=yZc4JE444FM&t=26">[00:26]</a> описывает повторяющийся процесс из нескольких шагов. Сначала навык прогоняется на реальной задаче, и фиксируются метрики: затраченное время, количество совершённых действий и стоимость запуска. Затем агент построчно анализирует лог своих же действий в поисках избыточных и повторяющихся шагов — мест, где он сделал больше работы, чем требовалось. Найденные неэффективности переносятся не в сам рабочий навык, а в его копию, которая и редактируется — это защищает уже проверенную версию от случайной порчи во время эксперимента. Ключевой контроль качества — «слепой» судья: отдельный агент-оценщик сравнивает результат старой и новой версии навыка, не зная, какая из них какая, и присуждает балл только по качеству итогового результата. Так устраняется риск, что ускорение достигается ценой более слабого ответа: цикл останавливают, когда прирост скорости перестаёт расти, а финальный результат разработчик всё равно проверяет сам перед тем, как заменить боевую версию навыка на оптимизированную.</span>
+      <span data-lang="en">The method explanation <a class="ts" href="https://www.youtube.com/watch?v=yZc4JE444FM&t=26">[00:26]</a> walks through a repeating, multi-step process. First, the skill runs on a real task, and its metrics are logged: time spent, number of actions taken, and run cost. The agent then reads through its own action log line by line, looking for redundant or repeated steps — places where it did more work than necessary. The inefficiencies it finds get applied not to the live skill but to a copy of it, which is what actually gets edited — protecting the already-proven version from being broken mid-experiment. The key quality control is a "blind" judge: a separate evaluator agent compares the old and new version's output without knowing which is which, and scores purely on the quality of the final result. That's what rules out the risk of speed coming at the cost of a weaker answer: the loop is stopped once the speed gains plateau, and the developer still checks the final output themselves before swapping the optimized version in for the live skill.</span>
+    </p>
+
+    <h2><span data-lang="ru">Когда это применимо и чем это похоже на другие подходы</span><span data-lang="en">Where this applies, and how it echoes other approaches</span></h2>
+    <p>
+      <span data-lang="ru">Приём рассчитан именно на навыки, которые уже используются регулярно и чья стоимость/время прогона заметны — для одноразового промпта измеримый цикл избыточен. Похожий паттерн «слепого» A/B-сравнения ответов для доводки промптов и навыков встречается и в других независимых инструментах сообщества для Claude Code, что говорит о формирующейся общей практике: доработку системных промптов и навыков всё чаще переводят из разряда «интуиции автора» в разряд измеримого инженерного процесса с объективным судьёй вместо самооценки.</span>
+      <span data-lang="en">The technique is aimed specifically at skills that are already in regular use and whose cost or run time is noticeable — for a one-off prompt, a measurable loop is overkill. A similar pattern of "blind" A/B comparison of outputs for refining prompts and skills shows up in other independent community tools for Claude Code too, suggesting a broader practice is forming: tuning system prompts and skills is increasingly moving from "the author's gut feel" to a measurable engineering process with an objective judge standing in for self-assessment.</span>
+    </p>
+
+    <p class="note-hint">
+      <span data-lang="ru">Конспект построен по анализу видео через Gemini API (URL проверен и обработан успешно, тезисы и таймкоды — из ответа модели, дополнено независимыми письменными пересказами метода для контекста); кадры извлечь не удалось — в текущем облачном окружении egress-прокси блокирует туннель yt-dlp к youtube.com (403 на CONNECT), несмотря на установленные через pip yt-dlp/imageio-ffmpeg. Статус — в run_log дня.</span>
+      <span data-lang="en">Digest built from a Gemini API video analysis (the URL was verified and processed successfully; theses and timestamps come from the model's response, supplemented with independent written summaries of the method for context); frame extraction failed — in this cloud environment the egress proxy blocks yt-dlp's tunnel to youtube.com (403 on CONNECT) despite yt-dlp/imageio-ffmpeg being installed via pip. Status is recorded in the day's run_log.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>
