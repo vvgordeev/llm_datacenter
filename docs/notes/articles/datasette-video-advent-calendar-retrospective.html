@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Конспект: «Datasette video advent calendar retrospective» — Simon Willison — LLM Radar</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../note.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><a class="back-link" href="../../index.html">← LLM Radar</a></div>
+    <div class="controls">
+      <button id="lang-toggle" class="chip-btn">RU</button>
+      <button id="theme-toggle" class="chip-btn">◐</button>
+    </div>
+  </header>
+
+  <main class="note note-body">
+    <p class="note-kicker">
+      <span data-lang="ru">Конспект статьи · Simon Willison · 2026-12-29</span>
+      <span data-lang="en">Article digest · Simon Willison · 2026-12-29</span>
+    </p>
+    <h1>
+      <span data-lang="ru">Итоги видео-адвент-календаря Datasette: как коммитить код агентам — и как им же монтировать видео</span>
+      <span data-lang="en">Datasette video advent calendar retrospective: letting coding agents edit the videos too</span>
+    </h1>
+    <p class="note-source">
+      <a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/" target="_blank" rel="noopener">
+        <span data-lang="ru">Оригинал статьи ↗</span><span data-lang="en">Original article ↗</span>
+      </a>
+    </p>
+
+    <p>
+      <span data-lang="ru">С 1 по 25 декабря Саймон Уиллисон публиковал по одному короткому видео в день, объясняя одну из функций, добавленных за год в экосистему Datasette; 22 ролика записал он сам, ещё 3 — его коллега Алекс Гарсиа. Задача ретроспективы — не столько отчитаться о самих 25 демо (среди них был и прогон LLM внутри Datasette, и локальные модели вроде Qwen), сколько честно разобрать производственный процесс: как удалось делать по видео в день, не утонув в монтаже. Ответ оказался интересен сам по себе — потому что монтажёром выступил не человек, а коммитящий код ИИ-агент, причём для разных частей процесса использовались разные модели.</span>
+      <span data-lang="en">From December 1st to 25th, Simon Willison published one short video a day explaining a feature added to the Datasette ecosystem over the year; he recorded 22 of them, and his colleague Alex Garcia made the other 3. The retrospective isn't really about the 25 demos themselves (which ranged from running an LLM inside Datasette to local models like Qwen) — it's an honest account of the production pipeline, and specifically how one person kept up a daily video without drowning in editing. The answer turned out to be interesting on its own: the editor wasn't a person, it was a code-committing AI agent, and different models did different parts of the job.</span>
+    </p>
+
+    <h2><span data-lang="ru">Агент как видеомонтажёр: контрольные листы кадров и звук как «зрение»</span><span data-lang="en">The agent as video editor: contact sheets and audio-as-vision</span></h2>
+    <p>
+      <span data-lang="ru">Для правки отснятого материала Уиллисон не писал единого промпта на всё — вместо этого он вёл один длинный диалог с агентом на протяжении всего месяца, по одной правке за раз, и давал обратную связь по уже сделанным монтажам. Благодаря этому для поздних видео хватало короткой команды вроде «смонтируй день 23» — агент уже знал, что нужно искать .mp4 и .srt в конкретной папке Dropbox и применять к ним правки, о которых говорили раньше. Технически обе задействованные модели одинаково полагаются на ffmpeg и на приём «контрольного листа» (contact sheet): сетки кадров, собранной в одно изображение, чтобы быстро понять раскладку видео, не просматривая его целиком. Разница — в работе со звуком: GPT-6.3 Astra поддерживает аудио на входе и отдельный навык понимания видео через последовательность кадров, тогда как Claude Opus 5.6 аудио не принимает, но компенсирует это, порождая изображения звуковой волны и используя их как визуальный вход, а также запуская код для анализа самой дорожки.</span>
+      <span data-lang="en">For editing the recorded footage, Willison didn't write one prompt for everything — instead he kept a single long-running conversation with the agent across the whole month, one edit at a time, giving feedback on earlier cuts. That meant later videos needed only a short instruction like "edit day 23," and the agent already knew to look for the .mp4 and .srt in a specific Dropbox folder and apply the feedback given on previous days. Both models he used lean on ffmpeg and on a "contact sheet" technique — a single image made of a grid of frames, to quickly read a video's layout without watching the whole thing. The difference is in how they handle audio: GPT-6.3 Astra accepts audio input directly and has a dedicated video-understanding skill that works by feeding in frames, while Claude Opus 5.6 doesn't take audio input at all, but compensates by generating waveform images and using them as vision input, plus running ad hoc code to analyze the audio track itself.</span>
+    </p>
+
+    <h2><span data-lang="ru">От видео — к связному тексту: конспект, который пишет Claude</span><span data-lang="en">From video to long-form text: a transcript Claude writes for you</span></h2>
+    <p>
+      <span data-lang="ru">Уиллисон давно считает, что публиковать видео или слайды «в одиночку», без текстового сопровождения, — плохая практика: он ведёт отдельный тег «annotated-talks» ещё с 2007 года для текстовых версий своих докладов. Раньше превращение записи в такую статью занимало часы ручной работы; в этот раз он решил делегировать её Claude. Стартовый промпт выглядел так: «попробуй скачать лучшие доступные английские субтитры для последнего видео через yt-dlp, затем сам файл видео, затем собери HTML-версию, где слегка отредактированная расшифровка перемежается кадрами из видео — на твоё усмотрение, но ориентируйся на число кадров меньше 20 (а лучше меньше 12)»; позже он перешёл на локальные копии MP4/SRT вместо скачивания. Claude при этом поднимал локальный сервер предпросмотра, чтобы автор мог проверить каждую расшифровку перед публикацией, а правки, сделанные в рамках одной сессии, автоматически учитывались в последующих материалах. Сам Уиллисон отмечает, что подход почти исключает риск «ИИ-отсебятины» в прозе: текст на странице — это слегка причёсанная версия того, что он сам произнёс вслух во время записи, а не сочинённый заново пересказ. Со временем он попросил Claude Code оформить весь этот процесс в переиспользуемый навык — <code>video-transcript-page</code> — так родился готовый конспект-инструмент, а не разовый трюк.</span>
+      <span data-lang="en">Willison has long held that publishing a video or slides as a standalone artifact is bad practice — he's kept a dedicated "annotated-talks" tag since 2007 for text versions of his talks. Turning a recording into that kind of article used to take hours of manual work; this time he decided to hand that job to Claude too. His starter prompt: "try using yt-dlp to get the best available English subtitles for the most recent video, then fetch the video file itself, then assemble an HTML page that interleaves a lightly edited transcript with frames you identify from the video — use your judgment on how many, I'm thinking fewer than 20, maybe even fewer than 12"; he later switched to local copies of the MP4/SRT files instead of re-downloading. Claude would run a preview server so he could review each transcript before publishing, and because he kept each run in the same chat session, feedback from earlier edits carried over automatically to later ones. He singles out that this flow mostly avoids sloppy AI-generated prose, because what ends up on the page is a lightly edited version of what he actually said out loud while recording — not a reinvented paraphrase. He eventually had Claude Code extract the whole flow into a reusable skill, <code>video-transcript-page</code>, turning a one-off trick into a standing tool.</span>
+    </p>
+
+    <h2><span data-lang="ru">Агент как спасатель: восстановление упавшей записи</span><span data-lang="en">The agent as rescuer: recovering a crashed recording</span></h2>
+    <p>
+      <span data-lang="ru">В последний съёмочный день случилась авария: Descript — приложение, которым Уиллисон записывает экран и веб-камеру одновременно и затем монтирует по транскрипту — начало тормозить при обработке записи; после перезапуска экранная часть превратилась в чёрный прямоугольник без содержимого. Вместо восстановления вручную он скинул скриншот проблемы в Claude Code с просьбой покопаться в кэше Descript и попытаться найти утраченные данные. Агент нашёл и восстановил исходные файлы записи и затем самостоятельно собрал из них финальный монтаж; для очистки звука он даже запустил сторонний опенсорсный форк модели шумоподавления речи NVIDIA RE-USE. Этот эпизод — наглядный пример того, что роль агента в такой связке выходит за рамки «подрезать паузы»: это ещё и инструмент форензики и восстановления, применённый к собственной рабочей инфраструктуре автора.</span>
+      <span data-lang="en">On the last day of recording, disaster struck: Descript — the app Willison uses to record screen and webcam simultaneously and then edit against a transcript — started lagging while processing, and after he quit and restarted it, the screen recording had turned into a black rectangle with no content. Rather than trying to recover it by hand, he dropped a screenshot of the problem into Claude Code and asked it to dig through Descript's cache for the lost data. The agent found and recovered the original recording files and then assembled the final edit from those raw files on its own; to clean up the audio, it even ran a third-party open-source fork of NVIDIA's RE-USE speech-enhancement model. The episode is a concrete example of the agent's role going beyond "trim the pauses" — it doubled as a forensics and recovery tool, pointed at the author's own production infrastructure.</span>
+    </p>
+
+    <p>
+      <span data-lang="ru">По итогам месяца 25 видео набрали 20&nbsp;164 просмотра (в среднем 807, медиана 647), а общий хронометраж составил 2 часа 16 минут. Главный вывод на будущее: ежедневный формат адвент-календаря Уиллисон повторять не планирует (слишком много крупных фич оказались «похоронены» внутри единого потока мелких видео), а вот саму идею — использовать календарь как способ быстро нарастить новый навык через ежедневную практику — он называет однозначно удачной и собирается применять снова.</span>
+      <span data-lang="en">By the end of the month the 25 videos had drawn 20,164 views total (807 average, 647 median), with a combined runtime of 2 hours 16 minutes. His main takeaway for next year: he won't repeat the exact daily-advent-calendar format (too many substantial feature launches ended up buried inside a stream of small videos), but the underlying idea — using an advent calendar as a forcing function to quickly build a new skill through daily practice — he calls an unambiguous success and plans to reuse.</span>
+    </p>
+  </main>
+
+  <script src="../note.js"></script>
+</body>
+</html>

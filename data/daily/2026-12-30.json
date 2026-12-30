@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T05:30:00Z",
+  "news": [],
+  "expert_content": [
+    {
+      "id": "2026-12-30-willison-advent-calendar-video-editing",
+      "type": "article",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "Итоги видео-адвент-календаря Datasette: как коммитить код агентам — и как им же монтировать видео",
+        "en": "Datasette video advent calendar retrospective: letting coding agents edit the videos too"
+      },
+      "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+      "summary": {
+        "ru": "Разбор производственного процесса ежедневного видео-адвент-календаря Datasette: Claude Opus 5.6 и GPT-6.3 Astra монтируют отснятый материал через ffmpeg и «контрольные листы» кадров (Claude — используя визуализацию звуковой волны как замену аудио-входа), Claude по транскрипту и кадрам собирает связный текст доклада (ставшее переиспользуемым навыком video-transcript-page), а при аварийном сбое Descript агент восстанавливает потерянную запись из кэша и чистит звук моделью NVIDIA RE-USE.",
+        "en": "A behind-the-scenes account of the daily Datasette video advent calendar's production pipeline: Claude Opus 5.6 and GPT-6.3 Astra edit raw footage via ffmpeg and frame \"contact sheets\" (Claude substitutes waveform images for audio input it can't accept), Claude turns transcripts and frames into long-form annotated articles (now a reusable video-transcript-page skill), and when Descript crashed and lost a recording, the agent recovered it from cache and cleaned the audio with NVIDIA's RE-USE model."
+      },
+      "note_page": "notes/articles/datasette-video-advent-calendar-retrospective.html"
+    }
+  ]
+}

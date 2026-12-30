@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T05:30:00Z",
+  "sources": [
+    {
+      "source": "anthropic blog (anthropic.com/news)",
+      "status": "ok",
+      "candidates": 0,
+      "note": "WebFetch worked directly (only anthropic.com/github.com resolve this session, 5th consecutive day). Newest item still Dec 21 (Opus/Sonnet 5.6, constitution update, speed-limit pilot) — already archived 2026-12-22/23. Page heading for '30 декабря 2026' under Announcements has no title/URL/description yet."
+    },
+    {
+      "source": "openai blog (openai.com/news)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch: DNS ENOTFOUND. 2x WebSearch + 1 expanded coding-agent search: newest confirmed is GPT-6.2 Cyber/GPT-Ada (Dec 21-25, already archived) and GPT-6.3 Astra Persistent Mode/Skydive/Dots coverage (Dec 23, Skydive itself shipped Dec 14 — all already stale/outside today's window). Nothing dated Dec 28-30."
+    },
+    {
+      "source": "google blog (blog.google/technology/google-deepmind)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch DNS-blocked. WebSearch: nothing past the Dec 26 Melvin Johnson retrospective interview (recaps already-archived Titanium/Helium lineup) and a Dec 14 Gemini personal-agent rollout (already archived). No Dec 28-30 item."
+    },
+    {
+      "source": "meta blog (ai.meta.com/blog)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch DNS-blocked. WebSearch: nothing past Muse Video2/Image2 (Dec 16, already archived) and Meta's year-in-review post (undated December recap, not a new feature)."
+    },
+    {
+      "source": "xai news (x.ai/news)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch DNS-blocked. WebSearch (2 passes + 1 targeted re-check): Grok 4.8 (1.8T looped model) still only 'promised shortly after Christmas' per Musk Dec 24-25 posts; a Dec 28 tipster guess of a Tuesday (Dec 29) launch found no confirmation. As of this run still unreleased — excluded again as an unshipped plan, consistent with 2026-12-29's reasoning."
+    },
+    {
+      "source": "mistral news (mistral.ai/news)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch DNS-blocked. WebSearch: nothing past Mistral Discovery (Dec 22, outside both the 36h news window and already past the point of being 'new') and Mistral 5 Nano/Flash (Dec 17, already archived). Mistral Crash Dynamics physics model mentioned but open weights not due until Jan 2027 — not a release yet."
+    },
+    {
+      "source": "deepseek news (api-docs.deepseek.com/news)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "WebFetch DNS-blocked. WebSearch: nothing past DeepSeek-V4.1-Flash-1214 (Dec 14, already archived as deepseek-v4-1-flash-beta)."
+    },
+    {
+      "source": "aggregators: AI News (smol.ai), TLDR AI, Simon Willison linkblog",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "smol.ai/TLDR AI: WebFetch blocked; WebSearch found no Dec 29/30 issue indexed yet (latest confirmed AI/TLDR digest is Dec 26, covering vLLM v0.36.0 and a Meta EU court ruling — neither a tracked-model release). Simon Willison linkblog: worked around via `git clone simonwillisonblog-backup` (github.com resolves) — see expert-content note below; most recent relevant content used as today's article."
+    },
+    {
+      "source": "Hacker News API (hn.algolia.com)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "curl to hn.algolia.com: CONNECT 403 from egress proxy. WebSearch site:news.ycombinator.com and generic HN searches surfaced only comment threads and a stale RSS snapshot (June 2026), no December 2026 front-page story."
+    },
+    {
+      "source": "community: r/LocalLLaMA, r/ClaudeAI, X",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "reddit.com and redlib/proxy mirrors (r.datuan.dev, redlib.hackliberty.org) all DNS-blocked. WebSearch found only stale (pre-December or 2025) snapshots, no confirmed this-week top post."
+    },
+    {
+      "source": "expanded pass: 'LLM news <date>', 'AI model release <date>', 'AI coding agent update <week>'",
+      "status": "ok",
+      "candidates": 0,
+      "note": "Wide sweep per <5-candidate rule. Surfaced only already-archived items (Opus/Sonnet 5.6, Mistral Vibe coding-index bump) and non-primary-source aggregator mentions (vLLM v0.36.0, Crush 1.2.0, Zed 1.31.0, Devin security plugins) that are tool releases from outside the tracked model list with no confirmable primary announcement reachable this session — excluded."
+    },
+    {
+      "source": "experts: Simon Willison (article)",
+      "status": "ok",
+      "candidates": 1,
+      "note": "simonwillison.net itself DNS-blocked; worked around with `git clone --depth 1 https://github.com/simonw/simonwillisonblog-backup` (ndjson Datasette dump, updates via GitHub so reachable). blog_entry table gave full text of 'Datasette video advent calendar retrospective' (2026-12-29T20:24Z) — used as today's expert article, with direct quotes/prompts taken verbatim from the dump. Also reviewed blog_blogmark (found an Armin Ronacher link-post, Dec 27, but lucumr.pocoo.org is blocked and WebSearch could only return a secondary excerpt, not enough primary text to write a method-focused conspekt without over-relying on paraphrase — skipped) and blog_note (a one-line Dec 30 note about OpenAI Skydive — too thin for a conspekt, and Skydive itself shipped Dec 14, outside the 7-day freshness window)."
+    },
+    {
+      "source": "experts: Andrej Karpathy (video)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com RSS/WebFetch: DNS ENOTFOUND, not retried. WebSearch found nothing newer than older Dwarkesh/Sequoia talk coverage and his nanochat repo's spring 2026 changelog — nothing in the 7-day window."
+    },
+    {
+      "source": "experts: AI Explained (video)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com RSS blocked. WebSearch found no confirmed December 2026 upload; podcast-feed listings go back to April 2026 only."
+    },
+    {
+      "source": "experts: Matt Wolfe (video)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com RSS blocked. WebSearch found only a Dec 4 roundup (outside the 7-day window) and conflicting/stale subscriber-tracker snapshots."
+    },
+    {
+      "source": "experts: Latent Space (article)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "latent.space DNS-blocked. WebSearch located titles/dates for Dec 22-23 posts (Opus/Sonnet 5.6 cost analysis — already archived; 'OpenAI Best Practices for Persistent Mode, Skydive and Dots' and 'The $100M market for your company's data', both Dec 23 — right at the edge of the 7-day window) but the posts are paywalled and WebSearch returned only titles/secondary summaries, not enough verified original text to write a non-fabricated conspekt — skipped rather than guess at content."
+    },
+    {
+      "source": "experts: Ethan Mollick / One Useful Thing (article)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "oneusefulthing.org DNS-blocked; archive snapshot shows nothing past October. The Dec 19 Fast Company piece is outside the 7-day window and was already used in an earlier digest (per 2026-12-29 run_log) — not reused."
+    },
+    {
+      "source": "experts: Nate Herk | AI Automation (video)",
+      "status": "ok (no new candidate)",
+      "candidates": 0,
+      "note": "youtube.com RSS/WebFetch blocked. WebSearch (via openclawdatabase.com summaries) found the channel's latest confirmed uploads are both Dec 23, 2026 (watch?v=vtI-k9Zt_LI and watch?v=yZc4JE444FM) — but both were already used as 2026-12-29's two video items (confirmed against data/daily/2026-12-29.json). No upload after Dec 23 found despite 2 targeted searches."
+    },
+    {
+      "source": "experts: Matt Pocock (video)",
+      "status": "blocked",
+      "candidates": 0,
+      "note": "youtube.com RSS blocked. WebSearch found no upload newer than mid-November 2026 (vidIQ snapshot dated Nov 13)."
+    }
+  ],
+  "totals": {
+    "candidates": 1,
+    "published": 1,
+    "rejected": {
+      "уже в архиве/вне окна": 9,
+      "ещё не вышло, план/слух (Grok 4.8)": 1,
+      "инструменты вне списка моделей без первоисточника (vLLM/Crush/Zed/Devin)": 1,
+      "недостаточно подтверждённого текста, чтобы не выдумывать (Ronacher, Latent Space)": 2,
+      "слишком тонко для конспекта / вне окна свежести (Skydive note)": 1
+    }
+  },
+  "video_pipeline": {
+    "gemini": "not used today: no new video candidate found (both confirmed Nate Herk uploads already used 2026-12-29); yt-dlp/imageio-ffmpeg reinstalled via pip per SKILL.md step 0.4 but not exercised",
+    "frames": "not applicable: today's single expert item is an article, not a video"
+  },
+  "environment_note": "Fifth consecutive day (after 2026-12-26 through 29) of severe network restriction: only anthropic.com and github.com resolved directly in this session; every other tracked host (openai.com, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, hn.algolia.com, youtube.com, simonwillison.net, latent.space, oneusefulthing.org, lucumr.pocoo.org, reddit.com and its mirrors, buttondown.com, nocode.mba) returned DNS ENOTFOUND or a proxy 403 for WebFetch/curl. WebSearch was the sole discovery channel for the news sweep across all 7 enabled models plus aggregators, HN and community, and — after the mandated expanded pass — surfaced nothing both new and dated within the 36h lookback: 0 news items published today, extending the quiet-day pattern of 2026-12-25 through 29. For expert content, github.com's continued availability allowed a workaround (cloning simonw/simonwillisonblog-backup) that doesn't exist for the other blocked expert sites, so today's single published article relies on that path; one additional lead (Armin Ronacher, via Simon's linkblog) and two more (Latent Space's Dec 22-23 posts) were found but not used because only secondary/paraphrased excerpts were retrievable, not enough primary text to write a non-fabricated method-focused conspekt. Expert content landed at 1 item against the configured minimum of 5 — worth escalating alongside the now five-day network pattern, since it is specifically blocking both news and expert-content collection quality, not just making for quiet days."
+}
