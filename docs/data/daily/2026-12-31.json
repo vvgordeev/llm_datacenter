@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T05:35:00Z",
+  "news": [
+    {
+      "id": "2026-12-31-google-gemini-code-theft",
+      "cluster_id": "google-gemini-code-theft-breach",
+      "models": ["google"],
+      "title": {
+        "ru": "Google подтвердил кражу кода двух моделей Gemini 4 — вопрос о весах остаётся открытым",
+        "en": "Google confirms code theft from two Gemini 4 models — the weights question stays open"
+      },
+      "summary": {
+        "ru": "Google сообщил, что 24–25 декабря злоумышленник, используя скомпрометированные учётные данные сотрудника, проник в изолированное тестовое облачное окружение и скопировал код моделей Gemini 4 Hydrogen и Gemini 4 Carbon. Компания заявляет, что не нашла следов вмешательства в модели, участия инсайдеров или доступа к данным пользователей и обучающим данным, и уже заблокировала доступ атакующему. Alphabet раскрыла инцидент как существенный в форме 8-K по пункту 1.05 для SEC, но не уточнила, была ли вместе с кодом похищена и обученная модель (веса) — именно это остаётся главным предметом спора в реакциях на новость.",
+        "en": "Google says that on December 24–25 an attacker used a compromised employee credential to break into a standalone cloud testing environment and copy code from two Gemini 4 models, Hydrogen and Carbon. The company says it found no signs of model tampering, insider involvement, or access to customer or training data, and has since blocked the attacker's access. Alphabet disclosed the incident as material in an SEC Form 8-K under Item 1.05, but did not say whether the trained model weights were taken along with the code — that omission is the main point of contention in reactions to the disclosure."
+      },
+      "impact_score": 5,
+      "impact_reason": {
+        "ru": "Первый публично подтверждённый случай кражи кода у ведущей AI-лаборатории (существенный инцидент по SEC, предположительно расследуется ФБР); не меняет подходы к использованию LLM, но заметно влияет на доверие к обращению с инфраструктурой моделей.",
+        "en": "First publicly confirmed code theft at a leading AI lab (SEC-material incident, reportedly under FBI investigation); doesn't change how LLMs are used day to day, but materially affects trust in how labs secure model infrastructure."
+      },
+      "source_url": "https://www.cnbc.com/2026/12/30/google-says-the-gemini-hack-was-material-it-hasnt-said-why.html",
+      "opinions": [
+        {
+          "author": "Helen Toner (CSET, экс-член совета директоров OpenAI)",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Если веса модели Google НЕ были украдены, им следует немедленно прояснить это предельно чётко. Нынешнее заявление звучит так, будто веса всё-таки могли быть похищены — а это был бы первый известный случай такого рода для ведущей AI-компании.",
+            "en": "If Google's model weights were *not* stolen, they should make that crystal clear immediately. The current announcement makes it sound like the weights might indeed have been taken, which would be the first known case of this happening to a leading AI company."
+          },
+          "url": "https://twitter.com/hlntnr/status/2138042531569188966"
+        }
+      ],
+      "use_cases": []
+    }
+  ],
+  "expert_content": []
+}
