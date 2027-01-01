@@ -1,0 +1,40 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T06:05:00Z",
+  "sources": [
+    {"source": "anthropic blog (direct fetch)", "status": "ok", "candidates": 0, "note": "WebFetch прошёл (anthropic.com не в блоклисте); самая свежая запись — Opus 5.6/Sonnet 5.6 от 21 дек, уже опубликовано ранее"},
+    {"source": "anthropic (WebSearch x2)", "status": "ok", "candidates": 0, "note": "всё найденное уже в seen_urls/clusters (Opus 5.6/Sonnet 5.6, usage-промо до 4 янв — не новая фича)"},
+    {"source": "openai blog (direct fetch)", "status": "blocked", "candidates": 0, "note": "WebFetch: getaddrinfo ENOTFOUND openai.com — хост вне сетевых правил сессии"},
+    {"source": "openai (WebSearch x2)", "status": "ok", "candidates": 0, "note": "только retirement-анонсы (GPT-4o/4.1 снятие с API 14 янв) и превью без дат — не события дня"},
+    {"source": "google/deepmind blog (direct fetch)", "status": "blocked", "candidates": 0, "note": "WebFetch: ENOTFOUND blog.google"},
+    {"source": "google/gemini (WebSearch x2)", "status": "ok", "candidates": 0, "note": "Gemini Helium/Titanium от 18-22 дек уже опубликованы; на 1 янв — только рост цены Flash после окончания intro-периода (не фича)"},
+    {"source": "meta/llama blog (direct fetch)", "status": "blocked", "candidates": 0, "note": "WebFetch: ENOTFOUND ai.meta.com"},
+    {"source": "meta (WebSearch x2)", "status": "ok", "candidates": 0, "note": "ничего свежее декабрьского годового рекапа"},
+    {"source": "xai/grok blog (direct fetch)", "status": "blocked", "candidates": 0, "note": "WebFetch: ENOTFOUND x.ai"},
+    {"source": "xai/grok (WebSearch x2)", "status": "ok", "candidates": 0, "note": "поисковый индекс не дошёл до релиза Grok 5 (31 дек) — найден только через бэкап блога Уиллисона, см. ниже"},
+    {"source": "mistral blog (direct fetch)", "status": "blocked", "candidates": 0, "note": "WebFetch: ENOTFOUND mistral.ai"},
+    {"source": "mistral (WebSearch x2)", "status": "ok", "candidates": 0, "note": "только retirement Codestral 25.08 с 31 дек (не фича) и анонс будущего превью Crashtral на январь без конкретной даты"},
+    {"source": "deepseek blog (direct fetch)", "status": "blocked", "candidates": 0, "note": "WebFetch: ENOTFOUND api-docs.deepseek.com"},
+    {"source": "deepseek (WebSearch x2)", "status": "ok", "candidates": 0, "note": "ничего новее апрельского V4"},
+    {"source": "HN API (hn.algolia.com)", "status": "blocked", "candidates": 0, "note": "WebFetch: ENOTFOUND hn.algolia.com (в отличие от прошлых прогонов, сегодня тоже заблокирован)"},
+    {"source": "HN (WebSearch)", "status": "empty", "candidates": 0, "note": "site:news.ycombinator.com не дал релевантных декабрьских тредов"},
+    {"source": "aggregators: smol.ai / latent.space AINews", "status": "empty", "candidates": 0, "note": "выпуски за 30-31 дек 2026 не проиндексированы (WebSearch путает с 2025 годом); доступные изданные выпуски старше 7 дней"},
+    {"source": "aggregators: TLDR AI", "status": "empty", "candidates": 0, "note": "выпуск за 31 дек не найден в индексе"},
+    {"source": "community: r/LocalLLaMA, общий поиск LLM/coding-agent news", "status": "ok", "candidates": 0, "note": "расширенный проход (3 доп. запроса) — всё найденное старше лукбэка или уже опубликовано"},
+    {"source": "continuation check: Google Gemini hack, #DeClaude", "status": "ok", "candidates": 0, "note": "точечный поиск по двум активным сюжетам — новых фактов после 31 дек не нашлось"},
+    {"source": "simonwillisonblog-backup (git clone, ndjson)", "status": "ok", "candidates": 2, "note": "единственный надёжный канал сегодня: blog_entry 'Grok 5 and River-1-Base' (31 дек 23:33 UTC) дал 2 реальные новости (Grok 5, River-1-Base) + материал для экспертного конспекта"},
+    {"source": "experts: Karpathy/AI Explained/Matt Wolfe/Nate Herk/Matt Pocock (видео)", "status": "blocked", "candidates": 0, "note": "youtube.com полностью недоступен сегодня (WebFetch и yt-dlp: ENOTFOUND/CONNECT 403 на уровне egress-прокси), RSS тоже; WebSearch отстаёт на 1-2 дня и не даёт проверяемых дат публикации"},
+    {"source": "experts: Latent Space (article)", "status": "blocked", "candidates": 0, "note": "WebFetch: ENOTFOUND latent.space и latentspace.substack.com; WebSearch находит только старые ainews-выпуски (до Dec 21) или неподтверждаемые даты подкаст-эпизодов Dec 29-30 без доступа к самой странице — не включено, чтобы не гадать"},
+    {"source": "experts: Ethan Mollick (oneusefulthing.org)", "status": "blocked", "candidates": 0, "note": "WebFetch: ENOTFOUND www.oneusefulthing.org; WebSearch находит только вторичные статьи о его книге, не собственный пост за последнюю неделю"}
+  ],
+  "totals": {
+    "candidates": 2,
+    "published": 2,
+    "rejected": {"уже опубликовано/дедуп": 0, "не по теме (retirement/pricing)": 3, "не удалось проверить дату/источник": 2}
+  },
+  "video_pipeline": {
+    "gemini": "not attempted: no video candidates found (youtube.com unreachable this run)",
+    "frames": "skipped: no video candidates"
+  },
+  "environment_note": "Сегодня egress-прокси блокирует почти все прямые обращения (ENOTFOUND/CONNECT 403) к доменам вне anthropic.com и github.com: openai.com, blog.google, ai.meta.com, x.ai, mistral.ai, api-docs.deepseek.com, hn.algolia.com, youtube.com, latent.space, oneusefulthing.org, artificialanalysis.ai, spacexsi.com — это заметно шире обычного (существенно больше 1/3 источников). WebSearch остаётся рабочим, но его индекс отстаёт на 1-2 дня для самых свежих материалов (31 дек/1 янв). Основной рабочий канал для реальных находок сегодня — git-бэкап блога Simon Willison (simonw/simonwillisonblog-backup), который не зависит от прокси."
+}
