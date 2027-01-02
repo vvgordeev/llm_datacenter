@@ -1,0 +1,62 @@
+{
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T08:15:00Z",
+  "news": [
+    {
+      "id": "2027-01-02-apodex-flash-1-0",
+      "cluster_id": "apodex-flash-1-0-launch",
+      "models": [],
+      "title": {
+        "ru": "Apodex выпускает Flash 1.0 — первую в 2027 году foundation-модель, заточенную под научные открытия",
+        "en": "Apodex ships Flash 1.0, 2027's first foundation model built specifically for scientific discovery"
+      },
+      "summary": {
+        "ru": "Стартап Apodex представил Flash 1.0 — MoE-модель на 200 млрд параметров (~7 млрд активных на токен), обученную с нуля не на общих чатах, а на миллионах исполняемых исследовательских сред в биологии, физике, науках о Земле и математике. Оценка ведётся через собственный фреймворк TRACES (Tools, Repair, Alternatives, Coherence, Evidence, Scope), который проверяет не только правильность ответа, но и то, как модель использует инструменты, проверяет гипотезы и признаёт границы своих выводов. Модель доступна через API по ценам DeepSeek Flash (~$0.15 за млн входных токенов); полный технический отчёт обещан позже в январе.",
+        "en": "Startup Apodex introduced Flash 1.0, a 200-billion-parameter MoE model (~7B active per token) trained from scratch not on general chat but on millions of executable research environments across life sciences, physics, Earth science and mathematics. Evaluation runs through the company's own TRACES framework (Tools, Repair, Alternatives, Coherence, Evidence, Scope), which scores not just whether an answer is right but how the model uses tools, weighs competing hypotheses, and recognizes the limits of its conclusions. The model is available via API at DeepSeek Flash pricing (~$0.15 per million input tokens); a full technical report is promised later in January."
+      },
+      "impact_score": 4,
+      "impact_reason": {
+        "ru": "Новый класс моделей, обучаемых целиком под научный research loop, а не под чат или кодинг — потенциально открывает нишевый сценарий применения; но заявленные бенчмарки собственные (TRACES — продукт той же компании), независимой проверки пока нет, а Intelligence Index модели (31) уступает даже прошлогодним конфигурациям DeepSeek.",
+        "en": "A genuinely new category of model trained end-to-end for the scientific research loop rather than chat or coding — a potentially useful niche; but the benchmarks are self-authored (TRACES is the same company's own framework), there is no independent verification yet, and the model's reported Intelligence Index (31) trails even last year's DeepSeek configurations."
+      },
+      "source_url": "https://www.apodex.com/flash",
+      "opinions": [
+        {
+          "author": "Business News Today (редакционный разбор TRACES)",
+          "stance": "skeptical",
+          "quote": {
+            "ru": "Поскольку Apodex одновременно и автор бенчмарка TRACES, и создатель собственного «тяжёлого» решателя, непонятно, можно ли считать эту оценку независимым мерилом заявлений об «ИИ-учёном» — оценивается весь решатель целиком (модель, харнесс агента, инструменты, память, политики контроля), поэтому прирост может объясняться окружением, а не самой базовой моделью.",
+            "en": "Because Apodex is simultaneously the benchmark's author and the maker of its own heavy-duty solver, it's unclear whether the evaluation can serve as an independent yardstick for 'AI scientist' claims — the benchmark scores the whole solver (model, agent harness, tools, memory, control policies), so any gains could come from the surrounding system rather than the base model itself."
+          },
+          "url": "https://business-news-today.com/apodex-moves-ai-benchmarking-beyond-answer-keys-with-traces-real-world-discovery-environments/"
+        }
+      ],
+      "use_cases": [
+        {
+          "text": {
+            "ru": "Apodex запустила Frontier Program — $100 000 в месячных ИИ-кредитах для научных исследователей, deep-tech стартапов и академических лабораторий, использующих модель для реальных исследовательских задач.",
+            "en": "Apodex launched a Frontier Program offering $100,000 in monthly AI credits to scientific researchers, deep-tech startups and academic labs for real research work with the model."
+          },
+          "url": "https://www.prnewswire.com/news-releases/apodex-launches-frontier-program-offering-100-000-in-monthly-ai-credits-to-scientific-researchers-deep-tech-startups-academic-labs-302831015.html"
+        }
+      ]
+    }
+  ],
+  "expert_content": [
+    {
+      "id": "2027-01-02-willison-2026-in-llms",
+      "type": "article",
+      "author": "Simon Willison",
+      "title": {
+        "ru": "2026 в LLM: год инструментов в цикле",
+        "en": "2026 in LLMs: the year of tools in a loop"
+      },
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "summary": {
+        "ru": "Ежегодный обзор Уиллисона вводит трёхступенчатую классификацию моделей (agent-class → goal-class → imagination-class) и разбирает, как одна и та же способность «гонять инструменты в цикле» за год породила взрывной рост выручки ИИ-лабораторий, волну новых уязвимостей софта, споры о подорванной криптографии и математике, и первые осторожные признаки Recursive Self-Improvement.",
+        "en": "Willison's annual review introduces a three-tier model classification (agent-class → goal-class → imagination-class) and traces how the same 'tools in a loop' capability drove a year of explosive AI-lab revenue growth, a wave of new software vulnerabilities, disputes over undermined cryptography and mathematics, and the first cautious signs of Recursive Self-Improvement."
+      },
+      "note_page": "notes/articles/willison-2026-in-llms-retrospective.html"
+    }
+  ]
+}
